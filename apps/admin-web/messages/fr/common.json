@@ -1,0 +1,9 @@
+{
+  "title": "Stayflexi PMS",
+  "welcome": "Welcome to Stayflexi Property Management System",
+  "loading": "Loading dynamic state...",
+  "success": "Operation completed successfully",
+  "error": "An error occurred. Please try again.",
+  "namespace": "common",
+  "locale": "fr"
+}
