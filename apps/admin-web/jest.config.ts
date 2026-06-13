@@ -9,7 +9,7 @@ const config: Config = {
     '^@stayflexi/shared-design-system$': '<rootDir>/../shared-design-system/src/index.ts',
   },
   transform: {
-    '^.+\\.tsx?$': ['ts-jest', { tsconfig: 'tsconfig.json' }],
+    '^.+\\.tsx?$': ['ts-jest', { tsconfig: { jsx: 'react-jsx' } }],
   },
 }
 

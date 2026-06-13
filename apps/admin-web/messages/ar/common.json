@@ -1,9 +1,20 @@
 {
   "title": "Stayflexi PMS",
-  "welcome": "Welcome to Stayflexi Property Management System",
-  "loading": "Loading dynamic state...",
-  "success": "Operation completed successfully",
-  "error": "An error occurred. Please try again.",
+  "welcome": "مرحبًا بكم في نظام إدارة العقارات Stayflexi",
+  "loading": "جاري تحميل الحالة الديناميكية...",
+  "success": "تمت العملية بنجاح",
+  "error": "حدث خطأ. يرجى المحاولة مرة أخرى.",
   "namespace": "common",
-  "locale": "ar"
+  "locale": "ar",
+  "menu": {
+    "dashboard": "لوحة القيادة",
+    "bookings": "الحجوزات",
+    "inventory": "المخزون والأسعار",
+    "guests": "ملفات النزلاء",
+    "housekeeping": "طابور التنظيف",
+    "analytics": "تحليلات الإيرادات",
+    "payments": "الفواتير والمدفوعات",
+    "settings": "إعدادات النظام",
+    "profile": "ملف تعريف المستخدم"
+  }
 }

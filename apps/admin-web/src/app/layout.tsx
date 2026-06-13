@@ -1,19 +1,10 @@
 import React from "react"
-import "./globals.css"
-
-export const metadata = {
-  title: "Stayflexi Admin Web Platform",
-  description: "Enterprise Multi-Tenant Hotel Management PMS Console",
-}
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  )
+  return children
 }
+

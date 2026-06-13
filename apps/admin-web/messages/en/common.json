@@ -5,5 +5,16 @@
   "success": "Operation completed successfully",
   "error": "An error occurred. Please try again.",
   "namespace": "common",
-  "locale": "en"
+  "locale": "en",
+  "menu": {
+    "dashboard": "Dashboard",
+    "bookings": "Bookings",
+    "inventory": "Inventory & Rates",
+    "guests": "Guest Profiles",
+    "housekeeping": "Housekeeping Queue",
+    "analytics": "Revenue Analytics",
+    "payments": "Billing & Payments",
+    "settings": "System Settings",
+    "profile": "User Profile"
+  }
 }

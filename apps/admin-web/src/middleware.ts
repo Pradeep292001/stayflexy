@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
+import { isRouteAllowed } from './infrastructure/navigation/menuConfig'
 
 const handleI18nRouting = createMiddleware(routing)
 
@@ -20,13 +21,13 @@ export default async function middleware(request: NextRequest) {
   // 2. Auth Route Guards & JWT Extraction
   const accessToken = request.cookies.get('accessToken')?.value
   const refreshToken = request.cookies.get('refreshToken')?.value
-  const userRole = request.cookies.get('userRole')?.value // e.g., "HOTEL_OPERATOR", "MANAGER", "HOUSEKEEPER"
+  const userRole = request.cookies.get('userRole')?.value // e.g., "SUPER_ADMIN", "HOUSEKEEPER"
   
   // Strip locale prefixes to evaluate path targeting
   const pathWithoutLocale = pathname.replace(/^\/(en|es|fr|de|ar)/, '') || '/'
   
   const isAuthRoute = pathWithoutLocale.startsWith('/login') || pathWithoutLocale.startsWith('/register')
-  const isProtectedRoute = pathWithoutLocale.startsWith('/dashboard') || pathWithoutLocale.startsWith('/settings') || pathWithoutLocale === '/'
+  const isProtectedRoute = !isAuthRoute && pathWithoutLocale !== '/unauthorized'
 
   if (isProtectedRoute) {
     // If no tokens are found, redirect to login page
@@ -36,10 +37,13 @@ export default async function middleware(request: NextRequest) {
       return NextResponse.redirect(loginUrl)
     }
 
-    // Role-based Access Control (RBAC) Guard
-    if (userRole === 'HOUSEKEEPER') {
-      const forbiddenUrl = new URL('/en/unauthorized', request.url)
-      return NextResponse.redirect(forbiddenUrl)
+    // Dynamic Role-based Access Control (RBAC) Guard
+    if (userRole) {
+      const isAllowed = isRouteAllowed(userRole as any, pathWithoutLocale)
+      if (!isAllowed) {
+        const forbiddenUrl = new URL('/en/unauthorized', request.url)
+        return NextResponse.redirect(forbiddenUrl)
+      }
     }
   }
 
