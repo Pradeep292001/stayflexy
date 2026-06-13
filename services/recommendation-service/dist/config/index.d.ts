@@ -1,0 +1,57 @@
+import { z } from 'zod';
+declare const recommendationConfigSchema: z.ZodObject<{
+    NODE_ENV: z.ZodDefault<z.ZodEnum<["development", "staging", "production"]>>;
+    DATABASE_URL: z.ZodString;
+    REDIS_URL: z.ZodDefault<z.ZodString>;
+    SERVICE_KEY: z.ZodString;
+    LOG_LEVEL: z.ZodDefault<z.ZodEnum<["debug", "info", "warn", "error"]>>;
+    KAFKA_BROKERS: z.ZodDefault<z.ZodString>;
+    JAEGER_ENDPOINT: z.ZodOptional<z.ZodString>;
+    JAEGER_ENABLED: z.ZodEffects<z.ZodDefault<z.ZodString>, boolean, string | undefined>;
+} & {
+    PORT: z.ZodEffects<z.ZodDefault<z.ZodString>, number, string | undefined>;
+    KAFKA_ENABLED: z.ZodEffects<z.ZodDefault<z.ZodString>, boolean, string | undefined>;
+    KAFKA_CLIENT_ID: z.ZodDefault<z.ZodString>;
+    KAFKA_GROUP_ID: z.ZodDefault<z.ZodString>;
+    RECOMMENDATION_CACHE_TTL_SECONDS: z.ZodEffects<z.ZodDefault<z.ZodString>, number, string | undefined>;
+    RATE_LIMIT_WINDOW_MS: z.ZodEffects<z.ZodDefault<z.ZodString>, number, string | undefined>;
+    RATE_LIMIT_MAX_REQUESTS: z.ZodEffects<z.ZodDefault<z.ZodString>, number, string | undefined>;
+    SCHEDULER_INTERVAL_MS: z.ZodEffects<z.ZodDefault<z.ZodString>, number, string | undefined>;
+}, "strip", z.ZodTypeAny, {
+    DATABASE_URL: string;
+    NODE_ENV: "development" | "production" | "staging";
+    PORT: number;
+    REDIS_URL: string;
+    SERVICE_KEY: string;
+    LOG_LEVEL: "info" | "warn" | "error" | "debug";
+    KAFKA_BROKERS: string;
+    KAFKA_CLIENT_ID: string;
+    JAEGER_ENABLED: boolean;
+    KAFKA_ENABLED: boolean;
+    KAFKA_GROUP_ID: string;
+    RECOMMENDATION_CACHE_TTL_SECONDS: number;
+    RATE_LIMIT_WINDOW_MS: number;
+    RATE_LIMIT_MAX_REQUESTS: number;
+    SCHEDULER_INTERVAL_MS: number;
+    JAEGER_ENDPOINT?: string | undefined;
+}, {
+    DATABASE_URL: string;
+    SERVICE_KEY: string;
+    NODE_ENV?: "development" | "production" | "staging" | undefined;
+    JAEGER_ENDPOINT?: string | undefined;
+    PORT?: string | undefined;
+    REDIS_URL?: string | undefined;
+    LOG_LEVEL?: "info" | "warn" | "error" | "debug" | undefined;
+    KAFKA_BROKERS?: string | undefined;
+    KAFKA_CLIENT_ID?: string | undefined;
+    JAEGER_ENABLED?: string | undefined;
+    KAFKA_ENABLED?: string | undefined;
+    KAFKA_GROUP_ID?: string | undefined;
+    RECOMMENDATION_CACHE_TTL_SECONDS?: string | undefined;
+    RATE_LIMIT_WINDOW_MS?: string | undefined;
+    RATE_LIMIT_MAX_REQUESTS?: string | undefined;
+    SCHEDULER_INTERVAL_MS?: string | undefined;
+}>;
+export type RecommendationConfig = z.infer<typeof recommendationConfigSchema>;
+export declare function loadRecommendationConfig(): RecommendationConfig;
+export {};

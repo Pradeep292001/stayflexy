@@ -1,0 +1,652 @@
+version: "3.9"
+
+# ─── Stayflexi Local Development Stack ─────────────────────────────────────────
+# Usage:
+#   docker compose up -d postgres redis          # minimal
+#   docker compose up -d postgres redis kafka    # include Kafka
+#   docker compose --profile tools up -d         # add pgAdmin + RedisInsight
+#
+# pgAdmin:      http://localhost:5050
+# RedisInsight: http://localhost:5540
+# Kafka:        localhost:29092 (external)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: stayflexi
+      POSTGRES_USER: stayflexi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stayflexi_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stayflexi -d stayflexi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD:-redis_dev} --maxmemory 256mb --maxmemory-policy allkeys-lru --save 60 1
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--no-auth-warning", "-a", "${REDIS_PASSWORD:-redis_dev}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    restart: unless-stopped
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+    healthcheck:
+      test: ["CMD-SHELL", "echo ruok | nc localhost 2181 | grep imok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    restart: unless-stopped
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_RETENTION_HOURS: 168
+    ports:
+      - "29092:29092"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
+      JWT_REFRESH_EXPIRES_IN: ${JWT_REFRESH_EXPIRES_IN:-7d}
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/v1/monitoring/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: services/payment-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3006"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: payment-service
+      KAFKA_GROUP_ID: payment-service
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-change-this-webhook-secret}
+      IDEMPOTENCY_TTL_SECONDS: "86400"
+      PAYMENT_CACHE_TTL_SECONDS: "300"
+      MAX_REFUND_DAYS: "30"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "100"
+    ports:
+      - "3006:3006"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3006/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  analytics-service:
+    build:
+      context: .
+      dockerfile: services/analytics-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3008"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: analytics-service
+      ANALYTICS_CACHE_TTL_SECONDS: "300"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "300"
+      LOG_LEVEL: info
+    ports:
+      - "3008:3008"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3008/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: services/notification-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3009"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: notification-service
+      KAFKA_GROUP_ID: notification-service
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@stayflexi.com}
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "200"
+      LOG_LEVEL: info
+    ports:
+      - "3009:3009"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3009/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  workflow-service:
+    build:
+      context: .
+      dockerfile: services/workflow-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3010"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: workflow-service
+      KAFKA_GROUP_ID: workflow-service
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "200"
+      LOG_LEVEL: info
+    ports:
+      - "3010:3010"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3010/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  booking-service:
+    build:
+      context: .
+      dockerfile: services/booking-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3005"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: booking-service
+      KAFKA_GROUP_ID: booking-service
+      BOOKING_LOCK_TTL_MS: "30000"
+      BOOKING_LOCK_RETRY_COUNT: "5"
+      BOOKING_LOCK_RETRY_DELAY_MS: "200"
+      IDEMPOTENCY_TTL_SECONDS: "86400"
+      BOOKING_CACHE_TTL_SECONDS: "300"
+      MAX_ROOMS_PER_BOOKING: "10"
+      MAX_ADVANCE_BOOKING_DAYS: "365"
+      RATE_LIMIT_WINDOW_MS: "900000"
+      RATE_LIMIT_MAX_REQUESTS: "200"
+    ports:
+      - "3005:3005"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3005/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  inventory-service:
+    build:
+      context: .
+      dockerfile: services/inventory-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3004"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: inventory-service
+      INVENTORY_CACHE_TTL_SECONDS: "60"
+      LOCK_TTL_MS: "30000"
+      LOCK_RETRY_ATTEMPTS: "3"
+      RATE_LIMIT_WINDOW_MS: "900000"
+      RATE_LIMIT_MAX_REQUESTS: "500"
+    ports:
+      - "3004:3004"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3004/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  hotel-service:
+    build:
+      context: .
+      dockerfile: services/hotel-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3003"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: hotel-service
+      HOTEL_CACHE_TTL_SECONDS: "300"
+      RATE_LIMIT_WINDOW_MS: "900000"
+      RATE_LIMIT_MAX_REQUESTS: "200"
+    ports:
+      - "3003:3003"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3003/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      target: worker
+    restart: unless-stopped
+    profiles: ["worker"]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+      INSTANCE_ID: worker-${HOSTNAME}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  pricing-engine-service:
+    build:
+      context: .
+      dockerfile: services/pricing-engine-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3011"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: pricing-engine-service
+      KAFKA_GROUP_ID: pricing-engine-service
+      MAX_SURGE_MULTIPLIER: "3.0"
+      PRICING_LOCK_TTL_MS: "30000"
+      PRICING_CACHE_TTL_SECONDS: "300"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "500"
+      LOG_LEVEL: info
+    ports:
+      - "3011:3011"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3011/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  revenue-management-service:
+    build:
+      context: .
+      dockerfile: services/revenue-management-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3012"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: revenue-management-service
+      KAFKA_GROUP_ID: revenue-management-service
+      FORECAST_HORIZON_DAYS: "90"
+      RECOMMENDATION_TTL_HOURS: "24"
+      REVENUE_CACHE_TTL_SECONDS: "600"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "300"
+      LOG_LEVEL: info
+    ports:
+      - "3012:3012"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3012/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  forecasting-service:
+    build:
+      context: .
+      dockerfile: services/forecasting-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3013"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: forecasting-service
+      KAFKA_GROUP_ID: forecasting-service
+      FORECAST_HORIZON_DAYS: "90"
+      FORECAST_CACHE_TTL_SECONDS: "600"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "300"
+      LOG_LEVEL: info
+    ports:
+      - "3013:3013"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3013/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  recommendation-service:
+    build:
+      context: .
+      dockerfile: services/recommendation-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3014"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: recommendation-service
+      KAFKA_GROUP_ID: recommendation-service
+      RECOMMENDATION_CACHE_TTL_SECONDS: "600"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "300"
+      LOG_LEVEL: info
+    ports:
+      - "3014:3014"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3014/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  ml-service:
+    build:
+      context: .
+      dockerfile: services/ml-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3015"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: ml-service
+      KAFKA_GROUP_ID: ml-service
+      ML_CACHE_TTL_SECONDS: "600"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "300"
+      LOG_LEVEL: info
+    ports:
+      - "3015:3015"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3015/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  search-service:
+    build:
+      context: .
+      dockerfile: services/search-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3016"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: search-service
+      KAFKA_GROUP_ID: search-service
+      SEARCH_CACHE_TTL_SECONDS: "300"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "500"
+      LOG_LEVEL: info
+    ports:
+      - "3016:3016"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3016/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  discovery-service:
+    build:
+      context: .
+      dockerfile: services/discovery-service/Dockerfile
+    restart: unless-stopped
+    profiles: ["services"]
+    environment:
+      NODE_ENV: production
+      PORT: "3017"
+      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
+      SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
+      KAFKA_CLIENT_ID: discovery-service
+      KAFKA_GROUP_ID: discovery-service
+      DISCOVERY_CACHE_TTL_SECONDS: "300"
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX_REQUESTS: "500"
+      LOG_LEVEL: info
+    ports:
+      - "3017:3017"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3017/health/live || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    restart: unless-stopped
+    profiles: ["tools"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@stayflexi.dev}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+  redisinsight:
+    image: redis/redisinsight:latest
+    restart: unless-stopped
+    profiles: ["tools"]
+    ports:
+      - "5540:5540"
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - redisinsight_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
+  zookeeper_data:
+  kafka_data:
+  pgadmin_data:
+  redisinsight_data:

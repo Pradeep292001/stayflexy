@@ -1,0 +1,120 @@
+// ─── Partner Integration and API Management Domain ────────────────────────────
+//
+// Partner:             External developers, hotel chains, or white-label partners.
+//
+// ApiKey:              Credentials generated for a Partner, scoped to their organizationId.
+//                      Includes rate limit and monthly quota settings.
+//
+// WebhookSubscription: Configured target URL for subscribing to system events.
+//                      Includes a secretKey for HMAC signature validation.
+//
+// WebhookDeliveryLog:  Audit trail of webhook invocation attempts, status, and retry counts.
+
+enum PartnerStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum ApiKeyStatus {
+  ACTIVE
+  REVOKED
+  EXPIRED
+}
+
+enum WebhookSubscriptionStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum WebhookDeliveryStatus {
+  SUCCESS
+  FAILED
+  RETRYING
+}
+
+// ─── Partner ──────────────────────────────────────────────────────────────────
+
+model Partner {
+  id             String        @id @default(uuid())
+  organizationId String
+  companyName    String        @db.VarChar(200)
+  developerEmail String        @db.VarChar(255)
+  status         PartnerStatus @default(ACTIVE)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  apiKeys      ApiKey[]              @relation("PartnerApiKeys")
+  webhooks     WebhookSubscription[] @relation("PartnerWebhooks")
+
+  @@index([organizationId])
+  @@index([status])
+  @@map("partners")
+}
+
+// ─── ApiKey ───────────────────────────────────────────────────────────────────
+
+model ApiKey {
+  id                   String       @id @default(uuid())
+  organizationId       String
+  partnerId            String
+  partner              Partner      @relation("PartnerApiKeys", fields: [partnerId], references: [id], onDelete: Cascade)
+  keyHash              String       @unique @db.VarChar(255)
+  keyPrefix            String       @db.VarChar(16)
+  status               ApiKeyStatus @default(ACTIVE)
+  rateLimitWindowMs    Int          @default(60000)
+  rateLimitMaxRequests Int          @default(100)
+  monthlyQuota         Int          @default(100000)
+  quotaUsed            Int          @default(0)
+  expiresAt            DateTime?
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  @@index([organizationId])
+  @@index([partnerId])
+  @@index([status])
+  @@map("api_keys")
+}
+
+// ─── WebhookSubscription ──────────────────────────────────────────────────────
+
+model WebhookSubscription {
+  id             String                    @id @default(uuid())
+  organizationId String
+  partnerId      String
+  partner        Partner                   @relation("PartnerWebhooks", fields: [partnerId], references: [id], onDelete: Cascade)
+  targetUrl      String                    @db.VarChar(2000)
+  secretKey      String                    @db.VarChar(255) // secret used for request HMAC signing
+  eventTypes     String[]                  // e.g. ["booking.created", "payment.completed"]
+  status         WebhookSubscriptionStatus @default(ACTIVE)
+  createdAt      DateTime                  @default(now())
+  updatedAt      DateTime                  @updatedAt
+
+  deliveries     WebhookDeliveryLog[]      @relation("SubscriptionDeliveries")
+
+  @@index([organizationId])
+  @@index([partnerId])
+  @@index([status])
+  @@map("webhook_subscriptions")
+}
+
+// ─── WebhookDeliveryLog ───────────────────────────────────────────────────────
+
+model WebhookDeliveryLog {
+  id             String                @id @default(uuid())
+  organizationId String
+  subscriptionId String
+  subscription   WebhookSubscription   @relation("SubscriptionDeliveries", fields: [subscriptionId], references: [id], onDelete: Cascade)
+  eventType      String                @db.VarChar(150)
+  payload        Json
+  statusCode     Int?
+  responseBody   String?               @db.Text
+  deliveryStatus WebhookDeliveryStatus @default(FAILED)
+  retryCount     Int                   @default(0)
+  attemptedAt    DateTime              @default(now())
+
+  @@index([organizationId])
+  @@index([subscriptionId])
+  @@index([deliveryStatus])
+  @@index([attemptedAt])
+  @@map("webhook_delivery_logs")
+}

@@ -1,0 +1,81 @@
+// ─── Mobile, Sync, and Device Management Domain ──────────────────────────────
+//
+// Device:       Registered mobile device. Tracks deviceType, deviceToken (APNS/FCM),
+//               and tokenStatus.
+//
+// SyncLog:      Durable log of completed offline synchronization cycles.
+//
+// SyncConflict: Log of conflicts detected during synchronization, including states
+//               and conflict resolutions.
+
+enum DeviceType {
+  IOS
+  ANDROID
+}
+
+enum DeviceTokenStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+}
+
+
+
+enum ConflictResolutionStrategy {
+  SERVER_WINS
+  CLIENT_WINS
+  MERGED
+}
+
+// ─── Device ──────────────────────────────────────────────────────────────────
+
+model Device {
+  id             String            @id @default(uuid())
+  userId         String
+  user           User              @relation("UserDevices", fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  deviceType     DeviceType
+  deviceToken    String?           @db.VarChar(500)
+  tokenStatus    DeviceTokenStatus @default(ACTIVE)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([organizationId])
+  @@index([tokenStatus])
+  @@map("devices")
+}
+
+// ─── SyncLog ──────────────────────────────────────────────────────────────────
+
+model SyncLog {
+  id             String     @id @default(uuid())
+  organizationId String
+  deviceId       String
+  userId         String
+  lastSyncVersion DateTime   @default(now())
+  status         SyncStatus @default(SUCCESS)
+  createdAt      DateTime   @default(now())
+
+  @@index([organizationId])
+  @@index([deviceId])
+  @@index([userId])
+  @@map("sync_logs")
+}
+
+// ─── SyncConflict ─────────────────────────────────────────────────────────────
+
+model SyncConflict {
+  id             String                     @id @default(uuid())
+  organizationId String
+  entityName     String                     @db.VarChar(100) // e.g. "Booking"
+  entityId       String                     @db.VarChar(255)
+  clientState    Json
+  serverState    Json
+  resolution     ConflictResolutionStrategy @default(SERVER_WINS)
+  resolvedAt     DateTime                   @default(now())
+
+  @@index([organizationId])
+  @@index([entityName, entityId])
+  @@map("sync_conflicts")
+}

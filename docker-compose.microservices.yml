@@ -1,0 +1,537 @@
+version: "3.8"
+
+# ─── Stayflexi Microservices Local Stack ─────────────────────────────────────
+# Runs all 10 microservices + infrastructure locally.
+#
+# Quick start:
+#   cp .env.local .env
+#   docker compose -f docker-compose.microservices.yml up -d
+#
+# Infrastructure only (fastest for local dev):
+#   docker compose -f docker-compose.microservices.yml up -d postgres redis kafka
+#   Then run individual services with: cd services/<name> && npm run dev
+#
+# Health checks:
+#   curl http://localhost:8080/health/ready   (api-gateway)
+#   curl http://localhost:3001/health/ready   (auth-service)
+
+networks:
+  stayflexi:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  zookeeper_data:
+  kafka_data:
+
+x-service-env: &service-env
+  DATABASE_URL: postgresql://stayflexi:stayflexi_dev@postgres:5432/stayflexi
+  REDIS_URL: redis://redis:6379
+  JWT_SECRET: ${JWT_SECRET:-local-dev-secret-min-64-chars-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+  SERVICE_KEY: ${SERVICE_KEY:-local-service-key}
+  KAFKA_BROKERS: kafka:9092
+  KAFKA_ENABLED: "false"
+  NODE_ENV: development
+  LOG_LEVEL: debug
+  JAEGER_ENABLED: "false"
+  JAEGER_ENDPOINT: http://localhost:14268/api/traces
+
+x-service-defaults: &service-defaults
+  restart: on-failure
+  networks:
+    - stayflexi
+
+services:
+  # ─── Infrastructure ─────────────────────────────────────────────────────────
+
+  postgres:
+    image: postgres:16-alpine
+    <<: *service-defaults
+    environment:
+      POSTGRES_DB: stayflexi
+      POSTGRES_USER: stayflexi
+      POSTGRES_PASSWORD: stayflexi_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stayflexi -d stayflexi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    <<: *service-defaults
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --save 60 1
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    <<: *service-defaults
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+    healthcheck:
+      test: ["CMD-SHELL", "echo ruok | nc localhost 2181 | grep imok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    <<: *service-defaults
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_RETENTION_HOURS: 168
+    ports:
+      - "29092:29092"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # ─── API Gateway ────────────────────────────────────────────────────────────
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: infrastructure/gateway/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      NODE_ENV: development
+      JWT_SECRET: ${JWT_SECRET:-local-dev-secret-min-64-chars-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}
+      SERVICE_KEY: ${SERVICE_KEY:-local-service-key}
+      REDIS_URL: redis://redis:6379
+      RATE_LIMIT_WINDOW_MS: "60000"
+      RATE_LIMIT_MAX: "1000"
+      CORS_ORIGINS: "*"
+      SERVICE_AUTH_URL: http://auth-service:3001
+      SERVICE_ORGANIZATION_URL: http://organization-service:3002
+      SERVICE_HOTEL_URL: http://hotel-service:3003
+      SERVICE_INVENTORY_URL: http://inventory-service:3004
+      SERVICE_BOOKING_URL: http://booking-service:3005
+      SERVICE_PAYMENT_URL: http://payment-service:3006
+      SERVICE_OTA_URL: http://ota-service:3007
+      SERVICE_ANALYTICS_URL: http://analytics-service:3008
+      SERVICE_NOTIFICATION_URL: http://notification-service:3009
+      SERVICE_WORKFLOW_URL: http://workflow-service:3010
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # ─── Backend Services ────────────────────────────────────────────────────────
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3001"
+    ports:
+      - "3001:3001"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3001/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  organization-service:
+    build:
+      context: .
+      dockerfile: services/organization-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      auth-service:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3002"
+    ports:
+      - "3002:3002"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3002/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  hotel-service:
+    build:
+      context: .
+      dockerfile: services/hotel-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      organization-service:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3003"
+    ports:
+      - "3003:3003"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3003/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  inventory-service:
+    build:
+      context: .
+      dockerfile: services/inventory-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      hotel-service:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3004"
+    ports:
+      - "3004:3004"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3004/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  booking-service:
+    build:
+      context: .
+      dockerfile: services/booking-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      inventory-service:
+        condition: service_healthy
+      payment-service:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3005"
+      BOOKING_LOCK_TTL_MS: "30000"
+      BOOKING_LOCK_RETRY_COUNT: "5"
+      BOOKING_LOCK_RETRY_DELAY_MS: "200"
+      MAX_ROOMS_PER_BOOKING: "10"
+      MAX_ADVANCE_BOOKING_DAYS: "365"
+    ports:
+      - "3005:3005"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3005/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: services/payment-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3006"
+      DEFAULT_TAX_RATE: "0.10"
+      MAX_REFUND_DAYS: "30"
+    ports:
+      - "3006:3006"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3006/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  ota-service:
+    build:
+      context: .
+      dockerfile: services/ota-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      inventory-service:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3007"
+      OTA_SYNC_INTERVAL_MS: "300000"
+    ports:
+      - "3007:3007"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3007/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  analytics-service:
+    build:
+      context: .
+      dockerfile: services/analytics-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3008"
+    ports:
+      - "3008:3008"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3008/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: services/notification-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3009"
+      EMAIL_FROM: noreply@stayflexi.com
+    ports:
+      - "3009:3009"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3009/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  workflow-service:
+    build:
+      context: .
+      dockerfile: services/workflow-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3010"
+    ports:
+      - "3010:3010"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3010/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  pricing-engine-service:
+    build:
+      context: .
+      dockerfile: services/pricing-engine-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3011"
+    ports:
+      - "3011:3011"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3011/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  revenue-management-service:
+    build:
+      context: .
+      dockerfile: services/revenue-management-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3012"
+    ports:
+      - "3012:3012"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3012/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  forecasting-service:
+    build:
+      context: .
+      dockerfile: services/forecasting-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3013"
+    ports:
+      - "3013:3013"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3013/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  recommendation-service:
+    build:
+      context: .
+      dockerfile: services/recommendation-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3014"
+    ports:
+      - "3014:3014"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3014/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  ml-service:
+    build:
+      context: .
+      dockerfile: services/ml-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3015"
+    ports:
+      - "3015:3015"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3015/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  search-service:
+    build:
+      context: .
+      dockerfile: services/search-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3016"
+    ports:
+      - "3016:3016"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3016/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  discovery-service:
+    build:
+      context: .
+      dockerfile: services/discovery-service/Dockerfile
+    <<: *service-defaults
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *service-env
+      PORT: "3017"
+    ports:
+      - "3017:3017"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3017/health/live || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+
