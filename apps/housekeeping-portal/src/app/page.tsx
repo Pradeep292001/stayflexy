@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@stayflexi/shared-design-system"
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@smartflexi/shared-design-system"
 
 export default function HousekeepingPortal() {
   const [tasks, setTasks] = useState([

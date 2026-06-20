@@ -44,7 +44,7 @@ export class EventPublisher {
   async publishInventoryReserved(payload: InventoryReservedPayload): Promise<void> {
     try {
       await this.redis.xadd(
-        'stayflexi:events:inventory.reserved',
+        'smartflexi:events:inventory.reserved',
         '*',
         'event', 'inventory.reserved',
         'hotelId', payload.hotelId,
@@ -63,7 +63,7 @@ export class EventPublisher {
   async publishInventoryReleased(payload: InventoryReleasedPayload): Promise<void> {
     try {
       await this.redis.xadd(
-        'stayflexi:events:inventory.released',
+        'smartflexi:events:inventory.released',
         '*',
         'event', 'inventory.released',
         'hotelId', payload.hotelId,

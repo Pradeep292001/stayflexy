@@ -2,7 +2,7 @@ import type Redis from 'ioredis'
 import type { AuthUserResponse } from '../dtos/auth.dto'
 
 export class SessionCache {
-  private readonly KEY_PREFIX = 'stayflexi:auth:session'
+  private readonly KEY_PREFIX = 'smartflexi:auth:session'
 
   constructor(private readonly redis: Redis) {}
 
@@ -29,11 +29,11 @@ export class SessionCache {
   }
 
   async blacklistToken(jti: string, expiresInSeconds: number): Promise<void> {
-    await this.redis.setex(`stayflexi:auth:blacklist:${jti}`, expiresInSeconds, '1')
+    await this.redis.setex(`smartflexi:auth:blacklist:${jti}`, expiresInSeconds, '1')
   }
 
   async isTokenBlacklisted(jti: string): Promise<boolean> {
-    const exists = await this.redis.exists(`stayflexi:auth:blacklist:${jti}`)
+    const exists = await this.redis.exists(`smartflexi:auth:blacklist:${jti}`)
     return exists === 1
   }
 }

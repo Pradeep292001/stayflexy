@@ -7,38 +7,38 @@ export class PricingCache {
   constructor(private readonly redis: Redis) {}
 
   async getRate(roomTypeId: string, dateStr: string): Promise<number | null> {
-    const val = await this.redis.get(`stayflexi:pricing:rate:${roomTypeId}:${dateStr}`).catch(() => null)
+    const val = await this.redis.get(`smartflexi:pricing:rate:${roomTypeId}:${dateStr}`).catch(() => null)
     return val ? Number(val) : null
   }
 
   async setRate(roomTypeId: string, dateStr: string, rate: number): Promise<void> {
-    await this.redis.setex(`stayflexi:pricing:rate:${roomTypeId}:${dateStr}`, RATE_TTL, String(rate)).catch(() => {})
+    await this.redis.setex(`smartflexi:pricing:rate:${roomTypeId}:${dateStr}`, RATE_TTL, String(rate)).catch(() => {})
   }
 
   async invalidateRate(roomTypeId: string, dateStr: string): Promise<void> {
-    await this.redis.del(`stayflexi:pricing:rate:${roomTypeId}:${dateStr}`).catch(() => {})
+    await this.redis.del(`smartflexi:pricing:rate:${roomTypeId}:${dateStr}`).catch(() => {})
   }
 
   async invalidateHotelRates(hotelId: string): Promise<void> {
     // Scan for all rate keys for this hotel's room types is complex — use a hotel-level dirty flag
-    await this.redis.set(`stayflexi:pricing:dirty:${hotelId}`, '1', 'EX', RATE_TTL).catch(() => {})
+    await this.redis.set(`smartflexi:pricing:dirty:${hotelId}`, '1', 'EX', RATE_TTL).catch(() => {})
   }
 
   async isHotelDirty(hotelId: string): Promise<boolean> {
-    const val = await this.redis.get(`stayflexi:pricing:dirty:${hotelId}`).catch(() => null)
+    const val = await this.redis.get(`smartflexi:pricing:dirty:${hotelId}`).catch(() => null)
     return val !== null
   }
 
   async clearHotelDirty(hotelId: string): Promise<void> {
-    await this.redis.del(`stayflexi:pricing:dirty:${hotelId}`).catch(() => {})
+    await this.redis.del(`smartflexi:pricing:dirty:${hotelId}`).catch(() => {})
   }
 
   async getOccupancy(hotelId: string, dateStr: string): Promise<number | null> {
-    const val = await this.redis.get(`stayflexi:pricing:occupancy:${hotelId}:${dateStr}`).catch(() => null)
+    const val = await this.redis.get(`smartflexi:pricing:occupancy:${hotelId}:${dateStr}`).catch(() => null)
     return val ? Number(val) : null
   }
 
   async setOccupancy(hotelId: string, dateStr: string, occupancy: number): Promise<void> {
-    await this.redis.setex(`stayflexi:pricing:occupancy:${hotelId}:${dateStr}`, OCCUPANCY_TTL, String(occupancy)).catch(() => {})
+    await this.redis.setex(`smartflexi:pricing:occupancy:${hotelId}:${dateStr}`, OCCUPANCY_TTL, String(occupancy)).catch(() => {})
   }
 }

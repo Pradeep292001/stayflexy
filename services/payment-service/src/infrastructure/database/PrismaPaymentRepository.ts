@@ -1,13 +1,13 @@
-import { getPrismaClient, Prisma } from '@stayflexi/shared-database'
-import { buildPaginationMeta } from '@stayflexi/shared-types'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { getPrismaClient, Prisma } from '@smartflexi/shared-database'
+import { buildPaginationMeta } from '@smartflexi/shared-types'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import type { PrismaClient } from '@prisma/client'
 import { Payment } from '../../domain/entities/Payment'
 import { Refund } from '../../domain/entities/Refund'
 import type { PaymentProps, PaymentStatus, PaymentMethod } from '../../domain/entities/Payment'
 import type { RefundProps, RefundStatus } from '../../domain/entities/Refund'
 import type { IPaymentRepository, CreatePaymentData, CreateRefundData, PaymentSearchParams } from '../../domain/repositories/IPaymentRepository'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 import { randomUUID } from 'crypto'
 
 type PrismaPayment = Prisma.PaymentGetPayload<Record<string, never>>
@@ -166,7 +166,7 @@ export class PrismaPaymentRepository implements IPaymentRepository {
     await this.db.paymentAudit.create({
       data: {
         paymentId,
-        eventType: eventType as PrismaPayment['paymentStatus'],
+        eventType: eventType as any,
         eventDescription: description,
         performedById,
         ...(metadata && { metadata: metadata as Prisma.InputJsonValue }),

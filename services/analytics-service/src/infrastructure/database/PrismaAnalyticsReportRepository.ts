@@ -1,4 +1,4 @@
-import { getPrismaClient } from '@stayflexi/shared-database'
+import { getPrismaClient } from '@smartflexi/shared-database'
 import type { PrismaClient } from '@prisma/client'
 import { AnalyticsReport } from '../../domain/entities/AnalyticsReport'
 import type { AnalyticsReportProps, ReportStatus, ReportType } from '../../domain/entities/AnalyticsReport'
@@ -64,7 +64,7 @@ export class PrismaAnalyticsReportRepository implements IAnalyticsReportReposito
       where: { id },
       data: {
         reportStatus: data.reportStatus,
-        ...(data.reportData !== undefined && { reportData: data.reportData }),
+        ...(data.reportData !== undefined && { reportData: data.reportData as any }),
         ...(data.errorMessage !== undefined && { errorMessage: data.errorMessage }),
         ...(data.completedAt !== undefined && { completedAt: data.completedAt }),
       },

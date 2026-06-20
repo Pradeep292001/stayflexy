@@ -1,4 +1,4 @@
-import { NotFoundError, ConflictError } from '@stayflexi/shared-errors'
+import { NotFoundError, ConflictError } from '@smartflexi/shared-errors'
 import type { IOtaProviderRepository } from '../../domain/repositories/IOtaProviderRepository'
 import type { IOtaMappingRepository } from '../../domain/repositories/IOtaMappingRepository'
 import type { ISyncJobRepository } from '../../domain/repositories/ISyncJobRepository'
@@ -8,7 +8,7 @@ import type { OtaDistributedLock } from '../../infrastructure/locking/OtaDistrib
 import type { OtaEventPublisher } from '../../infrastructure/events/OtaEventPublisher'
 import type { AdapterFactory } from '../../adapters/AdapterFactory'
 import type { SyncRatesDto } from '../dtos/ota.dto'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class SyncRates {
   constructor(

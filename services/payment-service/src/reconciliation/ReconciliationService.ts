@@ -1,6 +1,6 @@
 import type { PrismaClient } from '@prisma/client'
-import { getPrismaClient } from '@stayflexi/shared-database'
-import type { Logger } from '@stayflexi/shared-logger'
+import { getPrismaClient } from '@smartflexi/shared-database'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { IPaymentRepository } from '../domain/repositories/IPaymentRepository'
 
 export interface ReconciliationReport {

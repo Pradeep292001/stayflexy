@@ -13,7 +13,7 @@ export class EventPublisher {
   ): Promise<void> {
     const eventId = uuidv4();
     await this.redis.xadd(
-      `stayflexi:events:${eventType}`,
+      `smartflexi:events:${eventType}`,
       '*',
       'eventId', eventId,
       'eventType', eventType,

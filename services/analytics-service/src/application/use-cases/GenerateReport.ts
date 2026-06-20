@@ -4,7 +4,7 @@ import type { IAnalyticsReportRepository } from '../../domain/repositories/IAnal
 import type { ReportAggregator } from '../../aggregators/ReportAggregator'
 import type { ExportGenerator } from '../../exports/ExportGenerator'
 import type { GenerateReportDto } from '../dtos/analytics.dto'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class GenerateReport {
   constructor(

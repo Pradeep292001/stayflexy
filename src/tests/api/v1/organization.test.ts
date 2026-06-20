@@ -1,5 +1,6 @@
 // FILE: src/tests/api/v1/organization.test.ts
 import { test, expect, type APIRequestContext } from "@playwright/test";
+import { prisma } from "../../../common/lib/prisma";
 
 const AUTH_BASE = "/api/v1/auth";
 const ORG_BASE = "/api/v1/organizations";
@@ -49,6 +50,18 @@ test.describe("POST /api/v1/organizations — create organization", () => {
       email: `super-admin+${Date.now()}@example.com`,
       organizationName: "Super Admin Org",
     });
+    await prisma.user.update({
+      where: { id: user.userId },
+      data: { primaryRole: "SUPER_ADMIN", organizationId: null },
+    });
+    if (user.organizationId) {
+      await prisma.organizationMember.deleteMany({
+        where: { organizationId: user.organizationId },
+      });
+      await prisma.organization.delete({
+        where: { id: user.organizationId },
+      });
+    }
     superAdminToken = user.accessToken;
   });
 

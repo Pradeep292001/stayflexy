@@ -1,5 +1,5 @@
 import type { SyncProcessor } from '../processors/SyncProcessor'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class RetryWorker {
   private timer: ReturnType<typeof setInterval> | null = null

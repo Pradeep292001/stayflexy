@@ -1,2 +1,2 @@
-import { initTracer } from '@stayflexi/shared-observability'
-initTracer('developer-platform-service', { enabled: process.env['OTEL_ENABLED'] !== 'false' })
+import { initTracer } from '@smartflexi/shared-observability'
+initTracer('local', { enabled: process.env['OTEL_ENABLED'] === 'true' })

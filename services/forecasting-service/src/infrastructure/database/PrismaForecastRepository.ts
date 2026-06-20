@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@stayflexi/shared-database'
+import type { PrismaClient } from '@smartflexi/shared-database'
 import type { ForecastDataPointProps } from '../../algorithms/ForecastEngine'
 
 type AnyClient = PrismaClient & Record<string, any>

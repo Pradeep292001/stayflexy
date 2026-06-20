@@ -1,4 +1,4 @@
-# Production Readiness Checklist — Stayflexi v2.0.0
+# Production Readiness Checklist — Smartflexi v2.0.0
 
 > Last updated: 2026-05-18  
 > All items must be checked before any production deployment. Items marked with a service name apply only to that service.
@@ -11,35 +11,35 @@
 - [ ] Cluster version is Kubernetes 1.29 or later (check: `kubectl version --short`)
 - [ ] Minimum 3 worker nodes across 3 availability zones
 - [ ] Node auto-provisioner or Cluster Autoscaler configured
-- [ ] `stayflexi` namespace created: `kubectl apply -f infrastructure/kubernetes/namespace.yaml`
+- [ ] `smartflexi` namespace created: `kubectl apply -f infrastructure/kubernetes/namespace.yaml`
 - [ ] RBAC policies applied: `kubectl apply -f infrastructure/kubernetes/rbac.yaml`
 - [ ] ConfigMap applied: `kubectl apply -f infrastructure/kubernetes/configmap.yaml`
 - [ ] Ingress controller (nginx-ingress) deployed and healthy
 - [ ] Ingress resource applied: `kubectl apply -f infrastructure/kubernetes/ingress.yaml`
-- [ ] Image pull secret `regcred` configured in `stayflexi` namespace: `kubectl get secret regcred -n stayflexi`
+- [ ] Image pull secret `regcred` configured in `smartflexi` namespace: `kubectl get secret regcred -n smartflexi`
 
 ### Docker Images
 - [ ] All 11 service images built and pushed to container registry with tag matching `version: "2.0.0"` in deployment manifests
-  - `stayflexi/auth-service:2.0.0`
-  - `stayflexi/organization-service:2.0.0`
-  - `stayflexi/hotel-service:2.0.0`
-  - `stayflexi/inventory-service:2.0.0`
-  - `stayflexi/booking-service:2.0.0`
-  - `stayflexi/payment-service:2.0.0`
-  - `stayflexi/ota-service:2.0.0`
-  - `stayflexi/analytics-service:2.0.0`
-  - `stayflexi/notification-service:2.0.0`
-  - `stayflexi/workflow-service:2.0.0`
-  - `stayflexi/api-gateway:2.0.0`
-- [ ] All images scanned with Trivy (zero critical CVEs): `trivy image stayflexi/booking-service:2.0.0`
+  - `smartflexi/auth-service:2.0.0`
+  - `smartflexi/organization-service:2.0.0`
+  - `smartflexi/hotel-service:2.0.0`
+  - `smartflexi/inventory-service:2.0.0`
+  - `smartflexi/booking-service:2.0.0`
+  - `smartflexi/payment-service:2.0.0`
+  - `smartflexi/ota-service:2.0.0`
+  - `smartflexi/analytics-service:2.0.0`
+  - `smartflexi/notification-service:2.0.0`
+  - `smartflexi/workflow-service:2.0.0`
+  - `smartflexi/api-gateway:2.0.0`
+- [ ] All images scanned with Trivy (zero critical CVEs): `trivy image smartflexi/booking-service:2.0.0`
 - [ ] All images run as non-root user (UID 1001, confirmed in Dockerfiles)
 
 ### Kubernetes Manifests
 - [ ] All service deployments applied: `kubectl apply -f infrastructure/kubernetes/services/`
-- [ ] All HPA objects created and reporting metrics: `kubectl get hpa -n stayflexi`
-- [ ] All service Service objects created: `kubectl get svc -n stayflexi`
-- [ ] PodDisruptionBudgets applied for all services: `kubectl get pdb -n stayflexi`
-- [ ] PersistentVolumeClaims for PostgreSQL bound: `kubectl get pvc -n stayflexi`
+- [ ] All HPA objects created and reporting metrics: `kubectl get hpa -n smartflexi`
+- [ ] All service Service objects created: `kubectl get svc -n smartflexi`
+- [ ] PodDisruptionBudgets applied for all services: `kubectl get pdb -n smartflexi`
+- [ ] PersistentVolumeClaims for PostgreSQL bound: `kubectl get pvc -n smartflexi`
 - [ ] StorageClass with `WaitForFirstConsumer` binding mode configured
 
 ---
@@ -139,15 +139,15 @@ kafka-topics.sh --create --topic workflow.events \
 ## Security
 
 - [ ] `JWT_SECRET` generated with: `openssl rand -hex 32` (64 hex chars = 256-bit entropy)
-- [ ] `JWT_SECRET` stored in Kubernetes Secret `stayflexi-jwt-secret`, NOT in ConfigMap
-- [ ] `SERVICE_KEY` generated per service with `openssl rand -hex 16` and stored in `stayflexi-service-secret`
+- [ ] `JWT_SECRET` stored in Kubernetes Secret `smartflexi-jwt-secret`, NOT in ConfigMap
+- [ ] `SERVICE_KEY` generated per service with `openssl rand -hex 16` and stored in `smartflexi-service-secret`
 - [ ] CORS `allowedOrigins` in `infrastructure/gateway/src/middleware/security.ts` does NOT include `*` in production; only production domains listed
 - [ ] HTTPS enforced at ingress; HTTP redirects to HTTPS via `nginx.ingress.kubernetes.io/ssl-redirect: "true"`
 - [ ] TLS certificates issued via cert-manager with Let's Encrypt or internal CA
 - [ ] cert-manager ClusterIssuer verified: `kubectl get clusterissuer`
 - [ ] Rate limiting at gateway: `maxRequests = 100` per 60-second window (in `infrastructure/gateway/src/middleware/rateLimit.ts`)
 - [ ] `BruteForceProtector` in auth-service: max 5 attempts per 15-minute window (`services/auth-service/src/application/services/BruteForceProtector.ts`)
-- [ ] Kubernetes Secrets RBAC: only service accounts in `stayflexi` namespace can read their respective secrets
+- [ ] Kubernetes Secrets RBAC: only service accounts in `smartflexi` namespace can read their respective secrets
 - [ ] No secrets hard-coded in any Dockerfile (confirmed via `grep -rn "SECRET\|PASSWORD\|KEY" services/*/Dockerfile`)
 - [ ] Network policies applied restricting pod-to-pod traffic to service mesh only
 - [ ] Container security context enforced: `runAsNonRoot: true`, `readOnlyRootFilesystem: true`, `allowPrivilegeEscalation: false` (confirmed in `infrastructure/kubernetes/services/booking-service/deployment.yaml`)
@@ -178,12 +178,12 @@ kafka-topics.sh --create --topic workflow.events \
 
 ## Service Health & Availability
 
-- [ ] All 11 service pods in `Running` state: `kubectl get pods -n stayflexi`
-- [ ] All readiness probes passing: `kubectl get pods -n stayflexi -o wide` (all READY)
+- [ ] All 11 service pods in `Running` state: `kubectl get pods -n smartflexi`
+- [ ] All readiness probes passing: `kubectl get pods -n smartflexi -o wide` (all READY)
 - [ ] Liveness probes configured with `initialDelaySeconds: 30`, `periodSeconds: 20`, `failureThreshold: 3`
 - [ ] Readiness probes configured with `initialDelaySeconds: 10`, `periodSeconds: 10`, `successThreshold: 1`
 - [ ] Resource requests and limits set for all containers (confirmed in deployment manifests)
-- [ ] HPA configured for all services: `kubectl get hpa -n stayflexi`
+- [ ] HPA configured for all services: `kubectl get hpa -n smartflexi`
   - [ ] `booking-service-hpa`: minReplicas=3, maxReplicas=10, CPU threshold=70%
   - [ ] `api-gateway-hpa`: minReplicas=2, maxReplicas=6
   - [ ] All other services: minReplicas=2, maxReplicas=8
@@ -200,10 +200,10 @@ kafka-topics.sh --create --topic workflow.events \
 - [ ] `platform-validation` test suite passing: `cd platform-validation && npm test`
 - [ ] Docker image vulnerability scan step in pipeline with Trivy; pipeline fails on critical CVEs
 - [ ] Secrets stored in Kubernetes Secrets, referenced via `secretKeyRef` in all deployment manifests
-- [ ] No secrets in ConfigMaps (confirmed via `kubectl get configmap stayflexi-config -n stayflexi -o yaml | grep -i secret`)
+- [ ] No secrets in ConfigMaps (confirmed via `kubectl get configmap smartflexi-config -n smartflexi -o yaml | grep -i secret`)
 - [ ] Production deployment requires manual approval gate (environment protection rule)
-- [ ] Deployment pipeline performs `kubectl rollout status deployment/<name> -n stayflexi --timeout=5m` as post-deploy verification
-- [ ] Rollback procedure tested: `kubectl rollout undo deployment/<name> -n stayflexi`
+- [ ] Deployment pipeline performs `kubectl rollout status deployment/<name> -n smartflexi --timeout=5m` as post-deploy verification
+- [ ] Rollback procedure tested: `kubectl rollout undo deployment/<name> -n smartflexi`
 
 ---
 

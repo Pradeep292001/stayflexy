@@ -51,7 +51,7 @@ export const useWidgetStore = create<WidgetState>()(
       resetWidgets: () => set({ widgets: defaultWidgets })
     }),
     {
-      name: "stayflexi-widgets-storage",
+      name: "smartflexi-widgets-storage",
       storage: createJSONStorage(() => localStorage),
     }
   )

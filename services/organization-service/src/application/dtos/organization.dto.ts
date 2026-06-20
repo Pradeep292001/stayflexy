@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { emailSchema, slugSchema } from '@stayflexi/shared-validation'
+import { emailSchema, slugSchema } from '@smartflexi/shared-validation'
 
 export const createOrgDtoSchema = z.object({
   name: z.string().min(2).max(200),

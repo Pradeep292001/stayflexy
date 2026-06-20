@@ -1,4 +1,4 @@
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import { BaseOtaAdapter } from './BaseOtaAdapter'
 import type {
   InventoryPushRequest,

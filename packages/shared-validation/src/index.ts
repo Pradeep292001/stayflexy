@@ -35,7 +35,7 @@ export function validatePartial<T extends object>(
   schema: ZodSchema<T>,
   data: unknown
 ): Partial<T> {
-  const partialSchema = (schema as z.ZodObject<z.ZodRawShape>).partial()
+  const partialSchema = (schema as unknown as z.ZodObject<z.ZodRawShape>).partial()
   return validate(partialSchema, data) as Partial<T>
 }
 

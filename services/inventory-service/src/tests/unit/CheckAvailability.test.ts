@@ -1,6 +1,6 @@
 import { CheckAvailability } from '../../application/use-cases/CheckAvailability'
 import { Inventory } from '../../domain/entities/Inventory'
-import { BadRequestError } from '@stayflexi/shared-errors'
+import { BadRequestError } from '@smartflexi/shared-errors'
 import type { IInventoryRepository } from '../../domain/repositories/IInventoryRepository'
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────

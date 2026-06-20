@@ -2,8 +2,8 @@
 // When ILedgerRepository is provided, persists proper LedgerEntry rows.
 // When absent, falls back to PaymentAudit-based storage for backward compatibility.
 import type { PrismaClient } from '@prisma/client'
-import { getPrismaClient, Prisma } from '@stayflexi/shared-database'
-import type { Logger } from '@stayflexi/shared-logger'
+import { getPrismaClient, Prisma } from '@smartflexi/shared-database'
+import type { Logger } from '@smartflexi/shared-logger'
 import { LedgerEntry } from '../domain/entities/LedgerEntry'
 import type { LedgerEntryProps, LedgerEntryType, LedgerCategory } from '../domain/entities/LedgerEntry'
 import type { ILedgerRepository } from '../domain/repositories/ILedgerRepository'

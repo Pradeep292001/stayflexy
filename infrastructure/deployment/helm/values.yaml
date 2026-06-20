@@ -6,22 +6,22 @@ global:
 postgresql:
   enabled: false
   external:
-    host: postgres.stayflexi.svc.cluster.local
+    host: postgres.smartflexi.svc.cluster.local
     port: 5432
-    database: stayflexi
-    existingSecret: stayflexi-db-secret
+    database: smartflexi
+    existingSecret: smartflexi-db-secret
 
 redis:
   enabled: false
   external:
-    host: redis.stayflexi.svc.cluster.local
+    host: redis.smartflexi.svc.cluster.local
     port: 6379
-    existingSecret: stayflexi-redis-secret
+    existingSecret: smartflexi-redis-secret
 
 ingress:
   enabled: true
   className: nginx
-  host: api.stayflexi.com
+  host: api.smartflexi.com
   tls: true
   annotations:
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
@@ -35,7 +35,7 @@ services:
     enabled: true
     replicaCount: 3
     image:
-      repository: stayflexi/api-gateway
+      repository: smartflexi/api-gateway
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -56,13 +56,13 @@ services:
     env:
       RATE_LIMIT_WINDOW_MS: "60000"
       RATE_LIMIT_MAX: "100"
-      CORS_ORIGINS: "https://app.stayflexi.com,https://admin.stayflexi.com"
+      CORS_ORIGINS: "https://app.smartflexi.com,https://admin.smartflexi.com"
 
   auth-service:
     enabled: true
     replicaCount: 2
     image:
-      repository: stayflexi/auth-service
+      repository: smartflexi/auth-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -88,7 +88,7 @@ services:
     enabled: true
     replicaCount: 2
     image:
-      repository: stayflexi/organization-service
+      repository: smartflexi/organization-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -112,7 +112,7 @@ services:
     enabled: true
     replicaCount: 2
     image:
-      repository: stayflexi/hotel-service
+      repository: smartflexi/hotel-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -136,7 +136,7 @@ services:
     enabled: true
     replicaCount: 2
     image:
-      repository: stayflexi/inventory-service
+      repository: smartflexi/inventory-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -160,7 +160,7 @@ services:
     enabled: true
     replicaCount: 3
     image:
-      repository: stayflexi/booking-service
+      repository: smartflexi/booking-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -184,7 +184,7 @@ services:
     enabled: true
     replicaCount: 3
     image:
-      repository: stayflexi/payment-service
+      repository: smartflexi/payment-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -208,7 +208,7 @@ services:
     enabled: true
     replicaCount: 2
     image:
-      repository: stayflexi/ota-service
+      repository: smartflexi/ota-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -232,7 +232,7 @@ services:
     enabled: true
     replicaCount: 2
     image:
-      repository: stayflexi/analytics-service
+      repository: smartflexi/analytics-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -256,7 +256,7 @@ services:
     enabled: true
     replicaCount: 2
     image:
-      repository: stayflexi/notification-service
+      repository: smartflexi/notification-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:
@@ -280,7 +280,7 @@ services:
     enabled: true
     replicaCount: 2
     image:
-      repository: stayflexi/workflow-service
+      repository: smartflexi/workflow-service
       tag: "2.0.0"
       pullPolicy: IfNotPresent
     service:

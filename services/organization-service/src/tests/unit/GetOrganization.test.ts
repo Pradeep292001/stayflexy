@@ -1,6 +1,6 @@
 import { GetOrganization } from '../../application/use-cases/GetOrganization'
 import { Organization } from '../../domain/entities/Organization'
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
 import type { OrganizationCache } from '../../application/services/OrganizationCache'
 

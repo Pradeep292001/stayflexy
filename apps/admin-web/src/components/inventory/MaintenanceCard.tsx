@@ -1,7 +1,7 @@
 import React from "react"
 import { MaintenanceTicket, useMaintenanceStore } from "@/infrastructure/store/maintenance-store"
 import { useRoomStore } from "@/infrastructure/store/room-store"
-import { Card, CardContent } from "@stayflexi/shared-design-system"
+import { Card, CardContent } from "@smartflexi/shared-design-system"
 import { AlertCircle, CheckCircle, Wrench, UserCheck } from "lucide-react"
 
 interface MaintenanceCardProps {

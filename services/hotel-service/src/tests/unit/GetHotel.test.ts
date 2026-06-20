@@ -1,6 +1,6 @@
 import { GetHotel } from '../../application/use-cases/GetHotel'
 import { Hotel } from '../../domain/entities/Hotel'
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IHotelRepository } from '../../domain/repositories/IHotelRepository'
 import type { HotelCache } from '../../application/services/HotelCache'
 

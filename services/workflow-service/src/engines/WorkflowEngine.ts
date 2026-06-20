@@ -3,8 +3,8 @@ import type { IAutomationRuleRepository } from '../domain/repositories/IAutomati
 import type { WorkflowCache } from '../infrastructure/cache/WorkflowCache'
 import type { ConditionEvaluator, Condition } from './ConditionEvaluator'
 import type { WorkflowStepExecutor, ActionDescriptor } from './WorkflowStepExecutor'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export interface WorkflowTriggerRequest {
   workflowName: string

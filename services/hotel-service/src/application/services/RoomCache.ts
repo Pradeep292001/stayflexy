@@ -3,7 +3,7 @@ import { Room } from '../../domain/entities/Room'
 import type { RoomProps } from '../../domain/entities/Room'
 
 export class RoomCache {
-  private readonly PREFIX = 'stayflexi:room'
+  private readonly PREFIX = 'smartflexi:room'
 
   constructor(
     private readonly redis: Redis,

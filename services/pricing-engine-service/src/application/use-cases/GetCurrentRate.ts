@@ -1,4 +1,4 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IDynamicRateRepository } from '../../domain/repositories/IDynamicRateRepository'
 import type { PricingCache } from '../../infrastructure/cache/PricingCache'
 import type { DynamicRate } from '../../domain/entities/DynamicRate'

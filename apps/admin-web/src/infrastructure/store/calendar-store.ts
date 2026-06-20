@@ -49,7 +49,7 @@ export const useCalendarStore = create<CalendarState>()(
       }
     }),
     {
-      name: "stayflexi-calendar-storage",
+      name: "smartflexi-calendar-storage",
       storage: createJSONStorage(() => sessionStorage),
     }
   )

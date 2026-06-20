@@ -1,7 +1,7 @@
-import { NotFoundError, ForbiddenError, BadRequestError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError, BadRequestError } from '@smartflexi/shared-errors'
 import type { IWorkflowExecutionRepository } from '../../domain/repositories/IWorkflowExecutionRepository'
 import type { WorkflowEngine } from '../../engines/WorkflowEngine'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export interface RetryWorkflowResult {
   executionId: string

@@ -2,7 +2,7 @@
 
 import React from "react"
 import { useDashboardStore } from "../../infrastructure/store/dashboard-store"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@stayflexi/shared-design-system"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@smartflexi/shared-design-system"
 
 export default function OccupancyWidget() {
   const { kpis } = useDashboardStore()

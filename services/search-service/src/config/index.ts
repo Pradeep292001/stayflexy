@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { loadConfig, baseServiceConfigSchema } from '@stayflexi/shared-config'
+import { loadConfig, baseServiceConfigSchema } from '@smartflexi/shared-config'
 
 const searchConfigSchema = baseServiceConfigSchema.extend({
   PORT: z.string().default('3016').transform(Number),

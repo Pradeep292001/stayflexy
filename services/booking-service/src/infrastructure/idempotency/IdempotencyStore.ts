@@ -9,7 +9,7 @@ export interface IdempotencyRecord {
 export type IdempotencyResult = IdempotencyRecord | 'PROCESSING' | null
 
 export class IdempotencyStore {
-  private readonly PREFIX = 'stayflexi:idempotency:booking'
+  private readonly PREFIX = 'smartflexi:idempotency:booking'
   private readonly PROCESSING = '__PROCESSING__'
 
   constructor(private readonly redis: Redis, private readonly ttlSeconds = 86400) {}

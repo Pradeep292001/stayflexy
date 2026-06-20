@@ -47,11 +47,27 @@ export const useAuthStore = create<AuthState>()(
       refreshToken: null,
       isAuthenticated: false,
 
-      setAuth: (accessToken, refreshToken, user) => {
+      setAuth: (accessToken, refreshToken, userObj: any) => {
+        const userId = userObj.userId || userObj.id
+        const rawRole = userObj.primaryRole || userObj.role
+        
+        let role = rawRole as string
+        if (role === "ORG_ADMIN") role = "ORGANIZATION_ADMIN"
+        if (role === "HOUSEKEEPING") role = "HOUSEKEEPER"
+
         setCookie("accessToken", accessToken, 1800) // 30 mins
         setCookie("refreshToken", refreshToken, 604800) // 7 days
-        setCookie("userRole", user.role, 604800)
-        set({ user, accessToken, refreshToken, isAuthenticated: true })
+        setCookie("userRole", role, 604800)
+        
+        const normalizedUser: User = {
+          id: userId,
+          email: userObj.email,
+          role: role as any,
+          firstName: userObj.firstName,
+          lastName: userObj.lastName,
+        }
+
+        set({ user: normalizedUser, accessToken, refreshToken, isAuthenticated: true })
       },
 
       logout: () => {
@@ -64,18 +80,21 @@ export const useAuthStore = create<AuthState>()(
       hydrateFromCookies: () => {
         const accessToken = getCookie("accessToken")
         const refreshToken = getCookie("refreshToken")
-        const role = getCookie("userRole") as User["role"] | null
+        let role = getCookie("userRole") as string | null
 
-        if (accessToken && refreshToken && role) {
+        if (accessToken && refreshToken && role && role !== "undefined" && role !== "null") {
+          if (role === "ORG_ADMIN") role = "ORGANIZATION_ADMIN"
+          if (role === "HOUSEKEEPING") role = "HOUSEKEEPER"
+
           set({
             accessToken,
             refreshToken,
             isAuthenticated: true,
             user: {
               id: "u-hydrated",
-              email: "operator@stayflexi.com",
-              role,
-              firstName: "Stayflexi",
+              email: "operator@smartflexi.com",
+              role: role as any,
+              firstName: "Smartflexi",
               lastName: "User"
             }
           })
@@ -83,7 +102,7 @@ export const useAuthStore = create<AuthState>()(
       }
     }),
     {
-      name: "stayflexi-auth-storage",
+      name: "smartflexi-auth-storage",
       storage: createJSONStorage(() => sessionStorage), // session persistence
     }
   )

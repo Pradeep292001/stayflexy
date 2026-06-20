@@ -5,13 +5,13 @@ import { GetBookingAnalytics } from '../../application/use-cases/GetBookingAnaly
 import { GetRevenueAnalytics } from '../../application/use-cases/GetRevenueAnalytics'
 import { GetReport } from '../../application/use-cases/GetReport'
 import { AnalyticsReport } from '../../domain/entities/AnalyticsReport'
-import { ForbiddenError } from '@stayflexi/shared-errors'
+import { ForbiddenError } from '@smartflexi/shared-errors'
 import type { IAnalyticsReportRepository } from '../../domain/repositories/IAnalyticsReportRepository'
 import type { IRevenueMetricRepository } from '../../domain/repositories/IRevenueMetricRepository'
 import type { KpiCalculator } from '../../aggregators/KpiCalculator'
 import type { AnalyticsCache } from '../../infrastructure/cache/AnalyticsCache'
 import type { PrismaClient } from '@prisma/client'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const mockLogger: Logger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() } as unknown as Logger
 

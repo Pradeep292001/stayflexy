@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@stayflexi/shared-database'
+import type { PrismaClient } from '@smartflexi/shared-database'
 import { ForecastDataPoint } from '../../domain/entities/ForecastDataPoint'
 import type { ForecastDataPointProps } from '../../domain/entities/ForecastDataPoint'
 

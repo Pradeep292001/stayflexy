@@ -147,10 +147,10 @@ describe('Autocomplete Trie and Prefix Generation Validation', () => {
   }
 
   it('generates correct prefix keys for autocomplete trie lookup', () => {
-    const hotelName = 'Grand Stayflexi'
+    const hotelName = 'Grand Smartflexi'
     const prefixes = generatePrefixes(hotelName)
     
-    // Check key prefixes generated for 'grand' and 'stayflexi'
+    // Check key prefixes generated for 'grand' and 'smartflexi'
     expect(prefixes).toContain('g')
     expect(prefixes).toContain('gr')
     expect(prefixes).toContain('gra')
@@ -159,8 +159,8 @@ describe('Autocomplete Trie and Prefix Generation Validation', () => {
     expect(prefixes).toContain('s')
     expect(prefixes).toContain('st')
     expect(prefixes).toContain('stay')
-    expect(prefixes).toContain('stayflexi')
-    expect(prefixes).not.toContain('grandstayflexi')
+    expect(prefixes).toContain('smartflexi')
+    expect(prefixes).not.toContain('grandsmartflexi')
   })
 })
 

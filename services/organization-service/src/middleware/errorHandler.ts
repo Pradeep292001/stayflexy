@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express'
-import { isAppError } from '@stayflexi/shared-errors'
+import { isAppError } from '@smartflexi/shared-errors'
 
 interface ValidationErrorLike extends Error {
   statusCode: number
@@ -40,7 +40,7 @@ export function errorHandler(
     return
   }
 
-  // Errors thrown by @stayflexi/shared-validation's validate()
+  // Errors thrown by @smartflexi/shared-validation's validate()
   if (isValidationError(err) && err.code === 'VALIDATION_ERROR') {
     res.status(err.statusCode).json({
       success: false,

@@ -1,7 +1,7 @@
-import { ConflictError, BadRequestError } from '@stayflexi/shared-errors'
+import { ConflictError, BadRequestError } from '@smartflexi/shared-errors'
 import type { PrismaRevenueTargetRepository } from '../../infrastructure/database/PrismaRevenueTargetRepository'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { RevenueTarget } from '../../domain/entities/RevenueTarget'
 import { REVENUE_EVENTS } from '../../events/revenueEvents'
 

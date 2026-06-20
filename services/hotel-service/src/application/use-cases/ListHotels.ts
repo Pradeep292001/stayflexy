@@ -1,7 +1,7 @@
 import type { IHotelRepository } from '../../domain/repositories/IHotelRepository'
 import type { Hotel, HotelStatus } from '../../domain/entities/Hotel'
 import type { ListHotelsDto } from '../dtos/hotel.dto'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 export class ListHotels {
   constructor(private readonly hotelRepo: IHotelRepository) {}

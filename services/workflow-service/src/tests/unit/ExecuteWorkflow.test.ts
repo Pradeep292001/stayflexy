@@ -4,8 +4,8 @@ import { ListWorkflows } from '../../application/use-cases/ListWorkflows'
 import { WorkflowExecution } from '../../domain/entities/WorkflowExecution'
 import type { IWorkflowExecutionRepository } from '../../domain/repositories/IWorkflowExecutionRepository'
 import type { WorkflowEngine } from '../../engines/WorkflowEngine'
-import { NotFoundError, BadRequestError } from '@stayflexi/shared-errors'
-import type { Logger } from '@stayflexi/shared-logger'
+import { NotFoundError, BadRequestError } from '@smartflexi/shared-errors'
+import type { Logger } from '@smartflexi/shared-logger'
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 

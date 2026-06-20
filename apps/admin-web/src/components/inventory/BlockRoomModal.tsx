@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { Button } from "@stayflexi/shared-design-system"
+import { Button } from "@smartflexi/shared-design-system"
 import { Ban, X } from "lucide-react"
 
 interface BlockRoomModalProps {

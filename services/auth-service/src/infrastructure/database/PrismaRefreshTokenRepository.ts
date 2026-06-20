@@ -1,5 +1,5 @@
-import { fromPrismaError } from '@stayflexi/shared-errors'
-import { getPrismaClient, Prisma } from '@stayflexi/shared-database'
+import { fromPrismaError } from '@smartflexi/shared-errors'
+import { getPrismaClient, Prisma } from '@smartflexi/shared-database'
 import type { PrismaClient } from '@prisma/client'
 import { RefreshToken } from '../../domain/entities/RefreshToken'
 import type { IRefreshTokenRepository, CreateRefreshTokenData } from '../../domain/repositories/IRefreshTokenRepository'

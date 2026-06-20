@@ -1,12 +1,12 @@
-# Stayflexi Enterprise Frontend & PMS UI Architecture (v4.0.0)
+# Smartflexi Enterprise Frontend & PMS UI Architecture (v4.0.0)
 
-This document certifies the frontend architecture design, folder layouts, state/API strategies, and integration guidelines for the Stayflexi Enterprise Admin Web and Property Management System (PMS) portals.
+This document certifies the frontend architecture design, folder layouts, state/API strategies, and integration guidelines for the Smartflexi Enterprise Admin Web and Property Management System (PMS) portals.
 
 ---
 
 ## 1. Frontend Monorepo Architecture
 
-The Stayflexi frontend layer is designed as a modular monorepo using npm workspaces and Next.js App Router, sharing reusable components, hooks, and styles via a shared design system workspace.
+The Smartflexi frontend layer is designed as a modular monorepo using npm workspaces and Next.js App Router, sharing reusable components, hooks, and styles via a shared design system workspace.
 
 ```mermaid
 graph TD
@@ -23,7 +23,7 @@ graph TD
 ```
 
 *   **Loose Coupling:** Each micro-frontend portal runs independently, permitting separate team ownership and isolated deployments.
-*   **Unified Brand Guidelines:** Reusable atoms, tokens, and layouts are managed inside `@stayflexi/shared-design-system` to enforce consistency.
+*   **Unified Brand Guidelines:** Reusable atoms, tokens, and layouts are managed inside `@smartflexi/shared-design-system` to enforce consistency.
 
 ---
 
@@ -32,7 +32,7 @@ graph TD
 Each workspace follows Next.js App Router directories, using TypeScript strict mode.
 
 ```
-Stayflexi/
+Smartflexi/
 ├── apps/
 │   ├── shared-design-system/         # Design system package
 │   │   ├── src/
@@ -58,11 +58,11 @@ Stayflexi/
 
 ## 3. State Management Strategy
 
-Stayflexi decouples transient client-side UI states from persistent server cache states.
+Smartflexi decouples transient client-side UI states from persistent server cache states.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                          STAYFLEXI FRONTEND STATE                       │
+│                          SMARTFLEXI FRONTEND STATE                       │
 ├────────────────────────────────────┬────────────────────────────────────┤
 │           Transient UI             │          Persistent Server         │
 │         (Zustand Stores)           │          (TanStack Query)          │
@@ -119,7 +119,7 @@ RootLayout (Providers: QueryClient, Auth, Theme)
 
 ## 7. Design System Strategy
 
-*   **Tailwind CSS + Tailwind CSS Preset:** Color palettes (HSL variables), spacing, borders, shadows, and animations are shared via `@stayflexi/shared-design-system/tailwind.config`.
+*   **Tailwind CSS + Tailwind CSS Preset:** Color palettes (HSL variables), spacing, borders, shadows, and animations are shared via `@smartflexi/shared-design-system/tailwind.config`.
 *   **Shadcn UI + Radix Primitives:** Built-in accessibility (WAI-ARIA compliance, screen reader support, keyboard navigation) comes pre-configured via Radix UI primitives.
 *   **Multi-tenant Branding:** CSS variables (like `--primary` and `--radius`) are configured dynamically at root layouts based on organization metadata to apply custom white-labeled themes.
 
@@ -136,10 +136,10 @@ RootLayout (Providers: QueryClient, Auth, Theme)
 
 *   **Docker Multi-stage Builds:** Standardized Dockerfiles for each portal package compile static Next.js artifacts and serve them via an optimized Node.js process or Nginx server.
 *   **Subdomain routing via Ingress:** 
-    *   `admin.stayflexi.com` -> `admin-web` service pod
-    *   `desk.stayflexi.com` -> `staff-portal` service pod
-    *   `housekeeping.stayflexi.com` -> `housekeeping-portal` service pod
-    *   `corporate.stayflexi.com` -> `corporate-portal` service pod
+    *   `admin.smartflexi.com` -> `admin-web` service pod
+    *   `desk.smartflexi.com` -> `staff-portal` service pod
+    *   `housekeeping.smartflexi.com` -> `housekeeping-portal` service pod
+    *   `corporate.smartflexi.com` -> `corporate-portal` service pod
 
 ---
 

@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
-import { isAppError } from '@stayflexi/shared-errors';
+import { isAppError } from '@smartflexi/shared-errors';
 
 export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction): void {
   const correlationId = req.headers['x-correlation-id'] as string | undefined;

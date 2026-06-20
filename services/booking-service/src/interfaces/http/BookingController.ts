@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { validate } from '@stayflexi/shared-validation'
-import { UnauthorizedError } from '@stayflexi/shared-errors'
-import { successResponse, paginatedSuccess } from '@stayflexi/shared-types'
+import { validate } from '@smartflexi/shared-validation'
+import { UnauthorizedError } from '@smartflexi/shared-errors'
+import { successResponse, paginatedSuccess } from '@smartflexi/shared-types'
 import {
   createBookingSchema, patchBookingSchema, cancelBookingSchema, searchBookingSchema,
 } from '../../application/dtos/booking.dto'
@@ -12,7 +12,7 @@ import type { CheckIn } from '../../application/use-cases/CheckIn'
 import type { CheckOut } from '../../application/use-cases/CheckOut'
 import type { SearchBookings } from '../../application/use-cases/SearchBookings'
 import type { PatchBooking } from '../../application/use-cases/PatchBooking'
-import type { BookingConfig } from '../../config'
+import type { BookingConfig } from '../../config/index'
 import type { FullBooking } from '../../domain/repositories/IBookingRepository'
 
 function serializeFullBooking(fb: FullBooking) {
@@ -46,7 +46,7 @@ export class BookingController {
   create = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId, orgId, correlationId } = this.getAuth(req)
-      const dto = validate(createBookingSchema, req.body)
+      const dto = validate<any>(createBookingSchema as any, req.body)
       const result = await this.createBookingUC.execute(dto, {
         organizationId: orgId, userId, correlationId,
         maxAdvanceBookingDays: this.config.MAX_ADVANCE_BOOKING_DAYS,
@@ -71,7 +71,7 @@ export class BookingController {
       const { userId, orgId, correlationId } = this.getAuth(req)
       const { id } = req.params
       if (!id) throw new Error('Missing id')
-      const dto = validate(patchBookingSchema, req.body)
+      const dto = validate<any>(patchBookingSchema as any, req.body)
       const booking = await this.patchBookingUC.execute(id, dto, userId, orgId, correlationId)
       res.json({ ...successResponse(booking.toJSON(), correlationId) })
     } catch (err) { next(err) }
@@ -82,7 +82,7 @@ export class BookingController {
       const { userId, orgId, correlationId } = this.getAuth(req)
       const { id } = req.params
       if (!id) throw new Error('Missing id')
-      const dto = validate(cancelBookingSchema, req.body)
+      const dto = validate<any>(cancelBookingSchema as any, req.body)
       const result = await this.cancelBookingUC.execute(id, dto, userId, orgId, correlationId)
       res.json({ ...successResponse(serializeFullBooking(result), correlationId) })
     } catch (err) { next(err) }
@@ -111,7 +111,7 @@ export class BookingController {
   search = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { orgId, correlationId } = this.getAuth(req)
-      const dto = validate(searchBookingSchema, req.query as Record<string, string>)
+      const dto = validate<any>(searchBookingSchema as any, req.query as Record<string, string>)
       const result = await this.searchBookingsUC.execute(dto, orgId)
       res.json({
         success: true, data: result.data.map(serializeFullBooking), meta: result.meta, correlationId,
@@ -122,7 +122,7 @@ export class BookingController {
   list = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { orgId, correlationId } = this.getAuth(req)
-      const dto = validate(searchBookingSchema, req.query as Record<string, string>)
+      const dto = validate<any>(searchBookingSchema as any, req.query as Record<string, string>)
       const result = await this.searchBookingsUC.execute(dto, orgId)
       res.json({
         success: true, data: result.data.map(serializeFullBooking), meta: result.meta, correlationId,

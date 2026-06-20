@@ -1,13 +1,13 @@
-import { BadRequestError, ConflictError } from '@stayflexi/shared-errors'
+import { BadRequestError, ConflictError } from '@smartflexi/shared-errors'
 import type { IBookingRepository, FullBooking } from '../../domain/repositories/IBookingRepository'
 import type { IInventoryRepository } from '../../domain/repositories/IInventoryRepository'
 import type { RedisDistributedLock } from '../../infrastructure/locking/RedisDistributedLock'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import { DateRange } from '../../domain/value-objects/DateRange'
 import { BookingNumber } from '../../domain/value-objects/BookingNumber'
 import type { CreateBookingDto } from '../dtos/booking.dto'
-import { getPrismaClient } from '@stayflexi/shared-database'
+import { getPrismaClient } from '@smartflexi/shared-database'
 
 export interface CreateBookingContext {
   organizationId: string

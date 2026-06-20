@@ -1,9 +1,9 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IHotelRepository } from '../../domain/repositories/IHotelRepository'
 import type { IRoomTypeRepository } from '../../domain/repositories/IRoomTypeRepository'
 import type { RoomType } from '../../domain/entities/RoomType'
 import type { ListRoomTypesDto } from '../dtos/hotel.dto'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 export class ListRoomTypes {
   constructor(

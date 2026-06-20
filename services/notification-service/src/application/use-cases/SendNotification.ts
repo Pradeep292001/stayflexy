@@ -4,10 +4,10 @@ import type { ITemplateRepository } from '../../domain/repositories/ITemplateRep
 import type { ProviderFactory } from '../../providers/ProviderFactory'
 import type { TemplateRenderer } from '../../templates/TemplateRenderer'
 import type { NotificationCache } from '../../infrastructure/cache/NotificationCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
+import type { IEventPublisher } from '@smartflexi/shared-events'
 import type { SendNotificationDto } from '../dtos/notification.dto'
 import type { Notification } from '../../domain/entities/Notification'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class SendNotification {
   constructor(

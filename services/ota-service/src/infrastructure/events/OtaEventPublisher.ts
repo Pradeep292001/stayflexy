@@ -1,5 +1,5 @@
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export const OTA_EVENTS = {
   SYNC_STARTED: 'ota.sync.started',

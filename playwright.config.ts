@@ -1,5 +1,10 @@
 import { defineConfig } from "@playwright/test";
 import path from "path";
+import dotenv from "dotenv";
+
+// Load Next.js environment files
+dotenv.config({ path: path.resolve(process.cwd(), ".env.local") });
+dotenv.config({ path: path.resolve(process.cwd(), ".env") });
 
 const BASE_URL = process.env["TEST_BASE_URL"] ?? "http://localhost:3000";
 
@@ -54,10 +59,10 @@ export default defineConfig({
   globalSetup: path.resolve("./src/tests/setup/global.setup.ts"),
   globalTeardown: path.resolve("./src/tests/setup/global.teardown.ts"),
 
-  webServer: {
-    command: "npm run dev",
-    url: BASE_URL,
-    reuseExistingServer: !process.env["CI"],
-    timeout: 60_000,
-  },
+  // webServer: {
+  //   command: "npm run dev",
+  //   url: BASE_URL,
+  //   reuseExistingServer: !process.env["CI"],
+  //   timeout: 60_000,
+  // },
 });

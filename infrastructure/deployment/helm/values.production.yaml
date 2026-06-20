@@ -1,5 +1,5 @@
 # Production environment overrides
-# Apply with: helm upgrade --install stayflexi ./helm -f values.yaml -f values.production.yaml -n stayflexi
+# Apply with: helm upgrade --install smartflexi ./helm -f values.yaml -f values.production.yaml -n smartflexi
 
 global:
   environment: production

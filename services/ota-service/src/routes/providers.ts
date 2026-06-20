@@ -54,7 +54,7 @@ router.post('/', async (req: Request, res: Response, next: NextFunction): Promis
         providerCode: body.providerCode,
         description: body.description,
         webhookUrl: body.webhookUrl,
-        metadata: body.metadata ?? undefined,
+        metadata: (body.metadata as any) ?? undefined,
       },
     });
 
@@ -105,7 +105,7 @@ router.put('/:id', async (req: Request, res: Response, next: NextFunction): Prom
         ...(body.providerName !== undefined && { providerName: body.providerName }),
         ...(body.description !== undefined && { description: body.description }),
         ...(body.webhookUrl !== undefined && { webhookUrl: body.webhookUrl }),
-        ...(body.metadata !== undefined && { metadata: body.metadata }),
+        ...(body.metadata !== undefined && { metadata: body.metadata as any }),
       },
     });
 

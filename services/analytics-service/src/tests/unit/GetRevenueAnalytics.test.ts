@@ -1,10 +1,10 @@
 import { GetRevenueAnalytics } from '../../application/use-cases/GetRevenueAnalytics'
-import { BadRequestError } from '@stayflexi/shared-errors'
+import { BadRequestError } from '@smartflexi/shared-errors'
 import { RevenueMetric } from '../../domain/entities/RevenueMetric'
 import type { IRevenueMetricRepository } from '../../domain/repositories/IRevenueMetricRepository'
 import type { KpiCalculator } from '../../aggregators/KpiCalculator'
 import type { AnalyticsCache } from '../../infrastructure/cache/AnalyticsCache'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const mockLogger: Logger = {
   info: jest.fn(),

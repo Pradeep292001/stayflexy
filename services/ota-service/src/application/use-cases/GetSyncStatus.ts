@@ -1,8 +1,8 @@
-import { BadRequestError } from '@stayflexi/shared-errors'
+import { BadRequestError } from '@smartflexi/shared-errors'
 import type { ISyncJobRepository } from '../../domain/repositories/ISyncJobRepository'
 import type { SyncJob } from '../../domain/entities/SyncJob'
 import type { OtaSyncCache } from '../../infrastructure/cache/OtaSyncCache'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export interface SyncStatusResult {
   hotelId: string

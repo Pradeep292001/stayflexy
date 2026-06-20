@@ -1,9 +1,9 @@
 import { ImportReservation } from '../../application/use-cases/ImportReservation'
 import { OtaReservation } from '../../domain/entities/OtaReservation'
-import { NotFoundError, ConflictError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ConflictError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IOtaReservationRepository } from '../../domain/repositories/IOtaReservationRepository'
 import type { OtaEventPublisher } from '../../infrastructure/events/OtaEventPublisher'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const makeReservation = (overrides?: Partial<{
   syncStatus: 'PENDING' | 'IMPORTED' | 'FAILED' | 'DUPLICATE' | 'REJECTED'

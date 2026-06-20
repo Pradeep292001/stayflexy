@@ -1,9 +1,9 @@
-import { NotFoundError, ForbiddenError, ConflictError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError, ConflictError } from '@smartflexi/shared-errors'
 import type { INotificationRepository } from '../../domain/repositories/INotificationRepository'
 import type { ProviderFactory } from '../../providers/ProviderFactory'
 import type { Notification } from '../../domain/entities/Notification'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class RetryNotification {
   constructor(

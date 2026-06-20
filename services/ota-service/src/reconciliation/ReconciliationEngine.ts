@@ -2,7 +2,7 @@ import type { ISyncJobRepository } from '../domain/repositories/ISyncJobReposito
 import type { IOtaReservationRepository } from '../domain/repositories/IOtaReservationRepository'
 import type { IOtaMappingRepository } from '../domain/repositories/IOtaMappingRepository'
 import type { OtaSyncCache } from '../infrastructure/cache/OtaSyncCache'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export interface ReconciliationDiscrepancy {
   type: 'RESERVATION_IMPORT_FAILURE' | 'SYNC_JOB_FAILURE' | 'MAPPING_INACTIVE'

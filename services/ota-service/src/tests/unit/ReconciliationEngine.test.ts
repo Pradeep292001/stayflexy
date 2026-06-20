@@ -6,7 +6,7 @@ import type { ISyncJobRepository } from '../../domain/repositories/ISyncJobRepos
 import type { IOtaReservationRepository } from '../../domain/repositories/IOtaReservationRepository'
 import type { IOtaMappingRepository } from '../../domain/repositories/IOtaMappingRepository'
 import type { OtaSyncCache } from '../../infrastructure/cache/OtaSyncCache'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const makeSyncJob = (id: string, syncStatus: string, syncType = 'INVENTORY_PUSH'): SyncJob =>
   new SyncJob({

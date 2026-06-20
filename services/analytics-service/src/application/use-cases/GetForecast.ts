@@ -2,7 +2,7 @@ import type { PrismaClient } from '@prisma/client'
 import type { AnalyticsCache } from '../../infrastructure/cache/AnalyticsCache'
 import type { ForecastQuery } from '../dtos/analytics.dto'
 import type { RevenueForecast } from '../../domain/value-objects/KpiMetrics'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 function addDays(d: Date, n: number): Date { const r = new Date(d); r.setDate(r.getDate() + n); return r }
 function toDateStr(d: Date): string { return d.toISOString().split('T')[0] ?? '' }

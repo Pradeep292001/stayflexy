@@ -19,7 +19,7 @@ export function createIdempotencyMiddleware(store: IdempotencyStore) {
       return
     }
 
-    if (existing && existing !== 'PROCESSING') {
+    if (existing) {
       res.setHeader('Idempotency-Replayed', 'true')
       res.status(existing.statusCode).json(existing.body)
       return

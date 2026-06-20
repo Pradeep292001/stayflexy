@@ -1,5 +1,5 @@
 import type { IBookingRepository, FullBooking } from '../../domain/repositories/IBookingRepository'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 import type { SearchBookingDto } from '../dtos/booking.dto'
 
 export class SearchBookings {

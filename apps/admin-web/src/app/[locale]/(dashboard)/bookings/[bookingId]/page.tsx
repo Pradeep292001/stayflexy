@@ -7,7 +7,7 @@ import StatusBadge from "@/components/bookings/StatusBadge"
 import BookingTimeline from "@/components/bookings/BookingTimeline"
 import { useBookingStore } from "@/infrastructure/store/booking-store"
 import { useNotificationStore } from "@/infrastructure/store/notification-store"
-import { Card, CardContent, CardHeader, CardTitle, Button } from "@stayflexi/shared-design-system"
+import { Card, CardContent, CardHeader, CardTitle, Button } from "@smartflexi/shared-design-system"
 import { Calendar, User, ChevronLeft, Trash2, Edit2, CheckCircle2, XCircle, ArrowRightLeft } from "lucide-react"
 
 interface BookingDetailsProps {

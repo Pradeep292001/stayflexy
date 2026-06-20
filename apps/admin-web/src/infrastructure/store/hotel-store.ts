@@ -40,9 +40,9 @@ export const useHotelStore = create<HotelState>()(
   persist(
     (set) => ({
       hotels: [
-        { id: "hotel-bangalore", organizationId: "org-stayflexi", name: "Stayflexi Grand Bangalore", code: "BLR_GRAND" },
-        { id: "hotel-hyderabad", organizationId: "org-stayflexi", name: "Stayflexi Hyderabad Premium", code: "HYD_PREM" },
-        { id: "hotel-tirupati", organizationId: "org-devulapalli", name: "Stayflexi Tirupati Suite", code: "TPT_SUITE" }
+        { id: "hotel-bangalore", organizationId: "org-smartflexi", name: "Smartflexi Grand Bangalore", code: "BLR_GRAND" },
+        { id: "hotel-hyderabad", organizationId: "org-smartflexi", name: "Smartflexi Hyderabad Premium", code: "HYD_PREM" },
+        { id: "hotel-tirupati", organizationId: "org-devulapalli", name: "Smartflexi Tirupati Suite", code: "TPT_SUITE" }
       ],
       activeHotelId: null,
 
@@ -65,7 +65,7 @@ export const useHotelStore = create<HotelState>()(
       }
     }),
     {
-      name: "stayflexi-hotel-storage",
+      name: "smartflexi-hotel-storage",
       storage: createJSONStorage(() => localStorage),
     }
   )

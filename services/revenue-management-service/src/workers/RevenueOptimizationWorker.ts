@@ -1,5 +1,5 @@
-import type { Logger } from '@stayflexi/shared-logger'
-import type { IEventPublisher } from '@stayflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
 import type { PrismaRevenueTargetRepository } from '../infrastructure/database/PrismaRevenueTargetRepository'
 import type { PrismaForecastRepository } from '../infrastructure/database/PrismaForecastRepository'
 import type { PrismaRateRecommendationRepository } from '../infrastructure/database/PrismaRateRecommendationRepository'

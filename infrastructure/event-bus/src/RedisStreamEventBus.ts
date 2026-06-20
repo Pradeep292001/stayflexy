@@ -9,9 +9,9 @@ import type {
   StreamInfo,
 } from './types';
 
-const STREAM_PREFIX = 'stayflexi:events';
-const DLQ_PREFIX = 'stayflexi:dlq';
-const PROCESSED_SET_PREFIX = 'stayflexi:processed';
+const STREAM_PREFIX = 'smartflexi:events';
+const DLQ_PREFIX = 'smartflexi:dlq';
+const PROCESSED_SET_PREFIX = 'smartflexi:processed';
 
 // ─── Subscription state ───────────────────────────────────────────────────────
 

@@ -1,7 +1,7 @@
 {{/*
 Expand the name of the chart.
 */}}
-{{- define "stayflexi.name" -}}
+{{- define "smartflexi.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
@@ -9,7 +9,7 @@ Expand the name of the chart.
 Create a default fully qualified app name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this.
 */}}
-{{- define "stayflexi.fullname" -}}
+{{- define "smartflexi.fullname" -}}
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
 {{- else }}
@@ -25,16 +25,16 @@ We truncate at 63 chars because some Kubernetes name fields are limited to this.
 {{/*
 Create chart name and version as used by the chart label.
 */}}
-{{- define "stayflexi.chart" -}}
+{{- define "smartflexi.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
 {{/*
 Common labels
 */}}
-{{- define "stayflexi.labels" -}}
-helm.sh/chart: {{ include "stayflexi.chart" . }}
-{{ include "stayflexi.selectorLabels" . }}
+{{- define "smartflexi.labels" -}}
+helm.sh/chart: {{ include "smartflexi.chart" . }}
+{{ include "smartflexi.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -44,18 +44,18 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{/*
 Selector labels
 */}}
-{{- define "stayflexi.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "stayflexi.name" . }}
+{{- define "smartflexi.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "smartflexi.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
 Create the name of the service account to use.
 */}}
-{{- define "stayflexi.serviceAccountName" -}}
+{{- define "smartflexi.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create }}
-{{- default (include "stayflexi.fullname" .) .Values.serviceAccount.name }}
+{{- default (include "smartflexi.fullname" .) .Values.serviceAccount.name }}
 {{- else }}
-{{- default "stayflexi-service-account" .Values.serviceAccount.name }}
+{{- default "smartflexi-service-account" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}

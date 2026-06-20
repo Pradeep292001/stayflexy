@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express'
-import { successResponse, paginatedSuccess } from '@stayflexi/shared-types'
+import { successResponse, paginatedSuccess } from '@smartflexi/shared-types'
 import type { CreatePricingRule } from '../../application/use-cases/CreatePricingRule'
 import type { ComputeDynamicRate } from '../../application/use-cases/ComputeDynamicRate'
 import type { GetCurrentRate } from '../../application/use-cases/GetCurrentRate'

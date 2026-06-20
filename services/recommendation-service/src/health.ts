@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import type { PrismaClient } from '@stayflexi/shared-database'
+import type { PrismaClient } from '@smartflexi/shared-database'
 import type Redis from 'ioredis'
 
 export function createHealthRouter(db: PrismaClient, redis: Redis): Router {

@@ -1,4 +1,4 @@
-# Security Hardening Checklist — Stayflexi v2.0.0
+# Security Hardening Checklist — Smartflexi v2.0.0
 
 > Owner: Platform Security  
 > Review cycle: Quarterly  
@@ -13,11 +13,11 @@
 - [ ] JWT access token expiry: 15 minutes (`expiresIn: '15m'` in `services/auth-service/src/application/services/TokenService.ts`)
 - [ ] JWT refresh token expiry: 7 days; stored as hashed value in database
 - [ ] JWT rotation procedure: quarterly key rotation documented; old tokens invalidated via Redis blacklist
-- [ ] Refresh token revocation implemented via Redis blacklist key `stayflexi:auth:revoked:<tokenHash>` with TTL matching token remaining lifetime
+- [ ] Refresh token revocation implemented via Redis blacklist key `smartflexi:auth:revoked:<tokenHash>` with TTL matching token remaining lifetime
 - [ ] All refresh tokens invalidated on password change (confirmed in `LogoutUser` and `RegisterUser` use cases)
 - [ ] MFA (TOTP) enforced for all admin accounts (role: ADMIN, SUPER_ADMIN)
 - [ ] Service-to-service calls authenticated via `X-Service-Key` header; validated in `services/*/src/middleware/auth.ts`
-- [ ] `SERVICE_KEY` values are unique per service (not shared); stored in `stayflexi-service-secret` Kubernetes Secret
+- [ ] `SERVICE_KEY` values are unique per service (not shared); stored in `smartflexi-service-secret` Kubernetes Secret
 - [ ] RBAC roles reviewed quarterly; unused roles removed; principle of least privilege enforced
 - [ ] `BruteForceProtector` active in auth-service: max 5 failed attempts per 15-minute window per IP+email combination (`services/auth-service/src/application/services/BruteForceProtector.ts`)
 - [ ] Auth rate limiting: 10 requests/minute on `POST /auth/login` and `POST /auth/register`
@@ -28,19 +28,19 @@
 ## Secrets Management
 
 - [ ] All secrets stored in Kubernetes Secrets, not ConfigMaps
-  - `stayflexi-jwt-secret`: `JWT_SECRET`
-  - `stayflexi-db-secret`: `DATABASE_URL`
-  - `stayflexi-redis-secret`: `REDIS_URL`
-  - `stayflexi-service-secret`: `SERVICE_KEY`
-  - `stayflexi-kafka-secret`: `KAFKA_BROKERS`, `KAFKA_SSL_CERT`, `KAFKA_SSL_KEY`
-- [ ] Kubernetes RBAC: only pods with `serviceAccountName: stayflexi-service-account` can read secrets; `kubectl auth can-i get secret -n stayflexi --as=system:serviceaccount:default:default` returns `no`
+  - `smartflexi-jwt-secret`: `JWT_SECRET`
+  - `smartflexi-db-secret`: `DATABASE_URL`
+  - `smartflexi-redis-secret`: `REDIS_URL`
+  - `smartflexi-service-secret`: `SERVICE_KEY`
+  - `smartflexi-kafka-secret`: `KAFKA_BROKERS`, `KAFKA_SSL_CERT`, `KAFKA_SSL_KEY`
+- [ ] Kubernetes RBAC: only pods with `serviceAccountName: smartflexi-service-account` can read secrets; `kubectl auth can-i get secret -n smartflexi --as=system:serviceaccount:default:default` returns `no`
 - [ ] No plaintext secrets in Dockerfiles: `grep -rn "ENV.*SECRET\|ENV.*PASSWORD\|ENV.*KEY" services/*/Dockerfile` returns nothing
-- [ ] No plaintext secrets in ConfigMaps: `kubectl get configmap stayflexi-config -n stayflexi -o yaml | grep -iE "secret|password|key"` returns nothing sensitive
+- [ ] No plaintext secrets in ConfigMaps: `kubectl get configmap smartflexi-config -n smartflexi -o yaml | grep -iE "secret|password|key"` returns nothing sensitive
 - [ ] Sealed Secrets or External Secrets Operator deployed: secrets encrypted at rest in Git
 - [ ] Secret rotation procedure:
   1. Generate new secret: `openssl rand -hex 32`
-  2. Update Kubernetes Secret: `kubectl create secret generic stayflexi-jwt-secret --from-literal=JWT_SECRET=<new> -n stayflexi --dry-run=client -o yaml | kubectl apply -f -`
-  3. Rolling restart all services consuming the secret: `kubectl rollout restart deployment -n stayflexi`
+  2. Update Kubernetes Secret: `kubectl create secret generic smartflexi-jwt-secret --from-literal=JWT_SECRET=<new> -n smartflexi --dry-run=client -o yaml | kubectl apply -f -`
+  3. Rolling restart all services consuming the secret: `kubectl rollout restart deployment -n smartflexi`
   4. Verify all pods healthy post-rotation
   5. Revoke old JWTs if rotating JWT_SECRET (requires Redis blacklist population or short-lived token approach)
 - [ ] `JWT_SECRET` rotation scheduled quarterly (next rotation: 2026-08-01)
@@ -51,7 +51,7 @@
 ## Network Security
 
 - [ ] Kubernetes NetworkPolicies applied:
-  - [ ] Default-deny all ingress and egress in `stayflexi` namespace
+  - [ ] Default-deny all ingress and egress in `smartflexi` namespace
   - [ ] Allow ingress to api-gateway from ingress-controller namespace only
   - [ ] Allow ingress to services from api-gateway namespace only
   - [ ] Allow egress from services to PostgreSQL namespace on port 5432
@@ -59,7 +59,7 @@
   - [ ] Allow egress from services to Kafka namespace on port 9092
   - [ ] Allow egress from services to observability namespace (Jaeger: 14268, Prometheus: 9090)
 - [ ] API gateway is the only public-facing ingress point; all service endpoints return 404 from external IPs
-- [ ] All services deployed in `stayflexi` private namespace with no LoadBalancer-type services
+- [ ] All services deployed in `smartflexi` private namespace with no LoadBalancer-type services
 - [ ] TLS termination at ingress; HSTS header enforced: `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload` (configured in `infrastructure/gateway/src/middleware/security.ts` via Helmet)
 - [ ] Mutual TLS (mTLS) for inter-service communication in production (via Istio service mesh or cert-manager with auto-rotation)
 - [ ] Kafka TLS client certificates required for all producers and consumers
@@ -73,8 +73,8 @@
 - [ ] `allowPrivilegeEscalation: false` in all containers
 - [ ] `capabilities.drop: [ALL]` in all containers; no NET_ADMIN, SYS_PTRACE, or other privileged capabilities
 - [ ] No containers running as `privileged: true`
-- [ ] Trivy vulnerability scanning runs in CI pipeline on every build: `trivy image --exit-code 1 --severity CRITICAL stayflexi/<service>:<tag>`
-- [ ] Image digest pinning in production deployments (use `image: stayflexi/booking-service@sha256:<digest>` instead of mutable tags)
+- [ ] Trivy vulnerability scanning runs in CI pipeline on every build: `trivy image --exit-code 1 --severity CRITICAL smartflexi/<service>:<tag>`
+- [ ] Image digest pinning in production deployments (use `image: smartflexi/booking-service@sha256:<digest>` instead of mutable tags)
 - [ ] Base images pinned to specific digest, not `latest`
 - [ ] `/tmp` and writable paths mounted as `emptyDir` volumes to work around `readOnlyRootFilesystem`
 - [ ] No sensitive files in Docker image layers (verified with `docker history --no-trunc <image>`)
@@ -86,7 +86,7 @@
 - [ ] PostgreSQL transparent encryption (TDE) enabled for data at rest
 - [ ] Database backups encrypted with AES-256 before upload to object storage
 - [ ] Payment card data (PAN, CVV, expiry) is never stored in any database table or log; payment service tokenizes via payment gateway
-- [ ] PCI compliance: all card operations proxied through payment gateway; Stayflexi stores only payment tokens
+- [ ] PCI compliance: all card operations proxied through payment gateway; Smartflexi stores only payment tokens
 - [ ] PII fields encrypted at the application layer for high-sensitivity data (passport numbers, government IDs in `booking_guests` table)
 - [ ] Audit logs written for all data access events: auth, booking create/update/cancel, payment initiation/confirmation, admin actions
 - [ ] Audit log retention: minimum 90 days hot (PostgreSQL), 1 year cold (object storage)

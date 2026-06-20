@@ -1,7 +1,7 @@
 import type { PrismaClient } from '@prisma/client'
 import type { KpiCalculator } from '../../aggregators/KpiCalculator'
 import type { AnalyticsCache } from '../../infrastructure/cache/AnalyticsCache'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export interface DashboardMetrics {
   hotelId: string

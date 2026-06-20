@@ -1,4 +1,4 @@
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { INotificationProvider, NotificationRequest, NotificationResult } from './INotificationProvider'
 
 // Phone number: starts with +, 7-15 digits

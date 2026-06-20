@@ -2,15 +2,15 @@ import { RefreshTokens } from '../../application/use-cases/RefreshTokens'
 import type { IRefreshTokenRepository } from '../../domain/repositories/IRefreshTokenRepository'
 import type { IUserRepository } from '../../domain/repositories/IUserRepository'
 import type { TokenService } from '../../application/services/TokenService'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import { RefreshToken } from '../../domain/entities/RefreshToken'
 import { User } from '../../domain/entities/User'
-import { UnauthorizedError } from '@stayflexi/shared-errors'
-import * as sharedAuth from '@stayflexi/shared-auth'
+import { UnauthorizedError } from '@smartflexi/shared-errors'
+import * as sharedAuth from '@smartflexi/shared-auth'
 
 // Mock compareToken at module level
-jest.mock('@stayflexi/shared-auth', () => ({
-  ...jest.requireActual('@stayflexi/shared-auth'),
+jest.mock('@smartflexi/shared-auth', () => ({
+  ...jest.requireActual('@smartflexi/shared-auth'),
   compareToken: jest.fn(),
 }))
 

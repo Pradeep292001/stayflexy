@@ -12,10 +12,10 @@ export interface AuthContext {
   user: AuthenticatedUser;
 }
 
-export type AuthHandler<TParams = Record<string, never>> = (
+export type AuthHandler<TParams = any> = (
   req: NextRequest,
   ctx: AuthContext,
-  params?: TParams
+  context?: any
 ) => Promise<NextResponse> | NextResponse;
 
 /**
@@ -29,10 +29,10 @@ export type AuthHandler<TParams = Record<string, never>> = (
  *     return successResponse({ id: user.id });
  *   });
  */
-export function withAuth<TParams = Record<string, never>>(
+export function withAuth<TParams = any>(
   handler: AuthHandler<TParams>
-): (req: NextRequest, params?: TParams) => Promise<NextResponse> {
-  return async (req: NextRequest, params?: TParams): Promise<NextResponse> => {
+): (req: NextRequest, context?: any) => Promise<NextResponse> {
+  return async (req: NextRequest, context?: any): Promise<NextResponse> => {
     try {
       const token = extractBearerToken(req);
       if (!token) {
@@ -73,7 +73,7 @@ export function withAuth<TParams = Record<string, never>>(
         organizationId: dbUser.organizationId,
       };
 
-      return await handler(req, { user }, params);
+      return await handler(req, { user }, context);
     } catch (error) {
       if (error instanceof Error && error.message.includes("expired")) {
         return errorResponse("UNAUTHORIZED", "Access token has expired", 401);

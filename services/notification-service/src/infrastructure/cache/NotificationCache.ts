@@ -9,7 +9,7 @@ export class NotificationCache {
 
   async getNotification(id: string): Promise<unknown | null> {
     try {
-      const key = `stayflexi:notif:${id}`
+      const key = `smartflexi:notif:${id}`
       const raw = await this.redis.get(key)
       if (!raw) return null
       return JSON.parse(raw) as unknown
@@ -20,7 +20,7 @@ export class NotificationCache {
 
   async setNotification(id: string, data: unknown): Promise<void> {
     try {
-      const key = `stayflexi:notif:${id}`
+      const key = `smartflexi:notif:${id}`
       await this.redis.set(key, JSON.stringify(data), 'EX', NOTIFICATION_TTL)
     } catch {
       // Cache errors are non-fatal
@@ -29,7 +29,7 @@ export class NotificationCache {
 
   async invalidateNotification(id: string): Promise<void> {
     try {
-      const key = `stayflexi:notif:${id}`
+      const key = `smartflexi:notif:${id}`
       await this.redis.del(key)
     } catch {
       // Cache errors are non-fatal
@@ -46,7 +46,7 @@ export class NotificationCache {
     messageHash: string,
   ): Promise<boolean> {
     try {
-      const key = `stayflexi:notif:dedup:${organizationId}:${recipient}:${messageHash}`
+      const key = `smartflexi:notif:dedup:${organizationId}:${recipient}:${messageHash}`
       const result = await this.redis.set(key, '1', 'EX', DEDUP_TTL, 'NX')
       return result === null // null = key already existed = duplicate
     } catch {
@@ -57,7 +57,7 @@ export class NotificationCache {
 
   async getRetryStatus(notificationId: string): Promise<string | null> {
     try {
-      const key = `stayflexi:notif:retry:${notificationId}`
+      const key = `smartflexi:notif:retry:${notificationId}`
       return await this.redis.get(key)
     } catch {
       return null
@@ -66,7 +66,7 @@ export class NotificationCache {
 
   async setRetryStatus(notificationId: string, status: string): Promise<void> {
     try {
-      const key = `stayflexi:notif:retry:${notificationId}`
+      const key = `smartflexi:notif:retry:${notificationId}`
       await this.redis.set(key, status, 'EX', RETRY_STATUS_TTL)
     } catch {
       // Cache errors are non-fatal

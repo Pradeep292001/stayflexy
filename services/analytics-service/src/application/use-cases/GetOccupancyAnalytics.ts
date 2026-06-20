@@ -2,7 +2,7 @@ import { DateRange } from '../../domain/value-objects/DateRange'
 import type { KpiCalculator } from '../../aggregators/KpiCalculator'
 import type { AnalyticsCache } from '../../infrastructure/cache/AnalyticsCache'
 import type { AnalyticsQuery } from '../dtos/analytics.dto'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class GetOccupancyAnalytics {
   constructor(

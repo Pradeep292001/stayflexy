@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@stayflexi/shared-database'
+import type { PrismaClient } from '@smartflexi/shared-database'
 import { RateRecommendation } from '../../domain/entities/RateRecommendation'
 import type { RateRecommendationProps } from '../../domain/entities/RateRecommendation'
 

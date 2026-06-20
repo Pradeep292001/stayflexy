@@ -53,7 +53,7 @@ export async function withSpan<T>(
   attributes: Record<string, string | number | boolean>,
   fn: () => Promise<T>,
 ): Promise<T> {
-  const tracer = trace.getTracer('stayflexi');
+  const tracer = trace.getTracer('smartflexi');
   return tracer.startActiveSpan(name, { attributes }, async (span) => {
     try {
       const result = await fn();

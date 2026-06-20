@@ -1,4 +1,4 @@
-# Scalability Checklist — Stayflexi v2.0.0
+# Scalability Checklist — Smartflexi v2.0.0
 
 > Owner: Platform Engineering  
 > Review cycle: Monthly capacity review  
@@ -9,11 +9,11 @@
 ## Horizontal Scaling
 
 - [ ] All services are stateless: no in-process session state; all mutable state in Redis or PostgreSQL
-  - Booking locks: Redis distributed locks (`stayflexi:lock:booking:room:<roomId>`) via `services/booking-service/src/infrastructure/locking/RedisDistributedLock.ts`
-  - Idempotency store: Redis (`stayflexi:idempotency:booking:<key>`) via `services/booking-service/src/infrastructure/idempotency/IdempotencyStore.ts`
-  - Auth sessions: Redis (`stayflexi:session:<userId>`) via `services/auth-service/src/application/services/SessionCache.ts`
-  - Notification dedup: Redis (`stayflexi:notif:dedup:<org>:<recipient>:<hash>`) via `services/notification-service/src/infrastructure/cache/NotificationCache.ts`
-- [ ] HPA configured for all 11 services: `kubectl get hpa -n stayflexi`
+  - Booking locks: Redis distributed locks (`smartflexi:lock:booking:room:<roomId>`) via `services/booking-service/src/infrastructure/locking/RedisDistributedLock.ts`
+  - Idempotency store: Redis (`smartflexi:idempotency:booking:<key>`) via `services/booking-service/src/infrastructure/idempotency/IdempotencyStore.ts`
+  - Auth sessions: Redis (`smartflexi:session:<userId>`) via `services/auth-service/src/application/services/SessionCache.ts`
+  - Notification dedup: Redis (`smartflexi:notif:dedup:<org>:<recipient>:<hash>`) via `services/notification-service/src/infrastructure/cache/NotificationCache.ts`
+- [ ] HPA configured for all 11 services: `kubectl get hpa -n smartflexi`
 - [ ] `booking-service`: minReplicas=3, maxReplicas=10 (higher minimum due to distributed lock coordination overhead)
 - [ ] `api-gateway`: minReplicas=2, maxReplicas=6
 - [ ] All other services: minReplicas=2, maxReplicas=8
@@ -60,15 +60,15 @@ ORDER BY idx_scan DESC;
 
 | Cache Key Pattern | TTL | Service | Description |
 |------------------|-----|---------|-------------|
-| `stayflexi:booking:cache:<bookingId>` | 300s (5 min) | booking-service | Full booking with rooms and guests |
-| `stayflexi:inventory:avail:<hotelId>:<roomTypeId>:<date>` | 60s | inventory-service | Availability count per date |
-| `stayflexi:hotel:<hotelId>` | 3600s (1 hour) | hotel-service | Hotel details and room types |
-| `stayflexi:notif:<id>` | 300s | notification-service | Notification record |
-| `stayflexi:notif:dedup:<org>:<recipient>:<hash>` | 3600s | notification-service | Duplicate send prevention |
-| `stayflexi:auth:session:<userId>` | 900s (15 min) | auth-service | User session data |
-| `stayflexi:lock:booking:room:<roomId>` | 30000ms | booking-service | Distributed lock (not a cache) |
-| `stayflexi:idempotency:booking:<key>` | 86400s (24h) | booking-service | Idempotency deduplication |
-| `stayflexi:analytics:snapshot:<org>:<period>` | 300s | analytics-service | Pre-computed aggregates |
+| `smartflexi:booking:cache:<bookingId>` | 300s (5 min) | booking-service | Full booking with rooms and guests |
+| `smartflexi:inventory:avail:<hotelId>:<roomTypeId>:<date>` | 60s | inventory-service | Availability count per date |
+| `smartflexi:hotel:<hotelId>` | 3600s (1 hour) | hotel-service | Hotel details and room types |
+| `smartflexi:notif:<id>` | 300s | notification-service | Notification record |
+| `smartflexi:notif:dedup:<org>:<recipient>:<hash>` | 3600s | notification-service | Duplicate send prevention |
+| `smartflexi:auth:session:<userId>` | 900s (15 min) | auth-service | User session data |
+| `smartflexi:lock:booking:room:<roomId>` | 30000ms | booking-service | Distributed lock (not a cache) |
+| `smartflexi:idempotency:booking:<key>` | 86400s (24h) | booking-service | Idempotency deduplication |
+| `smartflexi:analytics:snapshot:<org>:<period>` | 300s | analytics-service | Pre-computed aggregates |
 
 - [ ] Cache-aside pattern implemented: read from cache → on miss, read from DB → populate cache
 - [ ] Cache warming on service startup for hotel/room type data (reduces cold start latency spikes)
@@ -294,7 +294,7 @@ Immediately scale up (ahead of HPA) when:
 Pre-scale command:
 ```bash
 # Pre-scale booking-service before known traffic event
-kubectl scale deployment booking-service -n stayflexi --replicas=8
-kubectl scale deployment inventory-service -n stayflexi --replicas=6
-kubectl scale deployment api-gateway -n stayflexi --replicas=4
+kubectl scale deployment booking-service -n smartflexi --replicas=8
+kubectl scale deployment inventory-service -n smartflexi --replicas=6
+kubectl scale deployment api-gateway -n smartflexi --replicas=4
 ```

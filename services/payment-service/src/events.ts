@@ -41,7 +41,7 @@ export class EventPublisher {
   }
 
   async publishPaymentCompleted(payload: PaymentEventPayload): Promise<void> {
-    await this.publish(`stayflexi:events:payment.completed`, {
+    await this.publish(`smartflexi:events:payment.completed`, {
       event: 'payment.completed',
       paymentId: payload.paymentId,
       bookingId: payload.bookingId,
@@ -61,7 +61,7 @@ export class EventPublisher {
     currency: string;
     correlationId?: string;
   }): Promise<void> {
-    await this.publish('stayflexi:events:payment.refunded', {
+    await this.publish('smartflexi:events:payment.refunded', {
       event: 'payment.refunded',
       refundId: payload.refundId,
       paymentId: payload.paymentId,

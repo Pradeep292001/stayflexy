@@ -13,10 +13,10 @@ export interface AuthzContext extends AuthContext {
   permissionKeys: string[];
 }
 
-export type AuthzHandler<TParams = Record<string, never>> = (
+export type AuthzHandler<TParams = any> = (
   req: NextRequest,
   ctx: AuthzContext,
-  params?: TParams
+  context?: any
 ) => Promise<NextResponse> | NextResponse;
 
 /**
@@ -26,11 +26,11 @@ export type AuthzHandler<TParams = Record<string, never>> = (
  * Usage:
  *   export const GET = withRoles(["ORG_ADMIN", "HOTEL_MANAGER"], handler);
  */
-export function withRoles<TParams = Record<string, never>>(
+export function withRoles<TParams = any>(
   allowedRoles: AuthenticatedUser["role"][],
   handler: AuthHandler<TParams>
-): (req: NextRequest, params?: TParams) => Promise<NextResponse> {
-  return withAuth<TParams>(async (req, ctx, params) => {
+): (req: NextRequest, context?: any) => Promise<NextResponse> {
+  return withAuth<TParams>(async (req, ctx, context) => {
     if (!allowedRoles.includes(ctx.user.role)) {
       log.warn("Role access denied", {
         userId: ctx.user.id,
@@ -39,7 +39,7 @@ export function withRoles<TParams = Record<string, never>>(
       });
       return errorResponse("FORBIDDEN", "You do not have the required role for this action", 403);
     }
-    return handler(req, ctx, params);
+    return handler(req, ctx, context);
   });
 }
 
@@ -50,12 +50,12 @@ export function withRoles<TParams = Record<string, never>>(
  * Usage:
  *   export const POST = withPermission("hotel", "create", handler);
  */
-export function withPermission<TParams = Record<string, never>>(
+export function withPermission<TParams = any>(
   resource: string,
   action: string,
   handler: AuthzHandler<TParams>
-): (req: NextRequest, params?: TParams) => Promise<NextResponse> {
-  return withAuth<TParams>(async (req, ctx, params) => {
+): (req: NextRequest, context?: any) => Promise<NextResponse> {
+  return withAuth<TParams>(async (req, ctx, context) => {
     try {
       const scope = { organizationId: ctx.user.organizationId };
       const { permissionKeys } = await rbacService.getUserPermissions(ctx.user.id, scope);
@@ -74,7 +74,7 @@ export function withPermission<TParams = Record<string, never>>(
         );
       }
 
-      return handler(req, { ...ctx, permissionKeys }, params);
+      return handler(req, { ...ctx, permissionKeys }, context);
     } catch (error) {
       log.error("Permission check error", error instanceof Error ? error : undefined);
       return errorResponse("INTERNAL_SERVER_ERROR", "Authorization check failed", 500);
@@ -85,9 +85,9 @@ export function withPermission<TParams = Record<string, never>>(
 /**
  * Wraps a handler ensuring the request user is the SUPER_ADMIN.
  */
-export function withSuperAdmin<TParams = Record<string, never>>(
+export function withSuperAdmin<TParams = any>(
   handler: AuthHandler<TParams>
-): (req: NextRequest, params?: TParams) => Promise<NextResponse> {
+): (req: NextRequest, context?: any) => Promise<NextResponse> {
   return withRoles<TParams>(["SUPER_ADMIN"], handler);
 }
 
@@ -95,20 +95,20 @@ export function withSuperAdmin<TParams = Record<string, never>>(
  * Ensures the authenticated user belongs to the organization specified
  * in the x-organization-id header, or is a SUPER_ADMIN.
  */
-export function withOrgAccess<TParams = Record<string, never>>(
+export function withOrgAccess<TParams = any>(
   handler: AuthHandler<TParams>
-): (req: NextRequest, params?: TParams) => Promise<NextResponse> {
-  return withAuth<TParams>(async (req, ctx, params) => {
+): (req: NextRequest, context?: any) => Promise<NextResponse> {
+  return withAuth<TParams>(async (req, ctx, context) => {
     const headerOrgId = req.headers.get("x-organization-id");
 
     if (ctx.user.role === "SUPER_ADMIN") {
-      return handler(req, ctx, params);
+      return handler(req, ctx, context);
     }
 
     if (!headerOrgId || ctx.user.organizationId !== headerOrgId) {
       return errorResponse("FORBIDDEN", "Access to this organization is not permitted", 403);
     }
 
-    return handler(req, ctx, params);
+    return handler(req, ctx, context);
   });
 }

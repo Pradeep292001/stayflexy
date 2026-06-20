@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: pricing-engine-service
-  namespace: stayflexi
+  namespace: smartflexi
   labels:
     app: pricing-engine-service
 spec:

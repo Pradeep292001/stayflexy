@@ -1,4 +1,4 @@
-import { BadRequestError } from '@stayflexi/shared-errors'
+import { BadRequestError } from '@smartflexi/shared-errors'
 
 export class DateRange {
   readonly from: Date

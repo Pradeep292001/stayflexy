@@ -1,11 +1,11 @@
 # ─── PostgreSQL Daily Backup ──────────────────────────────────────────────────
 # Runs pg_dump daily at 02:00 UTC and uploads to S3.
-# Requires: AWS credentials in stayflexi-backup-secret (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, BACKUP_S3_BUCKET)
+# Requires: AWS credentials in smartflexi-backup-secret (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, BACKUP_S3_BUCKET)
 apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: postgres-backup
-  namespace: stayflexi
+  namespace: smartflexi
   labels:
     app: postgres-backup
     component: backup
@@ -22,7 +22,7 @@ spec:
       template:
         spec:
           restartPolicy: OnFailure
-          serviceAccountName: stayflexi-service-account
+          serviceAccountName: smartflexi-service-account
           containers:
             - name: pg-backup
               image: postgres:16-alpine
@@ -32,7 +32,7 @@ spec:
                 - |
                   set -e
                   TIMESTAMP=$(date +%Y%m%d-%H%M%S)
-                  BACKUP_FILE="/tmp/stayflexi-${TIMESTAMP}.dump"
+                  BACKUP_FILE="/tmp/smartflexi-${TIMESTAMP}.dump"
                   echo "Starting PostgreSQL backup at $TIMESTAMP"
 
                   # Run pg_dump in custom format (compressed, parallel-restore capable)
@@ -65,27 +65,27 @@ spec:
                 - name: DATABASE_URL
                   valueFrom:
                     secretKeyRef:
-                      name: stayflexi-db-secret
+                      name: smartflexi-db-secret
                       key: DATABASE_URL
                 - name: AWS_ACCESS_KEY_ID
                   valueFrom:
                     secretKeyRef:
-                      name: stayflexi-backup-secret
+                      name: smartflexi-backup-secret
                       key: AWS_ACCESS_KEY_ID
                 - name: AWS_SECRET_ACCESS_KEY
                   valueFrom:
                     secretKeyRef:
-                      name: stayflexi-backup-secret
+                      name: smartflexi-backup-secret
                       key: AWS_SECRET_ACCESS_KEY
                 - name: AWS_DEFAULT_REGION
                   valueFrom:
                     secretKeyRef:
-                      name: stayflexi-backup-secret
+                      name: smartflexi-backup-secret
                       key: AWS_DEFAULT_REGION
                 - name: BACKUP_S3_BUCKET
                   valueFrom:
                     secretKeyRef:
-                      name: stayflexi-backup-secret
+                      name: smartflexi-backup-secret
                       key: BACKUP_S3_BUCKET
               resources:
                 requests:
@@ -105,7 +105,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: redis-snapshot
-  namespace: stayflexi
+  namespace: smartflexi
   labels:
     app: redis-snapshot
     component: backup
@@ -122,7 +122,7 @@ spec:
       template:
         spec:
           restartPolicy: OnFailure
-          serviceAccountName: stayflexi-service-account
+          serviceAccountName: smartflexi-service-account
           containers:
             - name: redis-snapshot
               image: redis:7-alpine
@@ -153,7 +153,7 @@ spec:
                 - name: REDIS_URL
                   valueFrom:
                     secretKeyRef:
-                      name: stayflexi-redis-secret
+                      name: smartflexi-redis-secret
                       key: REDIS_URL
               resources:
                 requests:
@@ -170,9 +170,9 @@ spec:
 ---
 # ─── Backup Secret Template ───────────────────────────────────────────────────
 # Apply before CronJobs: kubectl apply -f this file (with actual values)
-# kubectl create secret generic stayflexi-backup-secret \
+# kubectl create secret generic smartflexi-backup-secret \
 #   --from-literal=AWS_ACCESS_KEY_ID=<value> \
 #   --from-literal=AWS_SECRET_ACCESS_KEY=<value> \
 #   --from-literal=AWS_DEFAULT_REGION=us-east-1 \
-#   --from-literal=BACKUP_S3_BUCKET=stayflexi-prod-backups \
-#   -n stayflexi
+#   --from-literal=BACKUP_S3_BUCKET=smartflexi-prod-backups \
+#   -n smartflexi

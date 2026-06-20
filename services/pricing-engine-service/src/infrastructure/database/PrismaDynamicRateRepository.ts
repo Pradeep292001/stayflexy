@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@stayflexi/shared-database'
+import type { PrismaClient } from '@smartflexi/shared-database'
 import { DynamicRate } from '../../domain/entities/DynamicRate'
 import type { DynamicRateProps } from '../../domain/entities/DynamicRate'
 import type { IDynamicRateRepository } from '../../domain/repositories/IDynamicRateRepository'

@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { validate } from '@stayflexi/shared-validation'
-import { successResponse } from '@stayflexi/shared-types'
-import { UnauthorizedError, NotFoundError } from '@stayflexi/shared-errors'
+import { validate } from '@smartflexi/shared-validation'
+import { successResponse } from '@smartflexi/shared-types'
+import { UnauthorizedError, NotFoundError } from '@smartflexi/shared-errors'
 import {
   analyticsQuerySchema, dashboardQuerySchema, forecastQuerySchema,
   exportQuerySchema, generateReportSchema,
@@ -152,7 +152,7 @@ export class AnalyticsController {
   generateReport = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId, orgId, correlationId } = this.getAuth(req)
-      const dto = validate(generateReportSchema, req.body)
+      const dto = validate<any>(generateReportSchema as any, req.body)
       if (!this.generateReportUC) throw new Error('GenerateReport use-case not configured')
       const report = await this.generateReportUC.execute(dto, orgId, userId)
       res.status(202).json(successResponse(report.toJSON(), correlationId))

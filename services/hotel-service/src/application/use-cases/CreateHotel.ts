@@ -1,10 +1,10 @@
-import { ConflictError } from '@stayflexi/shared-errors'
-import { HOTEL_EVENTS } from '@stayflexi/shared-events'
-import type { IEventPublisher } from '@stayflexi/shared-events'
+import { ConflictError } from '@smartflexi/shared-errors'
+import { HOTEL_EVENTS } from '@smartflexi/shared-events'
+import type { IEventPublisher } from '@smartflexi/shared-events'
 import type { IHotelRepository } from '../../domain/repositories/IHotelRepository'
 import type { Hotel } from '../../domain/entities/Hotel'
 import type { CreateHotelDto } from '../dtos/hotel.dto'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 function slugify(str: string): string {
   return str

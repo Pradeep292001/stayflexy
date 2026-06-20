@@ -1,12 +1,12 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
-import { HOTEL_EVENTS } from '@stayflexi/shared-events'
-import type { IEventPublisher } from '@stayflexi/shared-events'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
+import { HOTEL_EVENTS } from '@smartflexi/shared-events'
+import type { IEventPublisher } from '@smartflexi/shared-events'
 import type { IRoomRepository } from '../../domain/repositories/IRoomRepository'
 import type { IRoomTypeRepository } from '../../domain/repositories/IRoomTypeRepository'
 import type { RoomCache } from '../services/RoomCache'
 import type { UpdateRoomDto } from '../dtos/hotel.dto'
 import type { Room } from '../../domain/entities/Room'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class UpdateRoom {
   constructor(

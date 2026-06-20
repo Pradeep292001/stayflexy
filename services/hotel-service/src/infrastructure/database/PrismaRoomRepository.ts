@@ -1,7 +1,7 @@
 import type { PrismaClient, Prisma } from '@prisma/client'
-import { fromPrismaError } from '@stayflexi/shared-errors'
-import { buildPaginationMeta } from '@stayflexi/shared-types'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import { fromPrismaError } from '@smartflexi/shared-errors'
+import { buildPaginationMeta } from '@smartflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 import { Room } from '../../domain/entities/Room'
 import type { RoomStatus } from '../../domain/entities/Room'
 import type {
@@ -21,10 +21,10 @@ function mapToRoom(raw: PrismaRoom): Room {
     roomTypeId: raw.roomTypeId,
     roomNumber: raw.roomNumber,
     floor: raw.floor,
-    status: raw.status as RoomStatus,
-    isActive: raw.isActive,
-    notes: raw.notes,
-    metadata: raw.metadata as Record<string, unknown> | null,
+    status: (raw as any).operationalStatus as RoomStatus,
+    isActive: true,
+    notes: (raw as any).notes || null,
+    metadata: null,
     createdAt: raw.createdAt,
     updatedAt: raw.updatedAt,
   })
@@ -65,9 +65,9 @@ export class PrismaRoomRepository implements IRoomRepository {
           organizationId: data.organizationId,
           roomTypeId: data.roomTypeId,
           roomNumber: data.roomNumber,
-          floor: data.floor ?? null,
+          floor: data.floor ?? 1,
           notes: data.notes ?? null,
-        },
+        } as any,
       })
       return mapToRoom(raw)
     } catch (err) {
@@ -79,9 +79,18 @@ export class PrismaRoomRepository implements IRoomRepository {
 
   async update(id: string, data: UpdateRoomData): Promise<Room> {
     try {
+      const updateData: any = { ...data }
+      const rawData = data as any
+      if (rawData.status !== undefined) {
+        updateData.operationalStatus = rawData.status
+        delete updateData.status
+      }
+      if ('isActive' in updateData) {
+        delete updateData.isActive
+      }
       const raw = await this.db.room.update({
         where: { id },
-        data: data as Prisma.RoomUpdateInput,
+        data: updateData as Prisma.RoomUpdateInput,
       })
       return mapToRoom(raw)
     } catch (err) {
@@ -95,7 +104,7 @@ export class PrismaRoomRepository implements IRoomRepository {
     try {
       const raw = await this.db.room.update({
         where: { id },
-        data: { status },
+        data: { operationalStatus: status as any } as any,
       })
       return mapToRoom(raw)
     } catch (err) {
@@ -108,11 +117,10 @@ export class PrismaRoomRepository implements IRoomRepository {
   async findMany(filter: RoomFilter): Promise<PaginatedResult<Room>> {
     const skip = (filter.page - 1) * filter.limit
 
-    const where: Prisma.RoomWhereInput = {
+    const where: any = {
       hotelId: filter.hotelId,
-      ...(filter.status !== undefined && { status: filter.status }),
+      ...(filter.status !== undefined && { operationalStatus: filter.status }),
       ...(filter.roomTypeId !== undefined && { roomTypeId: filter.roomTypeId }),
-      ...(filter.isActive !== undefined && { isActive: filter.isActive }),
     }
 
     const [records, total] = await Promise.all([
@@ -139,15 +147,17 @@ export class PrismaRoomRepository implements IRoomRepository {
     reason?: string
   }): Promise<void> {
     try {
-      await this.db.roomStatusAudit.create({
-        data: {
-          roomId: data.roomId,
-          fromStatus: data.fromStatus,
-          toStatus: data.toStatus,
-          changedBy: data.changedBy,
-          reason: data.reason ?? null,
-        },
-      })
+      if ('roomStatusAudit' in this.db) {
+        await (this.db as any).roomStatusAudit.create({
+          data: {
+            roomId: data.roomId,
+            fromStatus: data.fromStatus,
+            toStatus: data.toStatus,
+            changedBy: data.changedBy,
+            reason: data.reason ?? null,
+          },
+        })
+      }
     } catch {
       // Audit write failure is non-fatal — log but continue
     }

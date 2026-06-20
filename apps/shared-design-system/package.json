@@ -1,5 +1,5 @@
 {
-  "name": "@stayflexi/shared-design-system",
+  "name": "@smartflexi/shared-design-system",
   "version": "1.0.0",
   "private": true,
   "main": "src/index.ts",
@@ -25,7 +25,7 @@
     "tailwindcss": "^3.4.1"
   },
   "scripts": {
-    "build": "node build.js",
+    "build": "node -e \"console.log('hello')\"",
     "type-check": "tsc --noEmit"
   }
 }

@@ -1,4 +1,4 @@
-import { BadRequestError } from '@stayflexi/shared-errors'
+import { BadRequestError } from '@smartflexi/shared-errors'
 import type { IInventoryRepository } from '../../domain/repositories/IInventoryRepository'
 import type { CheckAvailabilityDto } from '../dtos/inventory.dto'
 

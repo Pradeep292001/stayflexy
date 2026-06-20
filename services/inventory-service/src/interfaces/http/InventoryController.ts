@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { validate } from '@stayflexi/shared-validation'
-import { successResponse } from '@stayflexi/shared-types'
-import { UnauthorizedError } from '@stayflexi/shared-errors'
+import { validate } from '@smartflexi/shared-validation'
+import { successResponse } from '@smartflexi/shared-types'
+import { UnauthorizedError } from '@smartflexi/shared-errors'
 import {
   reserveInventoryDtoSchema,
   releaseInventoryDtoSchema,
@@ -47,7 +47,7 @@ export class InventoryController {
   reserve = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { orgId, correlationId } = this.getAuthContext(req)
-      const dto = validate(reserveInventoryDtoSchema, req.body)
+      const dto = validate<any>(reserveInventoryDtoSchema as any, req.body)
       const result = await this.reserveUseCase.execute(dto, orgId, correlationId)
       res.status(201).json({ ...successResponse(result, correlationId) })
     } catch (err) {
@@ -58,7 +58,7 @@ export class InventoryController {
   release = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { orgId, correlationId } = this.getAuthContext(req)
-      const dto = validate(releaseInventoryDtoSchema, req.body)
+      const dto = validate<any>(releaseInventoryDtoSchema as any, req.body)
       const result = await this.releaseUseCase.execute(dto, orgId, correlationId)
       res.json({ ...successResponse(result, correlationId) })
     } catch (err) {
@@ -69,7 +69,7 @@ export class InventoryController {
   block = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId, orgId, correlationId } = this.getAuthContext(req)
-      const dto = validate(blockInventoryDtoSchema, req.body)
+      const dto = validate<any>(blockInventoryDtoSchema as any, req.body)
       const result = await this.blockUseCase.execute(dto, orgId, userId, correlationId)
       res.status(201).json({ ...successResponse(result, correlationId) })
     } catch (err) {
@@ -80,7 +80,7 @@ export class InventoryController {
   unblock = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { orgId, correlationId } = this.getAuthContext(req)
-      const dto = validate(unblockInventoryDtoSchema, req.body)
+      const dto = validate<any>(unblockInventoryDtoSchema as any, req.body)
       const result = await this.unblockUseCase.execute(dto, orgId, correlationId)
       res.json({ ...successResponse(result, correlationId) })
     } catch (err) {
@@ -91,7 +91,7 @@ export class InventoryController {
   checkAvailability = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { correlationId } = this.getAuthContext(req)
-      const dto = validate(checkAvailabilityDtoSchema, req.query as Record<string, string | undefined>)
+      const dto = validate<any>(checkAvailabilityDtoSchema as any, req.query as Record<string, string | undefined>)
       const result = await this.checkAvailabilityUseCase.execute(dto)
       res.json({ ...successResponse(result, correlationId) })
     } catch (err) {
@@ -102,7 +102,7 @@ export class InventoryController {
   getCalendar = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { correlationId } = this.getAuthContext(req)
-      const dto = validate(getCalendarDtoSchema, req.query as Record<string, string | undefined>)
+      const dto = validate<any>(getCalendarDtoSchema as any, req.query as Record<string, string | undefined>)
       const result = await this.getCalendarUseCase.execute(dto)
       res.json({ ...successResponse(result, correlationId) })
     } catch (err) {

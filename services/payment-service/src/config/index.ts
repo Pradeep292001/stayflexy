@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { loadConfig, baseServiceConfigSchema } from '@stayflexi/shared-config'
+import { loadConfig, baseServiceConfigSchema } from '@smartflexi/shared-config'
 
 const paymentConfigSchema = baseServiceConfigSchema.extend({
   PORT: z.string().default('3006').transform(Number),
@@ -18,5 +18,5 @@ const paymentConfigSchema = baseServiceConfigSchema.extend({
 export type PaymentConfig = z.infer<typeof paymentConfigSchema>
 
 export function loadPaymentConfig(): PaymentConfig {
-  return loadConfig(paymentConfigSchema, process.env as Record<string, string | undefined>)
+  return loadConfig(paymentConfigSchema as any, process.env as Record<string, string | undefined>)
 }

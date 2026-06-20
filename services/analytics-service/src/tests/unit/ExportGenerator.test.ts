@@ -1,7 +1,7 @@
 import { ExportGenerator } from '../../exports/ExportGenerator'
 import type { ReportAggregator } from '../../aggregators/ReportAggregator'
 import type { AnalyticsCache } from '../../infrastructure/cache/AnalyticsCache'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const mockLogger: Logger = {
   info: jest.fn(),

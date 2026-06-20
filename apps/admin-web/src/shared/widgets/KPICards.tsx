@@ -2,7 +2,7 @@
 
 import React, { useState } from "react"
 import { useDashboardStore } from "../../infrastructure/store/dashboard-store"
-import { Card, CardContent } from "@stayflexi/shared-design-system"
+import { Card, CardContent } from "@smartflexi/shared-design-system"
 import { RefreshCw, Bed, DollarSign, Key, DoorOpen, Brush, Percent } from "lucide-react"
 
 export default function KPICards() {

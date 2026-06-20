@@ -1,4 +1,4 @@
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { INotificationProvider, NotificationRequest, NotificationResult } from './INotificationProvider'
 
 export class PushProvider implements INotificationProvider {
@@ -33,7 +33,7 @@ export class PushProvider implements INotificationProvider {
     )
 
     // Simulate Firebase message ID
-    const mockMessageId = `projects/stayflexi/messages/${request.notificationId}`
+    const mockMessageId = `projects/smartflexi/messages/${request.notificationId}`
 
     this.logger.debug(
       { notificationId: request.notificationId, messageId: mockMessageId },

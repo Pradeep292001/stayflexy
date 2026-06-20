@@ -1,8 +1,8 @@
 import { ReleaseInventory } from '../../application/use-cases/ReleaseInventory'
-import { BadRequestError } from '@stayflexi/shared-errors'
+import { BadRequestError } from '@smartflexi/shared-errors'
 import type { IInventoryReservationRepository } from '../../domain/repositories/IInventoryReservationRepository'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 // ─── Mocks ───────────────────────────────────────────────────────────────────
 

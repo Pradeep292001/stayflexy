@@ -1,4 +1,4 @@
-# Observability Validation Checklist — Stayflexi v2.0.0
+# Observability Validation Checklist — Smartflexi v2.0.0
 
 > Owner: Platform Engineering  
 > Review cycle: Monthly  
@@ -47,7 +47,7 @@
 
 - [ ] All Prometheus annotations present in all deployment manifests: `prometheus.io/scrape: "true"`, `prometheus.io/port`, `prometheus.io/path: "/metrics"`
 - [ ] Prometheus scrape targets healthy: `curl http://prometheus:9090/api/v1/targets | jq '.data.activeTargets[] | select(.health != "up")'` returns empty
-- [ ] `GET /metrics` returns 200 on all services: verify with `kubectl exec deployment/<svc> -n stayflexi -- curl -s localhost:<port>/metrics | head -10`
+- [ ] `GET /metrics` returns 200 on all services: verify with `kubectl exec deployment/<svc> -n smartflexi -- curl -s localhost:<port>/metrics | head -10`
 - [ ] All histograms include p50, p95, p99 derived recording rules configured in Prometheus
 - [ ] No `NaN` values in metrics endpoints: `curl /metrics | grep NaN` returns empty
 
@@ -64,7 +64,7 @@
 - [ ] **Redis Metrics** (`/d/redis`): Memory used vs. maxmemory, eviction rate, connected clients, operations/s, hit rate, slow log entries, key expiry rate
 - [ ] **Kafka Consumer Lag** (`/d/kafka`): Consumer lag per group per topic, messages/s produced vs. consumed, DLQ message count, broker availability
 - [ ] **Notification Delivery** (`/d/notifications`): Delivery rate by channel (email/SMS/push/WhatsApp), retry queue depth, provider error rate, dedup rate
-- [ ] All dashboards use `stayflexi` namespace filter variable
+- [ ] All dashboards use `smartflexi` namespace filter variable
 - [ ] All dashboards have alert panel annotations showing firing alerts
 - [ ] Dashboard JSON exported and stored in `infrastructure/observability/grafana/dashboards/`
 
@@ -150,9 +150,9 @@ All services must emit structured JSON logs via Pino with the following required
 ### Loki Configuration
 
 - [ ] Promtail DaemonSet deployed on all nodes: `kubectl get daemonset promtail -n monitoring`
-- [ ] Promtail scraping all pod logs from `stayflexi` namespace
+- [ ] Promtail scraping all pod logs from `smartflexi` namespace
 - [ ] Loki retention: 30 days hot (Loki storage), 90 days cold (object storage via Loki compactor)
-- [ ] Log correlation query working in Grafana: `{namespace="stayflexi",service="booking-service"} | json | correlationId="<id>"`
+- [ ] Log correlation query working in Grafana: `{namespace="smartflexi",service="booking-service"} | json | correlationId="<id>"`
 - [ ] Log query returns results within 5 seconds for last-30-minutes range
 
 ---
@@ -215,10 +215,10 @@ The `x-correlation-id` header must propagate end-to-end through every service ca
 # Make a request with a known correlation ID
 CORR_ID="test-corr-$(date +%s)"
 curl -H "x-correlation-id: $CORR_ID" \
-  https://api.stayflexi.com/api/v1/bookings/search?limit=1
+  https://api.smartflexi.com/api/v1/bookings/search?limit=1
 
 # Verify correlation ID appears in Loki for all services touched
-# Loki query: {namespace="stayflexi"} | json | correlationId="$CORR_ID"
+# Loki query: {namespace="smartflexi"} | json | correlationId="$CORR_ID"
 # Expected: log entries from api-gateway, auth-service, booking-service
 ```
 

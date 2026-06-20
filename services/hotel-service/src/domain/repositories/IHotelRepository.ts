@@ -1,5 +1,5 @@
 import type { Hotel, HotelStatus } from '../entities/Hotel'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 export interface CreateHotelData {
   organizationId: string

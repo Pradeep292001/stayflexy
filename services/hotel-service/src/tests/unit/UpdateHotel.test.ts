@@ -1,10 +1,10 @@
 import { UpdateHotel } from '../../application/use-cases/UpdateHotel'
 import { Hotel } from '../../domain/entities/Hotel'
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IHotelRepository } from '../../domain/repositories/IHotelRepository'
 import type { HotelCache } from '../../application/services/HotelCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────
 

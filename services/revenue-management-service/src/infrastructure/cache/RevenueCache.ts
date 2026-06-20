@@ -7,32 +7,32 @@ export class RevenueCache {
   constructor(private readonly redis: Redis) {}
 
   async getForecast(hotelId: string, dateStr: string): Promise<unknown | null> {
-    const val = await this.redis.get(`stayflexi:revenue:forecast:${hotelId}:${dateStr}`).catch(() => null)
+    const val = await this.redis.get(`smartflexi:revenue:forecast:${hotelId}:${dateStr}`).catch(() => null)
     return val ? JSON.parse(val) : null
   }
 
   async setForecast(hotelId: string, dateStr: string, data: unknown): Promise<void> {
     await this.redis.setex(
-      `stayflexi:revenue:forecast:${hotelId}:${dateStr}`,
+      `smartflexi:revenue:forecast:${hotelId}:${dateStr}`,
       FORECAST_TTL,
       JSON.stringify(data),
     ).catch(() => {})
   }
 
   async getRecommendation(roomTypeId: string, targetDate: string): Promise<unknown | null> {
-    const val = await this.redis.get(`stayflexi:revenue:rec:${roomTypeId}:${targetDate}`).catch(() => null)
+    const val = await this.redis.get(`smartflexi:revenue:rec:${roomTypeId}:${targetDate}`).catch(() => null)
     return val ? JSON.parse(val) : null
   }
 
   async setRecommendation(roomTypeId: string, targetDate: string, data: unknown): Promise<void> {
     await this.redis.setex(
-      `stayflexi:revenue:rec:${roomTypeId}:${targetDate}`,
+      `smartflexi:revenue:rec:${roomTypeId}:${targetDate}`,
       RECOMMENDATION_TTL,
       JSON.stringify(data),
     ).catch(() => {})
   }
 
   async invalidateHotelRecommendations(hotelId: string): Promise<void> {
-    await this.redis.set(`stayflexi:revenue:dirty:${hotelId}`, '1', 'EX', 300).catch(() => {})
+    await this.redis.set(`smartflexi:revenue:dirty:${hotelId}`, '1', 'EX', 300).catch(() => {})
   }
 }

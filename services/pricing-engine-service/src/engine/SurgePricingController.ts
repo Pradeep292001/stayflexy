@@ -1,5 +1,5 @@
 import type Redis from 'ioredis'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export interface SurgeConfig {
   hotelId: string
@@ -20,7 +20,7 @@ export interface ActiveSurge {
 }
 
 export class SurgePricingController {
-  private readonly KEY_PREFIX = 'stayflexi:pricing:surge'
+  private readonly KEY_PREFIX = 'smartflexi:pricing:surge'
   private readonly MAX_SURGE_MULTIPLIER = 3.0
 
   constructor(

@@ -1,12 +1,12 @@
 import { BlockInventory } from '../../application/use-cases/BlockInventory'
 import { Inventory } from '../../domain/entities/Inventory'
-import { BadRequestError, ConflictError } from '@stayflexi/shared-errors'
+import { BadRequestError, ConflictError } from '@smartflexi/shared-errors'
 import type { IInventoryRepository } from '../../domain/repositories/IInventoryRepository'
 import type { IInventoryBlockRepository } from '../../domain/repositories/IInventoryBlockRepository'
 import type { DistributedLockService } from '../../application/services/DistributedLockService'
 import type { InventoryCache } from '../../application/services/InventoryCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { InventoryBlock } from '../../domain/entities/InventoryBlock'
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────

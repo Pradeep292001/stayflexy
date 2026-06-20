@@ -2,7 +2,7 @@
 
 import React from "react"
 import { useNavigationStore } from "../infrastructure/store/navigation-store"
-import { dummyThemeStore } from "@stayflexi/shared-design-system"
+import { dummyThemeStore } from "@smartflexi/shared-design-system"
 import Breadcrumbs from "./Breadcrumbs"
 import CommandPalette from "./CommandPalette"
 import HotelSwitcher from "./HotelSwitcher"

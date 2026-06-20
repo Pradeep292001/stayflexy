@@ -9,7 +9,7 @@ import BlockRoomModal from "@/components/inventory/BlockRoomModal"
 import { useRoomStore, RoomStatus } from "@/infrastructure/store/room-store"
 import { useInventoryStore } from "@/infrastructure/store/inventory-store"
 import { useMaintenanceStore, MaintenanceTicket } from "@/infrastructure/store/maintenance-store"
-import { Card, CardContent, CardHeader, CardTitle, Button } from "@stayflexi/shared-design-system"
+import { Card, CardContent, CardHeader, CardTitle, Button } from "@smartflexi/shared-design-system"
 import { Bed, Hammer, Ban, ShieldCheck, ChevronLeft, Wrench, AlertTriangle, CheckCircle2 } from "lucide-react"
 
 interface RoomDetailsPageProps {

@@ -1,9 +1,9 @@
-import { NotFoundError, ForbiddenError, BadRequestError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError, BadRequestError } from '@smartflexi/shared-errors'
 import type { IBookingRepository, FullBooking } from '../../domain/repositories/IBookingRepository'
 import type { IInventoryRepository } from '../../domain/repositories/IInventoryRepository'
 import type { BookingCache } from '../../infrastructure/cache/BookingCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { CancelBookingDto } from '../dtos/booking.dto'
 import { DateRange } from '../../domain/value-objects/DateRange'
 

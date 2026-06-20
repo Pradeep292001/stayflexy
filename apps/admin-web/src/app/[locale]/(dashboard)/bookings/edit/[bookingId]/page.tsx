@@ -6,7 +6,7 @@ import PageContainer from "@/components/PageContainer"
 import BookingForm, { BookingFormData } from "@/components/bookings/BookingForm"
 import { useBookingStore } from "@/infrastructure/store/booking-store"
 import { useNotificationStore } from "@/infrastructure/store/notification-store"
-import { Card, CardContent } from "@stayflexi/shared-design-system"
+import { Card, CardContent } from "@smartflexi/shared-design-system"
 
 interface EditBookingProps {
   params: Promise<{ bookingId: string }>

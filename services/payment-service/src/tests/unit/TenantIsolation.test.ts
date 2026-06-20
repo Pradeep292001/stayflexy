@@ -5,12 +5,12 @@ import { ProcessRefund } from '../../application/use-cases/ProcessRefund'
 import { ConfirmPayment } from '../../application/use-cases/ConfirmPayment'
 import { CancelPayment } from '../../application/use-cases/CancelPayment'
 import { Payment } from '../../domain/entities/Payment'
-import { ForbiddenError } from '@stayflexi/shared-errors'
+import { ForbiddenError } from '@smartflexi/shared-errors'
 import type { IPaymentRepository } from '../../domain/repositories/IPaymentRepository'
 import type { PaymentCache } from '../../infrastructure/cache/PaymentCache'
 import type { LedgerService } from '../../ledger/LedgerService'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 function makePayment(status: string, orgId = 'org-correct'): Payment {
   return new Payment({

@@ -3,7 +3,7 @@
 export interface ApiSuccess<T> {
   success: true;
   data: T;
-  meta?: Record<string, unknown>;
+  meta?: any;
   correlationId?: string;
 }
 

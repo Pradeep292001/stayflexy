@@ -67,7 +67,7 @@ describe('PaymentIdempotencyStore', () => {
 
   it('returns null for corrupted stored data', async () => {
     // Directly set corrupt data to test the JSON parse fallback
-    await redis.setex('stayflexi:idempotency:payment:key-bad', 3600, '{not valid json}')
+    await redis.setex('smartflexi:idempotency:payment:key-bad', 3600, '{not valid json}')
     const result = await store.get('key-bad')
     expect(result).toBeNull()
   })

@@ -1,10 +1,10 @@
-import { NotFoundError, ForbiddenError, BadRequestError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError, BadRequestError } from '@smartflexi/shared-errors'
 import type { IBookingRepository } from '../../domain/repositories/IBookingRepository'
 import type { BookingCache } from '../../infrastructure/cache/BookingCache'
 import type { Booking } from '../../domain/entities/Booking'
 import type { PatchBookingDto } from '../dtos/booking.dto'
-import type { Logger } from '@stayflexi/shared-logger'
-import { getPrismaClient } from '@stayflexi/shared-database'
+import type { Logger } from '@smartflexi/shared-logger'
+import { getPrismaClient } from '@smartflexi/shared-database'
 
 export class PatchBooking {
   constructor(

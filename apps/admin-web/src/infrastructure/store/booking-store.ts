@@ -270,7 +270,7 @@ export const useBookingStore = create<BookingState>()(
       clearBackup: () => set({ backupBookings: null })
     }),
     {
-      name: "stayflexi-bookings-storage",
+      name: "smartflexi-bookings-storage",
       storage: createJSONStorage(() => localStorage),
     }
   )

@@ -45,7 +45,7 @@ describe('SearchIndex Engine', () => {
     const hotel = {
       id: 'hotel-123',
       organizationId: 'org-456',
-      name: 'Stayflexi Grand',
+      name: 'Smartflexi Grand',
       city: 'New York',
       country: 'US',
       address: '123 Broadway',
@@ -57,7 +57,7 @@ describe('SearchIndex Engine', () => {
 
     expect(mockRedis.set).toHaveBeenCalledWith(
       'search:hotel:hotel-123',
-      expect.stringContaining('Stayflexi Grand')
+      expect.stringContaining('Smartflexi Grand')
     )
     // Autocomplete keys should be added
     expect(mockRedis.sadd).toHaveBeenCalledWith(
@@ -74,7 +74,7 @@ describe('SearchIndex Engine', () => {
     const hotelRaw = JSON.stringify({
       id: 'hotel-123',
       organizationId: 'org-456',
-      name: 'Stayflexi Grand',
+      name: 'Smartflexi Grand',
       city: 'New York',
       createdAt: new Date().toISOString(),
     })

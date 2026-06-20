@@ -1,5 +1,5 @@
 {
-  "name": "@stayflexi/sync-service",
+  "name": "@smartflexi/sync-service",
   "version": "3.4.0",
   "private": true,
   "main": "dist/main.js",
@@ -12,13 +12,13 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@stayflexi/shared-config": "*",
-    "@stayflexi/shared-database": "*",
-    "@stayflexi/shared-errors": "*",
-    "@stayflexi/shared-events": "*",
-    "@stayflexi/shared-logger": "*",
-    "@stayflexi/shared-types": "*",
-    "@stayflexi/shared-validation": "*",
+    "@smartflexi/shared-config": "*",
+    "@smartflexi/shared-database": "*",
+    "@smartflexi/shared-errors": "*",
+    "@smartflexi/shared-events": "*",
+    "@smartflexi/shared-logger": "*",
+    "@smartflexi/shared-types": "*",
+    "@smartflexi/shared-validation": "*",
     "@prisma/client": "^6.8.2",
     "cors": "^2.8.5",
     "express": "^4.18.3",

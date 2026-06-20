@@ -1,7 +1,7 @@
 import type { PrismaClient, Prisma } from '@prisma/client'
-import { fromPrismaError } from '@stayflexi/shared-errors'
-import { buildPaginationMeta } from '@stayflexi/shared-types'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import { fromPrismaError } from '@smartflexi/shared-errors'
+import { buildPaginationMeta } from '@smartflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 import { RoomType } from '../../domain/entities/RoomType'
 import type {
   IRoomTypeRepository,
@@ -22,7 +22,7 @@ function mapToRoomType(raw: PrismaRoomType): RoomType {
     basePrice: Number(raw.basePrice),
     maxOccupancy: raw.maxOccupancy,
     amenities: raw.amenities as string[] | null,
-    isActive: raw.isActive,
+    isActive: (raw as any).status === 'ACTIVE',
     createdAt: raw.createdAt,
     updatedAt: raw.updatedAt,
   })
@@ -44,8 +44,8 @@ export class PrismaRoomTypeRepository implements IRoomTypeRepository {
 
   async findByHotelAndName(hotelId: string, name: string): Promise<RoomType | null> {
     try {
-      const raw = await this.db.roomType.findUnique({
-        where: { hotelId_name: { hotelId, name } },
+      const raw = await this.db.roomType.findFirst({
+        where: { hotelId, name },
       })
       return raw ? mapToRoomType(raw) : null
     } catch (err) {
@@ -62,11 +62,13 @@ export class PrismaRoomTypeRepository implements IRoomTypeRepository {
           hotelId: data.hotelId,
           organizationId: data.organizationId,
           name: data.name,
+          slug: data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
           description: data.description ?? null,
           basePrice: data.basePrice,
           maxOccupancy: data.maxOccupancy,
-          amenities: data.amenities ?? null,
-        },
+          amenities: data.amenities ?? [],
+          status: 'ACTIVE',
+        } as any,
       })
       return mapToRoomType(raw)
     } catch (err) {
@@ -78,9 +80,17 @@ export class PrismaRoomTypeRepository implements IRoomTypeRepository {
 
   async update(id: string, data: UpdateRoomTypeData): Promise<RoomType> {
     try {
+      const updateData: any = { ...data }
+      if ('isActive' in updateData) {
+        updateData.status = updateData.isActive ? 'ACTIVE' : 'INACTIVE'
+        delete updateData.isActive
+      }
+      if (data.name !== undefined) {
+        updateData.slug = data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+      }
       const raw = await this.db.roomType.update({
         where: { id },
-        data: data as Prisma.RoomTypeUpdateInput,
+        data: updateData as Prisma.RoomTypeUpdateInput,
       })
       return mapToRoomType(raw)
     } catch (err) {
@@ -93,9 +103,9 @@ export class PrismaRoomTypeRepository implements IRoomTypeRepository {
   async findMany(filter: RoomTypeFilter): Promise<PaginatedResult<RoomType>> {
     const skip = (filter.page - 1) * filter.limit
 
-    const where: Prisma.RoomTypeWhereInput = {
+    const where: any = {
       hotelId: filter.hotelId,
-      ...(filter.isActive !== undefined && { isActive: filter.isActive }),
+      ...(filter.isActive !== undefined && { status: filter.isActive ? 'ACTIVE' : 'INACTIVE' }),
     }
 
     const [records, total] = await Promise.all([

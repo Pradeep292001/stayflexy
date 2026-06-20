@@ -8,7 +8,7 @@ export class BruteForceProtector {
   ) {}
 
   private buildKey(ipAddress: string, email: string): string {
-    return `stayflexi:auth:bf:${ipAddress}:${email.toLowerCase()}`
+    return `smartflexi:auth:bf:${ipAddress}:${email.toLowerCase()}`
   }
 
   async isBlocked(ipAddress: string, email: string): Promise<boolean> {

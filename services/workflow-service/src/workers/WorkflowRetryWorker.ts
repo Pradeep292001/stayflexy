@@ -1,6 +1,6 @@
 import type { IWorkflowExecutionRepository } from '../domain/repositories/IWorkflowExecutionRepository'
 import type { WorkflowEngine } from '../engines/WorkflowEngine'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class WorkflowRetryWorker {
   private timer: ReturnType<typeof setInterval> | null = null

@@ -3,7 +3,7 @@ import { Organization } from '../../domain/entities/Organization'
 import type { OrganizationProps } from '../../domain/entities/Organization'
 
 export class OrganizationCache {
-  private readonly PREFIX = 'stayflexi:org'
+  private readonly PREFIX = 'smartflexi:org'
 
   constructor(
     private readonly redis: Redis,

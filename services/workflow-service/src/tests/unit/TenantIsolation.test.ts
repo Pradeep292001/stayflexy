@@ -4,10 +4,10 @@ import { ConditionEvaluator } from '../../engines/ConditionEvaluator'
 import type { IWorkflowExecutionRepository } from '../../domain/repositories/IWorkflowExecutionRepository'
 import type { WorkflowCache } from '../../infrastructure/cache/WorkflowCache'
 import type { WorkflowEngine } from '../../engines/WorkflowEngine'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import { WorkflowExecution } from '../../domain/entities/WorkflowExecution'
 import type { WorkflowExecutionProps } from '../../domain/entities/WorkflowExecution'
-import { ForbiddenError, NotFoundError, BadRequestError } from '@stayflexi/shared-errors'
+import { ForbiddenError, NotFoundError, BadRequestError } from '@smartflexi/shared-errors'
 
 function makeExecution(overrides?: Partial<WorkflowExecutionProps>): WorkflowExecution {
   return new WorkflowExecution({
@@ -152,7 +152,7 @@ describe('RetryWorkflow — tenant isolation', () => {
   it('triggers a new execution and returns both IDs on success', async () => {
     const repo = makeRepo()
     repo.findById.mockResolvedValue(makeExecution({ executionStatus: 'FAILED', retryCount: 1 }))
-    repo.incrementRetry.mockResolvedValue(undefined)
+    repo.incrementRetry.mockResolvedValue(makeExecution({ executionStatus: 'FAILED', retryCount: 2 }))
     const engine = makeEngine()
     engine.trigger.mockResolvedValue('exec-new-123')
     const uc = new RetryWorkflow(repo, engine, makeLogger())

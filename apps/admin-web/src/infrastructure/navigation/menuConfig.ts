@@ -78,7 +78,12 @@ export function getFilteredNavigationMenu(role: User["role"]): MenuItem[] {
   return navigationMenuConfig.filter((item) => item.roles.includes(role))
 }
 
-export function isRouteAllowed(role: User["role"], pathname: string): boolean {
+export function isRouteAllowed(role: string, pathname: string): boolean {
+  // Normalize role from database naming format to UI naming format
+  let normalizedRole = role
+  if (role === "ORG_ADMIN") normalizedRole = "ORGANIZATION_ADMIN"
+  if (role === "HOUSEKEEPING") normalizedRole = "HOUSEKEEPER"
+
   // Normalize pathname to strip dynamic locale prefix
   const cleanPath = pathname.replace(/^\/(en|es|fr|de|ar)/, "") || "/"
   
@@ -96,7 +101,7 @@ export function isRouteAllowed(role: User["role"], pathname: string): boolean {
   // If no matching item config is found, default to true or false depending on policy.
   // Here we allow it if it's profile or custom, but restrict if it is in config and roles mismatch
   if (matchingItem) {
-    return matchingItem.roles.includes(role)
+    return matchingItem.roles.includes(normalizedRole as any)
   }
 
   return true

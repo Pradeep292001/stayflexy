@@ -1,4 +1,4 @@
-# Disaster Recovery Procedures — Stayflexi v2.0.0
+# Disaster Recovery Procedures — Smartflexi v2.0.0
 
 > Owner: Platform Engineering / SRE  
 > RTO Target: ≤ 60 minutes  
@@ -28,17 +28,17 @@
 # Scheduled via Kubernetes CronJob in infrastructure/kubernetes/
 pg_dump -Fc \
   -d "$DATABASE_URL" \
-  -f "/backup/stayflexi-$(date +%Y%m%d-%H%M%S).dump"
+  -f "/backup/smartflexi-$(date +%Y%m%d-%H%M%S).dump"
 
 # Upload to object storage (S3-compatible)
-aws s3 cp /backup/stayflexi-$(date +%Y%m%d)*.dump \
-  s3://stayflexi-backups/postgresql/daily/ \
+aws s3 cp /backup/smartflexi-$(date +%Y%m%d)*.dump \
+  s3://smartflexi-backups/postgresql/daily/ \
   --storage-class STANDARD_IA
 ```
 
 **Verify backup integrity:**
 ```bash
-pg_restore --list /backup/stayflexi-20260518-020000.dump | head -20
+pg_restore --list /backup/smartflexi-20260518-020000.dump | head -20
 # Should show: TABLE DATA public bookings, TABLE DATA public payments, etc.
 ```
 
@@ -47,7 +47,7 @@ pg_restore --list /backup/stayflexi-20260518-020000.dump | head -20
 # postgresql.conf settings required:
 wal_level = replica
 archive_mode = on
-archive_command = 'aws s3 cp %p s3://stayflexi-backups/wal/%f'
+archive_command = 'aws s3 cp %p s3://smartflexi-backups/wal/%f'
 archive_timeout = 60   # Force WAL segment switch every 60s at most
 ```
 
@@ -85,7 +85,7 @@ redis-cli BGSAVE && sleep 2
 redis-cli LASTSAVE  # Confirm completion
 cp /data/dump.rdb /backup/redis-$(date +%Y%m%d-%H%M).rdb
 aws s3 cp /backup/redis-$(date +%Y%m%d-%H%M).rdb \
-  s3://stayflexi-backups/redis/
+  s3://smartflexi-backups/redis/
 ```
 
 ### Kafka Offset Backup
@@ -97,7 +97,7 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
   > /backup/kafka-offsets-$(date +%Y%m%d).txt
 
 aws s3 cp /backup/kafka-offsets-$(date +%Y%m%d).txt \
-  s3://stayflexi-backups/kafka/offsets/
+  s3://smartflexi-backups/kafka/offsets/
 ```
 
 ---
@@ -109,30 +109,30 @@ aws s3 cp /backup/kafka-offsets-$(date +%Y%m%d).txt \
 **Full restore from logical backup:**
 ```bash
 # 1. Ensure target database is empty or create new database
-createdb stayflexi_restore -U postgres
+createdb smartflexi_restore -U postgres
 
 # 2. Restore
 pg_restore \
-  -d stayflexi_restore \
+  -d smartflexi_restore \
   -U postgres \
   --no-owner \
-  --role=stayflexi_app \
+  --role=smartflexi_app \
   -j 4 \
-  /backup/stayflexi-20260518-020000.dump
+  /backup/smartflexi-20260518-020000.dump
 
 # 3. Verify row counts
-psql -d stayflexi_restore -U postgres -c "
+psql -d smartflexi_restore -U postgres -c "
 SELECT table_name, n_live_tup 
 FROM pg_stat_user_tables 
 ORDER BY n_live_tup DESC 
 LIMIT 10;"
 
 # 4. Update services to point to restored database
-kubectl create secret generic stayflexi-db-secret \
-  --from-literal=DATABASE_URL=postgresql://stayflexi_app:<pass>@pgbouncer:5432/stayflexi_restore \
-  -n stayflexi --dry-run=client -o yaml | kubectl apply -f -
+kubectl create secret generic smartflexi-db-secret \
+  --from-literal=DATABASE_URL=postgresql://smartflexi_app:<pass>@pgbouncer:5432/smartflexi_restore \
+  -n smartflexi --dry-run=client -o yaml | kubectl apply -f -
 
-kubectl rollout restart deployment -n stayflexi
+kubectl rollout restart deployment -n smartflexi
 ```
 
 **Point-in-time recovery (PITR):**
@@ -140,7 +140,7 @@ kubectl rollout restart deployment -n stayflexi
 # 1. Restore base backup
 # 2. Create recovery.conf (PostgreSQL 12+: use postgresql.conf recovery settings)
 cat >> /var/lib/postgresql/data/postgresql.conf << 'EOF'
-restore_command = 'aws s3 cp s3://stayflexi-backups/wal/%f %p'
+restore_command = 'aws s3 cp s3://smartflexi-backups/wal/%f %p'
 recovery_target_time = '2026-05-18 14:30:00 UTC'
 recovery_target_action = 'promote'
 EOF
@@ -156,16 +156,16 @@ touch /var/lib/postgresql/data/standby.signal
 
 ```bash
 # 1. Stop Redis (or use replication-based approach in production)
-kubectl scale deployment redis -n stayflexi --replicas=0
+kubectl scale deployment redis -n smartflexi --replicas=0
 
 # 2. Copy RDB file into place
-aws s3 cp s3://stayflexi-backups/redis/redis-20260518-1400.rdb /data/dump.rdb
+aws s3 cp s3://smartflexi-backups/redis/redis-20260518-1400.rdb /data/dump.rdb
 
 # 3. Set correct permissions
 chown redis:redis /data/dump.rdb
 
 # 4. Start Redis
-kubectl scale deployment redis -n stayflexi --replicas=1
+kubectl scale deployment redis -n smartflexi --replicas=1
 
 # 5. Verify data loaded
 redis-cli INFO keyspace
@@ -212,20 +212,20 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
 
 ### Scenario 1: PostgreSQL Primary Failure
 
-**Symptoms:** All services reporting `DATABASE_URL connection refused`; booking creation failing with 503; `kubectl logs -f -l app=booking-service -n stayflexi` shows Prisma connection errors.
+**Symptoms:** All services reporting `DATABASE_URL connection refused`; booking creation failing with 503; `kubectl logs -f -l app=booking-service -n smartflexi` shows Prisma connection errors.
 
 **Procedure:**
 
 1. Verify primary is down:
    ```bash
-   kubectl exec deployment/pgbouncer -n stayflexi -- \
+   kubectl exec deployment/pgbouncer -n smartflexi -- \
      psql -h postgres-primary -U postgres -c "SELECT 1;" 2>&1
    ```
 
 2. Promote the replica to primary (if using Patroni/repmgr):
    ```bash
    # With Patroni:
-   patronictl -c /etc/patroni/patroni.yml failover stayflexi --master postgres-primary --candidate postgres-replica-0 --force
+   patronictl -c /etc/patroni/patroni.yml failover smartflexi --master postgres-primary --candidate postgres-replica-0 --force
 
    # With repmgr:
    repmgr -h postgres-replica-0 -U repmgr -d repmgr standby promote
@@ -233,21 +233,21 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
 
 3. Update PgBouncer connection string to point to new primary:
    ```bash
-   kubectl create secret generic stayflexi-db-secret \
-     --from-literal=DATABASE_URL=postgresql://stayflexi_app:<pass>@postgres-replica-0:5432/stayflexi \
-     -n stayflexi --dry-run=client -o yaml | kubectl apply -f -
+   kubectl create secret generic smartflexi-db-secret \
+     --from-literal=DATABASE_URL=postgresql://smartflexi_app:<pass>@postgres-replica-0:5432/smartflexi \
+     -n smartflexi --dry-run=client -o yaml | kubectl apply -f -
    ```
 
 4. Rolling restart all services to pick up new connection:
    ```bash
-   kubectl rollout restart deployment -n stayflexi
-   kubectl rollout status deployment/booking-service -n stayflexi --timeout=3m
+   kubectl rollout restart deployment -n smartflexi
+   kubectl rollout status deployment/booking-service -n smartflexi --timeout=3m
    ```
 
 5. Verify health:
    ```bash
-   kubectl get pods -n stayflexi  # All Running
-   curl https://api.stayflexi.com/health  # 200 OK
+   kubectl get pods -n smartflexi  # All Running
+   curl https://api.smartflexi.com/health  # 200 OK
    ```
 
 6. Rebuild the old primary as a new replica; do not reintroduce as primary without investigation.
@@ -264,7 +264,7 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
 
 1. Verify Redis is down:
    ```bash
-   kubectl exec deployment/booking-service -n stayflexi -- \
+   kubectl exec deployment/booking-service -n smartflexi -- \
      node -e "const Redis=require('ioredis'); const r=new Redis(process.env.REDIS_URL); r.ping().then(console.log).catch(console.error)"
    ```
 
@@ -278,8 +278,8 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
 
 4. Bring up new Redis instance:
    ```bash
-   kubectl rollout restart deployment/redis -n stayflexi
-   kubectl rollout status deployment/redis -n stayflexi --timeout=5m
+   kubectl rollout restart deployment/redis -n smartflexi
+   kubectl rollout status deployment/redis -n smartflexi --timeout=5m
    ```
 
 5. If data loss acceptable (Redis is a cache), services auto-reconnect and warm cache organically.
@@ -290,8 +290,8 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
 
 7. Verify lock service health:
    ```bash
-   redis-cli KEYS "stayflexi:lock:*"  # Should be empty after recovery (no stale locks)
-   redis-cli KEYS "stayflexi:idempotency:*" | wc -l  # Count idempotency keys
+   redis-cli KEYS "smartflexi:lock:*"  # Should be empty after recovery (no stale locks)
+   redis-cli KEYS "smartflexi:idempotency:*" | wc -l  # Count idempotency keys
    ```
 
 8. Cache warm-up: optionally trigger a cache warm-up request for hotel/inventory data.
@@ -354,51 +354,51 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
 
 1. Identify crashing pod:
    ```bash
-   kubectl get pods -n stayflexi | grep -v Running
+   kubectl get pods -n smartflexi | grep -v Running
    # Example: booking-service-7d9f4c-abc12  0/1  CrashLoopBackOff  5  3m
    ```
 
 2. Get crash logs:
    ```bash
    # Current container logs
-   kubectl logs booking-service-7d9f4c-abc12 -n stayflexi --tail=100
+   kubectl logs booking-service-7d9f4c-abc12 -n smartflexi --tail=100
    
    # Previous container logs (before last crash)
-   kubectl logs booking-service-7d9f4c-abc12 -n stayflexi --previous --tail=100
+   kubectl logs booking-service-7d9f4c-abc12 -n smartflexi --previous --tail=100
    ```
 
 3. Check for OOMKill:
    ```bash
-   kubectl describe pod booking-service-7d9f4c-abc12 -n stayflexi | grep -A5 "Last State:"
+   kubectl describe pod booking-service-7d9f4c-abc12 -n smartflexi | grep -A5 "Last State:"
    # OOMKilled: exit code 137
    ```
 
 4. If OOMKill: temporarily increase memory limit:
    ```bash
-   kubectl patch deployment booking-service -n stayflexi --type=json \
+   kubectl patch deployment booking-service -n smartflexi --type=json \
      -p='[{"op":"replace","path":"/spec/template/spec/containers/0/resources/limits/memory","value":"2Gi"}]'
    ```
 
 5. If application error (non-OOM crash): check for config, secret, or migration issues:
    ```bash
    # Verify secrets are mounted
-   kubectl exec deployment/booking-service -n stayflexi -- env | grep -E "DATABASE_URL|REDIS_URL|JWT_SECRET"
+   kubectl exec deployment/booking-service -n smartflexi -- env | grep -E "DATABASE_URL|REDIS_URL|JWT_SECRET"
    
    # Verify database connectivity
-   kubectl exec deployment/booking-service -n stayflexi -- \
-     node -e "require('@stayflexi/shared-database').getPrismaClient().\$queryRaw\`SELECT 1\`.then(()=>console.log('DB OK')).catch(console.error)"
+   kubectl exec deployment/booking-service -n smartflexi -- \
+     node -e "require('@smartflexi/shared-database').getPrismaClient().\$queryRaw\`SELECT 1\`.then(()=>console.log('DB OK')).catch(console.error)"
    ```
 
 6. Rollback to last known good version:
    ```bash
    # Check rollout history
-   kubectl rollout history deployment/booking-service -n stayflexi
+   kubectl rollout history deployment/booking-service -n smartflexi
    
    # Rollback to previous version
-   kubectl rollout undo deployment/booking-service -n stayflexi
+   kubectl rollout undo deployment/booking-service -n smartflexi
    
    # Verify recovery
-   kubectl rollout status deployment/booking-service -n stayflexi --timeout=5m
+   kubectl rollout status deployment/booking-service -n smartflexi --timeout=5m
    ```
 
 7. Investigate root cause in staging before re-deploying fixed version.
@@ -414,7 +414,7 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
 **Diagnosis:**
 ```bash
 # Check current PostgreSQL connections
-kubectl exec deployment/pgbouncer -n stayflexi -- \
+kubectl exec deployment/pgbouncer -n smartflexi -- \
   psql -h postgres-primary -U postgres -c "
   SELECT count(*), state, usename
   FROM pg_stat_activity
@@ -422,7 +422,7 @@ kubectl exec deployment/pgbouncer -n stayflexi -- \
   ORDER BY count DESC;"
 
 # Check PgBouncer stats
-kubectl exec deployment/pgbouncer -n stayflexi -- \
+kubectl exec deployment/pgbouncer -n smartflexi -- \
   psql -h localhost -p 5432 -U pgbouncer pgbouncer -c "SHOW POOLS;"
 ```
 
@@ -439,15 +439,15 @@ kubectl exec deployment/pgbouncer -n stayflexi -- \
 
 2. Scale down non-critical services to release connection slots:
    ```bash
-   kubectl scale deployment analytics-service -n stayflexi --replicas=1
-   kubectl scale deployment ota-service -n stayflexi --replicas=1
-   kubectl scale deployment workflow-service -n stayflexi --replicas=1
+   kubectl scale deployment analytics-service -n smartflexi --replicas=1
+   kubectl scale deployment ota-service -n smartflexi --replicas=1
+   kubectl scale deployment workflow-service -n smartflexi --replicas=1
    ```
 
 3. Increase PgBouncer pool size (temporary):
    ```bash
    # Edit PgBouncer config and reload
-   kubectl exec deployment/pgbouncer -n stayflexi -- \
+   kubectl exec deployment/pgbouncer -n smartflexi -- \
      psql -h localhost -U pgbouncer pgbouncer -c "
      SET default_pool_size=40;
      RELOAD;"
@@ -475,8 +475,8 @@ kubectl exec deployment/pgbouncer -n stayflexi -- \
 
 ### Monthly Backup Restore Verification Checklist
 
-- [ ] Download latest backup from S3: `aws s3 ls s3://stayflexi-backups/postgresql/daily/ | tail -5`
-- [ ] Restore to staging PostgreSQL: `pg_restore -d stayflexi_staging ...`
+- [ ] Download latest backup from S3: `aws s3 ls s3://smartflexi-backups/postgresql/daily/ | tail -5`
+- [ ] Restore to staging PostgreSQL: `pg_restore -d smartflexi_staging ...`
 - [ ] Verify row counts match production snapshot
 - [ ] Verify key tables: `bookings`, `payments`, `inventory`, `users`
 - [ ] Run application smoke tests against restored database

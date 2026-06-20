@@ -2,7 +2,7 @@ import React from "react"
 import "./globals.css"
 
 export const metadata = {
-  title: "Stayflexi Corporate Booking Portal",
+  title: "Smartflexi Corporate Booking Portal",
   description: "B2B negotiated rates and corporate employee travels",
 }
 

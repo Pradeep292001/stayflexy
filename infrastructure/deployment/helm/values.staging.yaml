@@ -1,11 +1,11 @@
 # Staging environment overrides
-# Apply with: helm upgrade --install stayflexi ./helm -f values.yaml -f values.staging.yaml -n stayflexi-staging
+# Apply with: helm upgrade --install smartflexi ./helm -f values.yaml -f values.staging.yaml -n smartflexi-staging
 
 global:
   environment: staging
 
 ingress:
-  host: api-staging.stayflexi.com
+  host: api-staging.smartflexi.com
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-staging
 

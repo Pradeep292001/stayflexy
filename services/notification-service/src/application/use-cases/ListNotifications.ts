@@ -1,5 +1,5 @@
-import { buildPaginationMeta } from '@stayflexi/shared-types'
-import type { PaginationMeta } from '@stayflexi/shared-types'
+import { buildPaginationMeta } from '@smartflexi/shared-types'
+import type { PaginationMeta } from '@smartflexi/shared-types'
 import type { INotificationRepository, NotificationFilters } from '../../domain/repositories/INotificationRepository'
 import type { Notification } from '../../domain/entities/Notification'
 

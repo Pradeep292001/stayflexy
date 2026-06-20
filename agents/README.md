@@ -1,8 +1,8 @@
-# Stayflexi Multi-Agent Execution Architecture
+# Smartflexi Multi-Agent Execution Architecture
 
 ## Overview
 
-17 specialized agents govern all implementation, validation, and deployment work on the Stayflexi distributed platform. Each agent owns a strict bounded context and may not modify code outside its boundary without review from `integration-governance-agent`.
+17 specialized agents govern all implementation, validation, and deployment work on the Smartflexi distributed platform. Each agent owns a strict bounded context and may not modify code outside its boundary without review from `integration-governance-agent`.
 
 ## Agent Registry
 

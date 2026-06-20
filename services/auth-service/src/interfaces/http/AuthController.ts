@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express'
-import { UnauthorizedError } from '@stayflexi/shared-errors'
-import { validate } from '@stayflexi/shared-validation'
+import { UnauthorizedError } from '@smartflexi/shared-errors'
+import { validate } from '@smartflexi/shared-validation'
 import {
   registerDtoSchema,
   loginDtoSchema,

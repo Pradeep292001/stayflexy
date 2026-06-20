@@ -1,9 +1,9 @@
 groups:
-  - name: stayflexi.availability
+  - name: smartflexi.availability
     interval: 30s
     rules:
       - alert: ServiceDown
-        expr: up{job=~"stayflexi-.*"} == 0
+        expr: up{job=~"smartflexi-.*"} == 0
         for: 1m
         labels:
           severity: critical
@@ -11,7 +11,7 @@ groups:
         annotations:
           summary: "Service {{ $labels.job }} is down"
           description: "Service {{ $labels.job }} on instance {{ $labels.instance }} has been down for more than 1 minute."
-          runbook: "https://github.com/stayflexi/runbooks/blob/main/docs/runbooks/service-degradation.md"
+          runbook: "https://github.com/smartflexi/runbooks/blob/main/docs/runbooks/service-degradation.md"
 
       - alert: HighErrorRate
         expr: |
@@ -27,7 +27,7 @@ groups:
         annotations:
           summary: "High error rate on {{ $labels.service }}"
           description: "Service {{ $labels.service }} has >5% error rate for 5 minutes (current: {{ $value | humanizePercentage }})."
-          runbook: "https://github.com/stayflexi/runbooks/blob/main/docs/runbooks/incident-response.md"
+          runbook: "https://github.com/smartflexi/runbooks/blob/main/docs/runbooks/incident-response.md"
 
       - alert: ElevatedErrorRate
         expr: |
@@ -44,7 +44,7 @@ groups:
           summary: "Elevated error rate on {{ $labels.service }}"
           description: "Service {{ $labels.service }} has >1% error rate for 10 minutes (current: {{ $value | humanizePercentage }})."
 
-  - name: stayflexi.latency
+  - name: smartflexi.latency
     interval: 30s
     rules:
       - alert: HighP95Latency
@@ -99,12 +99,12 @@ groups:
           summary: "Payment processing P95 latency exceeds SLO"
           description: "Payment P95 latency is {{ $value | humanizeDuration }} (SLO: 2000ms)."
 
-  - name: stayflexi.infrastructure
+  - name: smartflexi.infrastructure
     interval: 60s
     rules:
       - alert: PodCrashLooping
         expr: |
-          rate(kube_pod_container_status_restarts_total{namespace="stayflexi"}[15m]) * 60 > 5
+          rate(kube_pod_container_status_restarts_total{namespace="smartflexi"}[15m]) * 60 > 5
         for: 5m
         labels:
           severity: critical
@@ -112,11 +112,11 @@ groups:
         annotations:
           summary: "Pod {{ $labels.pod }} is crash looping"
           description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is restarting more than 5 times per minute."
-          runbook: "https://github.com/stayflexi/runbooks/blob/main/docs/runbooks/service-degradation.md"
+          runbook: "https://github.com/smartflexi/runbooks/blob/main/docs/runbooks/service-degradation.md"
 
       - alert: PodOOMKilled
         expr: |
-          kube_pod_container_status_last_terminated_reason{namespace="stayflexi",reason="OOMKilled"} == 1
+          kube_pod_container_status_last_terminated_reason{namespace="smartflexi",reason="OOMKilled"} == 1
         for: 0m
         labels:
           severity: warning
@@ -128,9 +128,9 @@ groups:
       - alert: HighMemoryUsage
         expr: |
           (
-            container_memory_working_set_bytes{namespace="stayflexi",container!=""}
+            container_memory_working_set_bytes{namespace="smartflexi",container!=""}
             /
-            kube_pod_container_resource_limits{namespace="stayflexi",resource="memory"}
+            kube_pod_container_resource_limits{namespace="smartflexi",resource="memory"}
           ) > 0.85
         for: 10m
         labels:
@@ -143,9 +143,9 @@ groups:
       - alert: HighCPUUsage
         expr: |
           (
-            rate(container_cpu_usage_seconds_total{namespace="stayflexi",container!=""}[5m])
+            rate(container_cpu_usage_seconds_total{namespace="smartflexi",container!=""}[5m])
             /
-            kube_pod_container_resource_limits{namespace="stayflexi",resource="cpu"}
+            kube_pod_container_resource_limits{namespace="smartflexi",resource="cpu"}
           ) > 0.85
         for: 10m
         labels:
@@ -158,9 +158,9 @@ groups:
       - alert: PersistentVolumeAlmostFull
         expr: |
           (
-            kubelet_volume_stats_available_bytes{namespace="stayflexi"}
+            kubelet_volume_stats_available_bytes{namespace="smartflexi"}
             /
-            kubelet_volume_stats_capacity_bytes{namespace="stayflexi"}
+            kubelet_volume_stats_capacity_bytes{namespace="smartflexi"}
           ) < 0.20
         for: 5m
         labels:
@@ -170,12 +170,12 @@ groups:
           summary: "PersistentVolume almost full: {{ $labels.persistentvolumeclaim }}"
           description: "PVC {{ $labels.persistentvolumeclaim }} has less than 20% space available."
 
-  - name: stayflexi.kafka
+  - name: smartflexi.kafka
     interval: 60s
     rules:
       - alert: KafkaConsumerLagHigh
         expr: |
-          kafka_consumer_group_lag{namespace="stayflexi"} > 1000
+          kafka_consumer_group_lag{namespace="smartflexi"} > 1000
         for: 5m
         labels:
           severity: warning
@@ -186,7 +186,7 @@ groups:
 
       - alert: KafkaConsumerLagCritical
         expr: |
-          kafka_consumer_group_lag{namespace="stayflexi"} > 10000
+          kafka_consumer_group_lag{namespace="smartflexi"} > 10000
         for: 2m
         labels:
           severity: critical
@@ -195,7 +195,7 @@ groups:
           summary: "Kafka consumer lag critical for group {{ $labels.consumergroup }}"
           description: "Consumer group {{ $labels.consumergroup }} on topic {{ $labels.topic }} has critical lag {{ $value }}."
 
-  - name: stayflexi.redis
+  - name: smartflexi.redis
     interval: 30s
     rules:
       - alert: RedisDown
@@ -218,7 +218,7 @@ groups:
           summary: "Redis memory usage high on {{ $labels.instance }}"
           description: "Redis {{ $labels.instance }} is using {{ $value | humanizePercentage }} of max memory."
 
-  - name: stayflexi.slo
+  - name: smartflexi.slo
     interval: 60s
     rules:
       - alert: SLOBudgetBurningFast

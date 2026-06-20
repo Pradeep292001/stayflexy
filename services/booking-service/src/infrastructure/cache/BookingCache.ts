@@ -14,7 +14,7 @@ interface SerializedCache {
 }
 
 export class BookingCache {
-  private readonly PREFIX = 'stayflexi:booking:cache'
+  private readonly PREFIX = 'smartflexi:booking:cache'
 
   constructor(private readonly redis: Redis, private readonly ttlSeconds = 300) {}
 

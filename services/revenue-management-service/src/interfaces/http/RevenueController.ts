@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express'
-import { successResponse, paginatedSuccess } from '@stayflexi/shared-types'
+import { successResponse, paginatedSuccess } from '@smartflexi/shared-types'
 import type { GenerateForecast } from '../../application/use-cases/GenerateForecast'
 import type { GetRateRecommendation } from '../../application/use-cases/GetRateRecommendation'
 import type { CreateRevenueTarget } from '../../application/use-cases/CreateRevenueTarget'

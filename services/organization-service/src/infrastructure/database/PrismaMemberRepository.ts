@@ -1,6 +1,6 @@
 import type { PrismaClient, Prisma } from '@prisma/client'
-import { getPrismaClient } from '@stayflexi/shared-database'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { getPrismaClient } from '@smartflexi/shared-database'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import { Member } from '../../domain/entities/Member'
 import type { IMemberRepository, CreateMemberData } from '../../domain/repositories/IMemberRepository'
 

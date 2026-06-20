@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react"
 import { useTranslations } from "next-intl"
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@stayflexi/shared-design-system"
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@smartflexi/shared-design-system"
 import { useAuthStore } from "../../../../infrastructure/store/auth-store"
 import { useOrganizationStore } from "../../../../infrastructure/store/organization-store"
 import { useHotelStore } from "../../../../infrastructure/store/hotel-store"

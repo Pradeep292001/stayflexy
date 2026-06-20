@@ -16,7 +16,7 @@ export class WebSocketClient {
   private socket: Socket | null = null
   private processedEvents = new Set<string>() // Deduplication cache for replay safety
   private reconnectionAttempts = 0
-  private maxReconnectionAttempts = 5
+  private maxReconnectionAttempts = 3
   private activeSubscriptions = new Set<string>()
 
   constructor(
@@ -44,7 +44,7 @@ export class WebSocketClient {
     })
 
     this.socket.on("connect", () => {
-      console.log("[WS] Connected to Stayflexi Gateway")
+      console.log("[WS] Connected to Smartflexi Gateway")
       this.reconnectionAttempts = 0
       // Resubscribe to previous channels on reconnect
       this.activeSubscriptions.forEach(channel => this.subscribe(channel))
@@ -55,11 +55,13 @@ export class WebSocketClient {
     })
 
     this.socket.on("connect_error", (err) => {
-      console.error("[WS] Connection Error:", err)
       this.reconnectionAttempts++
+      if (this.reconnectionAttempts === 1) {
+        console.warn("[WS] Connection Error:", err.message || err)
+      }
       this.onError(err)
       if (this.reconnectionAttempts >= this.maxReconnectionAttempts) {
-        console.error("[WS] Max reconnection attempts reached.")
+        console.warn("[WS] Max reconnection attempts reached. Real-time updates unavailable — dashboard will still work with REST polling.")
         this.disconnect()
       }
     })

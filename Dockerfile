@@ -1,4 +1,4 @@
-# ─── Stayflexi Next.js API Server ────────────────────────────────────────────
+# ─── Smartflexi Next.js API Server ────────────────────────────────────────────
 # Multi-stage build: deps → builder → runner
 # Keeps the final image lean (no devDeps, no source maps in prod).
 

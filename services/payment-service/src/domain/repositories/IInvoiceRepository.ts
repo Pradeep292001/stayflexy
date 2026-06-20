@@ -1,5 +1,5 @@
 import type { Invoice, InvoiceStatus, InvoiceItemType } from '../entities/Invoice'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 export interface CreateInvoiceItemData {
   itemType: InvoiceItemType

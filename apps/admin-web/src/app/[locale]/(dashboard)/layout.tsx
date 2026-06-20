@@ -3,7 +3,7 @@
 import React, { useEffect } from "react"
 import { useNavigationStore } from "../../../infrastructure/store/navigation-store"
 import { useAuthStore } from "../../../infrastructure/store/auth-store"
-import { dummyThemeStore } from "@stayflexi/shared-design-system"
+import { dummyThemeStore } from "@smartflexi/shared-design-system"
 import AppSidebar from "../../../components/AppSidebar"
 import AppHeader from "../../../components/AppHeader"
 
@@ -42,7 +42,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
 
         {/* Semantic Footer */}
         <footer className="py-4 px-6 border-t border-slate-200 dark:border-slate-800 text-center text-[10px] text-slate-400 font-medium bg-white dark:bg-slate-950/40">
-          Stayflexi PMS Admin Console © {new Date().getFullYear()} - Enterprise Property Management System
+          Smartflexi PMS Admin Console © {new Date().getFullYear()} - Enterprise Property Management System
         </footer>
       </div>
     </div>

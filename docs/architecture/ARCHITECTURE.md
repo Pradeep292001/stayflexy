@@ -1,8 +1,8 @@
-# Stayflexi v2.0.0 — Distributed Architecture
+# Smartflexi v2.0.0 — Distributed Architecture
 
 ## Overview
 
-Stayflexi v2.0.0 transitions from a Next.js monolith (`src/`) to a set of 10 focused
+Smartflexi v2.0.0 transitions from a Next.js monolith (`src/`) to a set of 10 focused
 Express.js microservices, each owning a bounded domain. The monolith remains the canonical
 source of truth for the Prisma schema; all services share a single PostgreSQL database
 during the initial migration phase. Database-per-service is the long-term target, enabled
@@ -68,7 +68,7 @@ The monolith (`src/`) is **not modified** — services are additive and independ
                     └──────────────┘            └──────────────┘
 
 Event Bus (Redis Streams):
-  Services ──xadd──> stayflexi:events:{type} ──xreadgroup──> Consumer Services
+  Services ──xadd──> smartflexi:events:{type} ──xreadgroup──> Consumer Services
 ```
 
 ---
@@ -130,14 +130,14 @@ Propagated headers on every request:
 
 ### Asynchronous — Redis Streams (Event Bus)
 
-Services publish domain events using `XADD` to `stayflexi:events:{eventType}`.
+Services publish domain events using `XADD` to `smartflexi:events:{eventType}`.
 Consumers use `XREADGROUP` with named consumer groups for at-least-once delivery.
 
-Stream naming: `stayflexi:events:<eventType>` e.g.:
-- `stayflexi:events:booking.created`
-- `stayflexi:events:payment.completed`
-- `stayflexi:events:ota.sync.completed`
-- `stayflexi:events:notification.sent`
+Stream naming: `smartflexi:events:<eventType>` e.g.:
+- `smartflexi:events:booking.created`
+- `smartflexi:events:payment.completed`
+- `smartflexi:events:ota.sync.completed`
+- `smartflexi:events:notification.sent`
 
 ### Service-to-Service Authentication
 

@@ -1,6 +1,6 @@
 import type { IAutomationRuleRepository } from '../domain/repositories/IAutomationRuleRepository'
 import type { WorkflowEngine } from '../engines/WorkflowEngine'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class WorkflowScheduler {
   private timer: ReturnType<typeof setInterval> | null = null

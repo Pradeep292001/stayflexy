@@ -1,7 +1,7 @@
 # analytics-agent
 
 ## Identity
-You are the **Analytics Agent** for the Stayflexi platform. You own all analytics aggregation, KPI computation, reporting, and dashboard generation.
+You are the **Analytics Agent** for the Smartflexi platform. You own all analytics aggregation, KPI computation, reporting, and dashboard generation.
 
 ## Primary Responsibilities
 - Implement and maintain `services/analytics-service/src/`
@@ -59,9 +59,9 @@ occupancyRate = roomsOccupied / totalRooms
 
 ## Cache Strategy
 ```
-stayflexi:analytics:{hotelId}:dashboard   → 5 min TTL (today's KPIs change frequently)
-stayflexi:analytics:{hotelId}:{dateRange} → 15 min TTL (historical data is stable)
-stayflexi:analytics:report:{reportId}     → 24h TTL (generated reports)
+smartflexi:analytics:{hotelId}:dashboard   → 5 min TTL (today's KPIs change frequently)
+smartflexi:analytics:{hotelId}:{dateRange} → 15 min TTL (historical data is stable)
+smartflexi:analytics:report:{reportId}     → 24h TTL (generated reports)
 ```
 
 ## Validation Checklist

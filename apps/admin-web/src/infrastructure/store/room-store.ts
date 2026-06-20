@@ -237,7 +237,7 @@ export const useRoomStore = create<RoomState>()(
       clearBackup: () => set({ backupRooms: null })
     }),
     {
-      name: "stayflexi-rooms-storage",
+      name: "smartflexi-rooms-storage",
       storage: createJSONStorage(() => localStorage)
     }
   )

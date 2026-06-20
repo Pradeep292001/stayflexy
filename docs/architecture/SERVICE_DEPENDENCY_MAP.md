@@ -1,4 +1,4 @@
-# Stayflexi Service Dependency Map
+# Smartflexi Service Dependency Map
 
 ## Service Ports
 
@@ -88,14 +88,14 @@ workflow.completed ────────────────────�
 
 | Service | Prefix Pattern |
 |---------|---------------|
-| auth-service | `stayflexi:session:*`, `stayflexi:brute:*` |
-| inventory-service | `stayflexi:lock:inventory:*`, `stayflexi:inventory:*` |
-| booking-service | `stayflexi:lock:booking:*`, `stayflexi:booking:*`, `stayflexi:idempotency:booking:*` |
-| payment-service | `stayflexi:lock:payment:*`, `stayflexi:payment:*`, `stayflexi:idempotency:payment:*` |
-| ota-service | `stayflexi:ota:sync:*`, `stayflexi:lock:ota:*` |
-| analytics-service | `stayflexi:analytics:*` |
-| notification-service | `stayflexi:notification:dedup:*`, `stayflexi:notification:retry:*` |
-| workflow-service | `stayflexi:workflow:exec:*`, `stayflexi:workflow:lock:*`, `stayflexi:workflow:idempotency:*` |
+| auth-service | `smartflexi:session:*`, `smartflexi:brute:*` |
+| inventory-service | `smartflexi:lock:inventory:*`, `smartflexi:inventory:*` |
+| booking-service | `smartflexi:lock:booking:*`, `smartflexi:booking:*`, `smartflexi:idempotency:booking:*` |
+| payment-service | `smartflexi:lock:payment:*`, `smartflexi:payment:*`, `smartflexi:idempotency:payment:*` |
+| ota-service | `smartflexi:ota:sync:*`, `smartflexi:lock:ota:*` |
+| analytics-service | `smartflexi:analytics:*` |
+| notification-service | `smartflexi:notification:dedup:*`, `smartflexi:notification:retry:*` |
+| workflow-service | `smartflexi:workflow:exec:*`, `smartflexi:workflow:lock:*`, `smartflexi:workflow:idempotency:*` |
 
 ## Startup Order for Local Development
 

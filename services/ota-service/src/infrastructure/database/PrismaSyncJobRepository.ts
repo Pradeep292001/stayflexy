@@ -1,5 +1,5 @@
-import { getPrismaClient, Prisma } from '@stayflexi/shared-database'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { getPrismaClient, Prisma } from '@smartflexi/shared-database'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import type { PrismaClient, SyncStatus } from '@prisma/client'
 import { SyncJob } from '../../domain/entities/SyncJob'
 import type { SyncJobProps } from '../../domain/entities/SyncJob'

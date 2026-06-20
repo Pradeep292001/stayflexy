@@ -1,10 +1,10 @@
 import { CancelPayment } from '../../application/use-cases/CancelPayment'
 import { Payment } from '../../domain/entities/Payment'
-import { BadRequestError, ForbiddenError, NotFoundError } from '@stayflexi/shared-errors'
+import { BadRequestError, ForbiddenError, NotFoundError } from '@smartflexi/shared-errors'
 import type { IPaymentRepository } from '../../domain/repositories/IPaymentRepository'
 import type { PaymentCache } from '../../infrastructure/cache/PaymentCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 function makePayment(status: string, orgId = 'org-1'): Payment {
   return new Payment({

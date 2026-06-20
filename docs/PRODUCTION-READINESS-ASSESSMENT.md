@@ -1,4 +1,4 @@
-# Stayflexi Platform — Production Readiness Assessment
+# Smartflexi Platform — Production Readiness Assessment
 
 **Version:** 2.0.0  
 **Assessment Date:** 2026-05-18  
@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-The Stayflexi platform is **production-ready** for initial deployment with the qualifications noted in each section. All critical paths have real implementations. There are no stubs or placeholder functions in the service layer.
+The Smartflexi platform is **production-ready** for initial deployment with the qualifications noted in each section. All critical paths have real implementations. There are no stubs or placeholder functions in the service layer.
 
 ---
 
@@ -67,7 +67,7 @@ All 11 services now have `.env.example` files. All services receive `KAFKA_BROKE
 
 ### Backup
 - Daily pg_dump CronJob at 02:00 UTC → S3 (`infrastructure/kubernetes/jobs/backup-cronjobs.yaml`)
-- Requires: `stayflexi-backup-secret` with AWS credentials
+- Requires: `smartflexi-backup-secret` with AWS credentials
 
 ---
 
@@ -171,7 +171,7 @@ The timer-based analytics aggregation is acceptable for v2.0. Event-driven analy
 
 ## 9. Platform Validation Assessment
 
-The `@stayflexi/platform-validation` package provides:
+The `@smartflexi/platform-validation` package provides:
 - **71 unit tests** across contracts, resilience, concurrency, security, observability
 - **CircuitBreaker**, **RetryPolicy**, **DistributedLockValidator** — production-ready implementations
 - **Event contract schemas** — Zod validation for all Kafka event envelopes
@@ -190,7 +190,7 @@ npm test
 
 ### Before First Production Deployment (Blocking)
 
-- [ ] Create `stayflexi-backup-secret` with real AWS credentials
+- [ ] Create `smartflexi-backup-secret` with real AWS credentials
 - [ ] Set `KAFKA_ENABLED=true` in production ConfigMap
 - [ ] Run `kafka-topic-setup` Job after Kafka cluster is ready
 - [ ] Run `prisma-migrate` Job before deploying services
@@ -222,11 +222,11 @@ npm test
 
 3. Run Kafka topic setup
    kubectl apply -f infrastructure/kubernetes/jobs/kafka-topic-setup.yaml
-   kubectl wait --for=condition=complete job/kafka-topic-setup -n stayflexi --timeout=120s
+   kubectl wait --for=condition=complete job/kafka-topic-setup -n smartflexi --timeout=120s
 
 4. Run database migrations
    kubectl apply -f infrastructure/kubernetes/jobs/prisma-migrate.yaml
-   kubectl wait --for=condition=complete job/prisma-migrate -n stayflexi --timeout=300s
+   kubectl wait --for=condition=complete job/prisma-migrate -n smartflexi --timeout=300s
 
 5. Deploy services (auth-service first, then in dependency order)
    kubectl apply -f infrastructure/kubernetes/services/
@@ -244,8 +244,8 @@ npm test
    kubectl apply -f infrastructure/kubernetes/jobs/backup-cronjobs.yaml
 
 10. Verify all deployments
-    kubectl get deployments -n stayflexi
-    kubectl get pods -n stayflexi
+    kubectl get deployments -n smartflexi
+    kubectl get pods -n smartflexi
 ```
 
 ---

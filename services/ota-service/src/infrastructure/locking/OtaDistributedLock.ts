@@ -28,7 +28,7 @@ export class OtaDistributedLock {
     let attempt = 0
 
     while (attempt < maxRetries) {
-      const result = await this.redis.set(key, token, 'NX', 'PX', ttlMs)
+      const result = await this.redis.set(key, token, 'PX', ttlMs, 'NX')
       if (result === 'OK') {
         this.logger.debug({ resource, token, attempt }, 'OTA lock acquired')
         return token

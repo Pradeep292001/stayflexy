@@ -55,22 +55,7 @@ export class AuthService extends BaseService {
       const uniqueSlug = await this.ensureUniqueOrgSlug(slug);
 
       const { user } = await prisma.$transaction(async (tx: TxClient) => {
-        // 1. Create organization (no ownerId yet — user doesn't exist)
-        const org = await tx.organization.create({
-          data: {
-            name: dto.organizationName,
-            slug: uniqueSlug,
-            email: dto.email,
-            plan: "FREE",
-            status: "PENDING_SETUP",
-            country: "US",
-            maxHotels: 1,
-            // ownerId placeholder — updated after user creation
-            ownerId: "00000000-0000-0000-0000-000000000000",
-          },
-        });
-
-        // 2. Create user linked to org
+        // 1. Create user (without organizationId yet, as organization is created next)
         const user = await tx.user.create({
           data: {
             email: dto.email.toLowerCase(),
@@ -79,14 +64,27 @@ export class AuthService extends BaseService {
             lastName: dto.lastName,
             primaryRole: "ORG_ADMIN",
             status: "ACTIVE",
-            organizationId: org.id,
           },
         });
 
-        // 3. Update organization with real ownerId
-        await tx.organization.update({
-          where: { id: org.id },
-          data: { ownerId: user.id, status: "ACTIVE" },
+        // 2. Create organization with ownerId pointing to the newly created user
+        const org = await tx.organization.create({
+          data: {
+            name: dto.organizationName,
+            slug: uniqueSlug,
+            email: dto.email,
+            plan: "FREE",
+            status: "ACTIVE",
+            country: "US",
+            maxHotels: 1,
+            ownerId: user.id,
+          },
+        });
+
+        // 3. Link the user to the newly created organization
+        const updatedUser = await tx.user.update({
+          where: { id: user.id },
+          data: { organizationId: org.id },
         });
 
         // 4. Create membership record
@@ -114,7 +112,7 @@ export class AuthService extends BaseService {
           });
         }
 
-        return { user, org };
+        return { user: updatedUser, org };
       });
 
       const authUser = this.toAuthenticatedUser(user as unknown as User);

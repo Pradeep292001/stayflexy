@@ -1,4 +1,4 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
 import type { OrganizationCache } from '../services/OrganizationCache'
 import type { Organization } from '../../domain/entities/Organization'

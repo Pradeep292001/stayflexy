@@ -1,8 +1,8 @@
 import './tracing'
-import { loadAuthConfig } from './config'
+import { loadAuthConfig } from './config/index'
 import { createApp } from './interfaces/app'
-import { createLogger } from '@stayflexi/shared-logger'
-import { createEventPublisher } from '@stayflexi/shared-events'
+import { createLogger } from '@smartflexi/shared-logger'
+import { createEventPublisher } from '@smartflexi/shared-events'
 import Redis from 'ioredis'
 
 async function main(): Promise<void> {

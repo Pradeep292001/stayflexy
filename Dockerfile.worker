@@ -1,4 +1,4 @@
-# ─── Stayflexi Background Worker ─────────────────────────────────────────────
+# ─── Smartflexi Background Worker ─────────────────────────────────────────────
 # Runs the job processor as a separate container.
 # When BullMQ is integrated, this becomes a dedicated queue consumer.
 

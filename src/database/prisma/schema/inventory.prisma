@@ -39,7 +39,8 @@ model Inventory {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  blocks InventoryBlock[] @relation("InventoryBlocks")
+  blocks       InventoryBlock[] @relation("InventoryBlocks")
+  reservations InventoryReservation[] @relation("InventoryReservations")
 
   @@unique([roomTypeId, inventoryDate])
   @@index([hotelId])
@@ -72,4 +73,33 @@ model InventoryBlock {
   @@index([hotelId])
   @@index([isActive])
   @@map("inventory_blocks")
+}
+
+enum ReservationStatus {
+  ACTIVE
+  RELEASED
+  EXPIRED
+}
+
+model InventoryReservation {
+  id             String            @id @default(uuid())
+  inventoryId    String
+  inventory      Inventory         @relation("InventoryReservations", fields: [inventoryId], references: [id], onDelete: Cascade)
+  hotelId        String
+  organizationId String
+  roomTypeId     String
+  bookingRef     String
+  quantity       Int               @default(1)
+  status         ReservationStatus @default(ACTIVE)
+  correlationId  String?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  releasedAt     DateTime?
+
+  @@index([inventoryId])
+  @@index([hotelId])
+  @@index([bookingRef])
+  @@index([roomTypeId])
+  @@index([bookingRef, status])
+  @@map("inventory_reservations")
 }

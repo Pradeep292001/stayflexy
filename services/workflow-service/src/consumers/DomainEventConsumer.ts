@@ -1,8 +1,8 @@
 import { Kafka, type Consumer, type EachMessagePayload } from 'kafkajs'
 import type { WorkflowEngine } from '../engines/WorkflowEngine'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
-// The Kafka event envelope shape published by @stayflexi/shared-events
+// The Kafka event envelope shape published by @smartflexi/shared-events
 interface EventEnvelope {
   eventId: string
   eventType: string

@@ -1,9 +1,9 @@
-import { NotFoundError, ForbiddenError, BadRequestError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError, BadRequestError } from '@smartflexi/shared-errors'
 import type { IPaymentRepository } from '../../domain/repositories/IPaymentRepository'
 import type { PaymentCache } from '../../infrastructure/cache/PaymentCache'
 import type { Payment } from '../../domain/entities/Payment'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { RedisDistributedLock } from '../../infrastructure/locking/RedisDistributedLock'
 
 export class CancelPayment {

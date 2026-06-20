@@ -1,6 +1,6 @@
 import type { PrismaClient } from '@prisma/client'
 import type { KpiMetrics } from '../domain/value-objects/KpiMetrics'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class KpiCalculator {
   constructor(

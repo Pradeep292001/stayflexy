@@ -1,8 +1,8 @@
 import { Kafka } from 'kafkajs'
-import { INVENTORY_EVENTS } from '@stayflexi/shared-events'
-import type { EventEnvelope } from '@stayflexi/shared-events'
-import type { BookingConfig } from '../config'
-import type { Logger } from '@stayflexi/shared-logger'
+import { INVENTORY_EVENTS } from '@smartflexi/shared-events'
+import type { EventEnvelope } from '@smartflexi/shared-events'
+import type { BookingConfig } from '../config/index'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class InventoryEventConsumer {
   constructor(
@@ -18,7 +18,7 @@ export class InventoryEventConsumer {
 
     const kafka = new Kafka({
       clientId: `${this.config.KAFKA_CLIENT_ID ?? 'booking-service'}-consumer`,
-      brokers: this.config.KAFKA_BROKERS.split(',').map((b) => b.trim()),
+      brokers: this.config.KAFKA_BROKERS.split(',').map((b: string) => b.trim()),
       retry: { retries: 5, initialRetryTime: 1000 },
     })
 

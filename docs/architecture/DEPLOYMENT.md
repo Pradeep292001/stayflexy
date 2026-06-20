@@ -3,9 +3,9 @@
 ## Kubernetes Topology
 
 ```
-Cluster: stayflexi-prod (GKE / EKS / AKS)
+Cluster: smartflexi-prod (GKE / EKS / AKS)
 │
-├── Namespace: stayflexi                 (production)
+├── Namespace: smartflexi                 (production)
 │   ├── Ingress (nginx-ingress)
 │   ├── api-gateway        (Deployment, ClusterIP :8080)
 │   ├── auth-service       (Deployment, ClusterIP :3001)
@@ -21,10 +21,10 @@ Cluster: stayflexi-prod (GKE / EKS / AKS)
 │   ├── postgresql         (StatefulSet, ClusterIP :5432)
 │   └── redis              (StatefulSet, ClusterIP :6379)
 │
-├── Namespace: stayflexi-staging         (staging)
+├── Namespace: smartflexi-staging         (staging)
 │   └── [same topology, smaller replicas]
 │
-└── Namespace: stayflexi-monitoring
+└── Namespace: smartflexi-monitoring
     ├── prometheus
     ├── grafana
     └── alertmanager
@@ -79,7 +79,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: booking-service-hpa
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -132,19 +132,19 @@ Secrets flow: **HashiCorp Vault → Kubernetes Secrets → Pod environment varia
 ```
 Vault (source of truth)
   │
-  ├── secret/stayflexi/prod/database    → DATABASE_URL
-  ├── secret/stayflexi/prod/redis       → REDIS_URL
-  └── secret/stayflexi/prod/service-key → SERVICE_KEY
+  ├── secret/smartflexi/prod/database    → DATABASE_URL
+  ├── secret/smartflexi/prod/redis       → REDIS_URL
+  └── secret/smartflexi/prod/service-key → SERVICE_KEY
 
   │  (Vault Agent Injector or External Secrets Operator)
   ▼
 
-Kubernetes Secret: stayflexi-secrets (namespace: stayflexi)
+Kubernetes Secret: smartflexi-secrets (namespace: smartflexi)
   │  envFrom:
-  ▼  secretRef: stayflexi-secrets
+  ▼  secretRef: smartflexi-secrets
 
 Pod environment:
-  DATABASE_URL=postgresql://user:pass@postgres:5432/stayflexi
+  DATABASE_URL=postgresql://user:pass@postgres:5432/smartflexi
   REDIS_URL=redis://:pass@redis:6379
   SERVICE_KEY=<64-char random hex>
 ```
@@ -162,13 +162,13 @@ This ensures the schema is up to date before any service accepts requests.
 ```yaml
 initContainers:
 - name: migrate
-  image: stayflexi/prisma-migrator:latest  # slim image with prisma CLI only
+  image: smartflexi/prisma-migrator:latest  # slim image with prisma CLI only
   command: ["npx", "prisma", "migrate", "deploy"]
   env:
   - name: DATABASE_URL
     valueFrom:
       secretKeyRef:
-        name: stayflexi-secrets
+        name: smartflexi-secrets
         key: DATABASE_URL
 ```
 
@@ -182,7 +182,7 @@ Prisma shadow database is used in development (`prisma migrate dev`). Production
 
 ## Blue-Green Deployment
 
-For high-risk releases (schema changes, major feature rollouts), Stayflexi uses a
+For high-risk releases (schema changes, major feature rollouts), Smartflexi uses a
 blue-green strategy:
 
 ```
@@ -220,7 +220,7 @@ This is necessary because Prisma schema files live in `src/database/prisma/`.
 # Build a specific service
 docker build \
   -f services/ota-service/Dockerfile \
-  -t stayflexi/ota-service:2.0.0 \
+  -t smartflexi/ota-service:2.0.0 \
   .
 
 # Build all services (CI script)
@@ -240,7 +240,7 @@ SERVICES=(
 for svc in "${SERVICES[@]}"; do
   docker build \
     -f "services/$svc/Dockerfile" \
-    -t "stayflexi/$svc:${VERSION:-latest}" \
+    -t "smartflexi/$svc:${VERSION:-latest}" \
     .
 done
 ```
@@ -257,9 +257,9 @@ test tools, or source files.
 ### Image Tagging Convention
 
 ```
-stayflexi/{service-name}:{semver}
-stayflexi/{service-name}:{git-sha}   (immutable, used for rollback)
-stayflexi/{service-name}:latest      (only in dev/staging)
+smartflexi/{service-name}:{semver}
+smartflexi/{service-name}:{git-sha}   (immutable, used for rollback)
+smartflexi/{service-name}:latest      (only in dev/staging)
 ```
 
 Production deployments always use the immutable git-sha tag to guarantee reproducibility.

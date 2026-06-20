@@ -84,7 +84,7 @@ export default function BookingTable() {
     const url = window.URL.createObjectURL(blob)
     const a = document.createElement("a")
     a.setAttribute("href", url)
-    a.setAttribute("download", `Stayflexi-Reservations-${new Date().toISOString().slice(0,10)}.csv`)
+    a.setAttribute("download", `Smartflexi-Reservations-${new Date().toISOString().slice(0,10)}.csv`)
     a.click()
   }
 

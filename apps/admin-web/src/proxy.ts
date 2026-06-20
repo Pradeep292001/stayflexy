@@ -17,11 +17,20 @@ export default async function middleware(request: NextRequest) {
   ) {
     return NextResponse.next()
   }
-
   // 2. Auth Route Guards & JWT Extraction
   const accessToken = request.cookies.get('accessToken')?.value
   const refreshToken = request.cookies.get('refreshToken')?.value
   const userRole = request.cookies.get('userRole')?.value // e.g., "SUPER_ADMIN", "HOUSEKEEPER"
+
+  // Auto-clear corrupted cookies to break infinite redirect loops
+  if (userRole === 'undefined' || userRole === 'null') {
+    const loginUrl = new URL('/en/login', request.url)
+    const response = NextResponse.redirect(loginUrl)
+    response.cookies.delete('accessToken')
+    response.cookies.delete('refreshToken')
+    response.cookies.delete('userRole')
+    return response
+  }
   
   // Strip locale prefixes to evaluate path targeting
   const pathWithoutLocale = pathname.replace(/^\/(en|es|fr|de|ar)/, '') || '/'

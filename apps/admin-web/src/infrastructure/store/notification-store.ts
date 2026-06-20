@@ -56,7 +56,7 @@ export const useNotificationStore = create<NotificationState>()(
       clearAll: () => set({ notifications: [] })
     }),
     {
-      name: "stayflexi-notifications-storage",
+      name: "smartflexi-notifications-storage",
       storage: createJSONStorage(() => sessionStorage),
     }
   )

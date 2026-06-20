@@ -1,5 +1,5 @@
-import { compareToken } from '@stayflexi/shared-auth'
-import type { Logger } from '@stayflexi/shared-logger'
+import { compareToken } from '@smartflexi/shared-auth'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { IRefreshTokenRepository } from '../../domain/repositories/IRefreshTokenRepository'
 import type { LogoutDto } from '../dtos/auth.dto'
 import type { SessionCache } from '../services/SessionCache'

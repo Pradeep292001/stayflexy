@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: kafka-topic-setup
-  namespace: stayflexi
+  namespace: smartflexi
   labels:
     app: kafka-topic-setup
     component: kafka
@@ -81,7 +81,7 @@ spec:
             - name: KAFKA_BROKERS
               valueFrom:
                 configMapKeyRef:
-                  name: stayflexi-config
+                  name: smartflexi-config
                   key: KAFKA_BROKERS
             - name: REPLICATION_FACTOR
               value: "3"

@@ -12,7 +12,7 @@ const makeMockRule = (overrides: Partial<ReturnType<PricingRule['toJSON']>> = {}
     priority: 10,
     startDate: new Date('2026-01-01'),
     endDate: new Date('2026-12-31'),
-    pricingStrategy: 'PERCENTAGE' as const,
+    pricingStrategy: 'PERCENTAGE_ADJUSTMENT' as const,
     adjustmentType: 'INCREASE' as const,
     adjustmentValue: 10,
     minimumPrice: null,
@@ -111,7 +111,7 @@ describe('PricingCalculator', () => {
     const targetDate = new Date('2026-08-15')
 
     it('applies percentage increase rule', () => {
-      const rule = makeMockRule({ adjustmentType: 'INCREASE', pricingStrategy: 'PERCENTAGE', adjustmentValue: 20 })
+      const rule = makeMockRule({ adjustmentType: 'INCREASE', pricingStrategy: 'PERCENTAGE_ADJUSTMENT', adjustmentValue: 20 })
       const result = calculator.compute({
         baseRate: 100,
         currentOccupancy: 0.35, // 1.0x occupancy factor
@@ -149,7 +149,7 @@ describe('PricingCalculator', () => {
 
     it('respects minimumPrice floor', () => {
       const rule = makeMockRule({
-        adjustmentType: 'DECREASE', pricingStrategy: 'PERCENTAGE', adjustmentValue: 50,
+        adjustmentType: 'DECREASE', pricingStrategy: 'PERCENTAGE_ADJUSTMENT', adjustmentValue: 50,
         minimumPrice: 60,
       })
       const result = calculator.compute({
@@ -178,7 +178,7 @@ describe('PricingCalculator', () => {
 
   describe('surge multiplier cap', () => {
     it('caps rate at 3.0x base by default', () => {
-      const rule = makeMockRule({ adjustmentType: 'INCREASE', pricingStrategy: 'PERCENTAGE', adjustmentValue: 500 })
+      const rule = makeMockRule({ adjustmentType: 'INCREASE', pricingStrategy: 'PERCENTAGE_ADJUSTMENT', adjustmentValue: 500 })
       const result = calculator.compute({
         baseRate: 100,
         currentOccupancy: 0.99,
@@ -222,7 +222,7 @@ describe('PricingCalculator', () => {
         startDate: new Date('2025-01-01'),
         endDate: new Date('2025-12-31'),
         adjustmentType: 'INCREASE',
-        pricingStrategy: 'PERCENTAGE',
+        pricingStrategy: 'PERCENTAGE_ADJUSTMENT',
         adjustmentValue: 50,
       })
       const result = calculator.compute({

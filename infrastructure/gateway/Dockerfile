@@ -45,4 +45,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
 CMD ["node", "dist/index.js"]
 
 # Build from monorepo root:
-# docker build -f infrastructure/gateway/Dockerfile -t stayflexi/api-gateway .
+# docker build -f infrastructure/gateway/Dockerfile -t smartflexi/api-gateway .

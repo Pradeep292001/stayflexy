@@ -1,4 +1,4 @@
-# Stayflexi Enterprise Pricing & Revenue Management Platform Certification
+# Smartflexi Enterprise Pricing & Revenue Management Platform Certification
 
 **Certification Date:** 2026-06-13  
 **Platform Version:** 3.0.0  
@@ -9,7 +9,7 @@
 
 ## 1. Certification Status: ✅ CERTIFIED
 
-The enterprise dynamic-pricing and revenue-management engines have passed all 12 validation gates. The platform is certified for production deployment under the Stayflexi distributed backend architecture.
+The enterprise dynamic-pricing and revenue-management engines have passed all 12 validation gates. The platform is certified for production deployment under the Smartflexi distributed backend architecture.
 
 ---
 

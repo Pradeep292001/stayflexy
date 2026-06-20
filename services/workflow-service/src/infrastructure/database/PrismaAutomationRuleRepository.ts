@@ -1,5 +1,5 @@
-import { getPrismaClient, Prisma } from '@stayflexi/shared-database'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { getPrismaClient, Prisma } from '@smartflexi/shared-database'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import type { PrismaClient, AutomationTriggerType, AutomationRuleStatus } from '@prisma/client'
 import { AutomationRule } from '../../domain/entities/AutomationRule'
 import type { AutomationRuleProps } from '../../domain/entities/AutomationRule'

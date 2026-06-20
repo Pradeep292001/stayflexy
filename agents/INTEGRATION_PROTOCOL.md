@@ -6,7 +6,7 @@ All service-to-service communication must use one of two approved channels:
 
 ### 1. Synchronous: ServiceHttpClient
 ```typescript
-import { ServiceHttpClient } from '@stayflexi/shared-types'
+import { ServiceHttpClient } from '@smartflexi/shared-types'
 
 const client = new ServiceHttpClient({
   baseUrl: process.env['SERVICE_INVENTORY_URL'] ?? 'http://inventory-service:3004',
@@ -99,18 +99,18 @@ kubectl apply -f infrastructure/kubernetes/network-policies.yaml
 
 # Step 3: Database migration (blocking)
 kubectl apply -f infrastructure/kubernetes/jobs/prisma-migrate.yaml
-kubectl wait --for=condition=complete job/prisma-migrate -n stayflexi --timeout=300s
+kubectl wait --for=condition=complete job/prisma-migrate -n smartflexi --timeout=300s
 
 # Step 4: Kafka topic setup
 kubectl apply -f infrastructure/kubernetes/jobs/kafka-topic-setup.yaml
-kubectl wait --for=condition=complete job/kafka-topic-setup -n stayflexi --timeout=120s
+kubectl wait --for=condition=complete job/kafka-topic-setup -n smartflexi --timeout=120s
 
 # Step 5: Deploy services (tiered)
 # Tier 1
 kubectl apply -f infrastructure/kubernetes/services/auth-service.yaml
 kubectl apply -f infrastructure/kubernetes/services/organization-service.yaml
-kubectl rollout status deployment/auth-service -n stayflexi
-kubectl rollout status deployment/organization-service -n stayflexi
+kubectl rollout status deployment/auth-service -n smartflexi
+kubectl rollout status deployment/organization-service -n smartflexi
 
 # Tier 2-4 (continue as per DEPLOYMENT_RUNBOOK.md)
 
@@ -165,7 +165,7 @@ Deployment fails (health check fails within 5 minutes):
   │           If unsafe: hotfix forward (never rollback data migrations)
   │
   ├─► Is it a service startup issue?
-  │     YES → kubectl rollout undo deployment/{service-name} -n stayflexi
+  │     YES → kubectl rollout undo deployment/{service-name} -n smartflexi
   │
   ├─► Is it a Kafka consumer issue?
   │     YES → kafka-event-agent: check consumer lag, DLQ count

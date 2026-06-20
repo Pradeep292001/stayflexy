@@ -39,7 +39,7 @@ docker compose -f docker-compose.yml up -d postgres redis
 info "Waiting for Postgres to be ready..."
 for i in $(seq 1 30); do
   docker compose -f docker-compose.yml exec -T postgres \
-    pg_isready -U stayflexi -d stayflexi > /dev/null 2>&1 && break
+    pg_isready -U smartflexi -d smartflexi > /dev/null 2>&1 && break
   [[ "$i" -eq 30 ]] && error "Postgres did not become ready in time"
   sleep 2
 done
@@ -70,7 +70,7 @@ done
 # ── Run migrations ─────────────────────────────────────────────────────────────
 info "Running Prisma migrations..."
 # Use auth-service as migration runner since it has Prisma installed
-DATABASE_URL="postgresql://stayflexi:stayflexi_dev@localhost:5432/stayflexi" \
+DATABASE_URL="postgresql://smartflexi:smartflexi_dev@localhost:5432/smartflexi" \
   npx prisma migrate deploy \
   --schema=src/database/prisma/schema.prisma 2>/dev/null || \
   warn "Migration failed — database may not yet be fully configured. Run manually: npx prisma migrate deploy"

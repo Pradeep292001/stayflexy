@@ -1,8 +1,8 @@
 import { BookingCreationSaga } from '../../sagas/BookingCreationSaga'
 import type { IBookingRepository } from '../../domain/repositories/IBookingRepository'
 import type { IInventoryRepository } from '../../domain/repositories/IInventoryRepository'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { BookingSagaContext } from '../../sagas/BookingCreationSaga'
 
 // ─── Mocks ───────────────────────────────────────────────────────────────────

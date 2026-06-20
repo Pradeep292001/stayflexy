@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { loadConfig, baseServiceConfigSchema } from '@stayflexi/shared-config'
+import { loadConfig, baseServiceConfigSchema } from '@smartflexi/shared-config'
 
 const workflowConfigSchema = baseServiceConfigSchema.extend({
   PORT: z.string().default('3010').transform(Number),
@@ -10,5 +10,5 @@ const workflowConfigSchema = baseServiceConfigSchema.extend({
 
 export type WorkflowConfig = z.infer<typeof workflowConfigSchema>
 export function loadWorkflowConfig(): WorkflowConfig {
-  return loadConfig(workflowConfigSchema, process.env as Record<string, string | undefined>)
+  return loadConfig(workflowConfigSchema as any, process.env as Record<string, string | undefined>) as WorkflowConfig
 }

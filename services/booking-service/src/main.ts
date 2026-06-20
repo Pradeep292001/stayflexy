@@ -1,10 +1,10 @@
 import './tracing'
 import Redis from 'ioredis'
-import { loadBookingConfig } from './config'
+import { loadBookingConfig } from './config/index'
 import { createApp } from './interfaces/app'
-import { createLogger } from '@stayflexi/shared-logger'
-import { createEventPublisher } from '@stayflexi/shared-events'
-import { getPrismaClient } from '@stayflexi/shared-database'
+import { createLogger } from '@smartflexi/shared-logger'
+import { createEventPublisher } from '@smartflexi/shared-events'
+import { getPrismaClient } from '@smartflexi/shared-database'
 import { InventoryEventConsumer } from './workers/InventoryEventConsumer'
 
 async function main(): Promise<void> {

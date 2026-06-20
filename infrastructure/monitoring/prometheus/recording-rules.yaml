@@ -1,5 +1,5 @@
 groups:
-  - name: stayflexi.request_rates
+  - name: smartflexi.request_rates
     interval: 30s
     rules:
       - record: job:http_requests:rate5m
@@ -29,7 +29,7 @@ groups:
           /
           sum(rate(http_requests_total[5m])) by (service)
 
-  - name: stayflexi.availability
+  - name: smartflexi.availability
     interval: 60s
     rules:
       - record: job:service_availability:rate1h

@@ -1,4 +1,4 @@
-# SRE Operations Runbook — Stayflexi v2.0.0
+# SRE Operations Runbook — Smartflexi v2.0.0
 
 > Owner: Platform Engineering  
 > Review cycle: Quarterly  
@@ -113,7 +113,7 @@ Burn rates indicate how fast the error budget is being consumed relative to the 
 
 ## 5. Key Operational Dashboards
 
-Access Grafana at `https://grafana.internal.stayflexi.com`
+Access Grafana at `https://grafana.internal.smartflexi.com`
 
 | Dashboard | URL Slug | Purpose |
 |-----------|----------|---------|
@@ -135,13 +135,13 @@ Access Grafana at `https://grafana.internal.stayflexi.com`
 
 ```bash
 # Scale booking-service to 5 replicas (overrides HPA temporarily)
-kubectl scale deployment booking-service -n stayflexi --replicas=5
+kubectl scale deployment booking-service -n smartflexi --replicas=5
 
 # Verify rollout
-kubectl rollout status deployment/booking-service -n stayflexi
+kubectl rollout status deployment/booking-service -n smartflexi
 
 # After incident, remove manual override so HPA resumes control
-kubectl patch hpa booking-service-hpa -n stayflexi --type=merge \
+kubectl patch hpa booking-service-hpa -n smartflexi --type=merge \
   -p '{"spec":{"minReplicas":3}}'
 ```
 
@@ -149,53 +149,53 @@ kubectl patch hpa booking-service-hpa -n stayflexi --type=merge \
 
 ```bash
 # Restart all pods in a deployment gracefully
-kubectl rollout restart deployment/booking-service -n stayflexi
+kubectl rollout restart deployment/booking-service -n smartflexi
 
 # Monitor rollout progress
-kubectl rollout status deployment/booking-service -n stayflexi --timeout=5m
+kubectl rollout status deployment/booking-service -n smartflexi --timeout=5m
 ```
 
 ### 6.3 Get Logs
 
 ```bash
 # Tail logs from all booking-service pods
-kubectl logs -f -l app=booking-service -n stayflexi --max-log-requests=10
+kubectl logs -f -l app=booking-service -n smartflexi --max-log-requests=10
 
 # Get logs from a specific pod (last 500 lines)
-kubectl logs booking-service-7d9f4c-abc12 -n stayflexi --tail=500
+kubectl logs booking-service-7d9f4c-abc12 -n smartflexi --tail=500
 
 # Get logs from previous (crashed) container
-kubectl logs booking-service-7d9f4c-abc12 -n stayflexi --previous
+kubectl logs booking-service-7d9f4c-abc12 -n smartflexi --previous
 
 # Filter by correlation ID using stern (if installed)
-stern booking-service -n stayflexi | grep "correlationId:\"abc123\""
+stern booking-service -n smartflexi | grep "correlationId:\"abc123\""
 ```
 
 ### 6.4 Port-Forward for Local Debugging
 
 ```bash
 # Forward booking-service to localhost:3005
-kubectl port-forward deployment/booking-service 3005:3005 -n stayflexi
+kubectl port-forward deployment/booking-service 3005:3005 -n smartflexi
 
 # Forward PostgreSQL (via PgBouncer pod) to localhost:5432
-kubectl port-forward deployment/pgbouncer 5432:5432 -n stayflexi
+kubectl port-forward deployment/pgbouncer 5432:5432 -n smartflexi
 
 # Forward Redis Sentinel to localhost:26379
-kubectl port-forward deployment/redis-sentinel-0 26379:26379 -n stayflexi
+kubectl port-forward deployment/redis-sentinel-0 26379:26379 -n smartflexi
 ```
 
 ### 6.5 Rollback a Deployment
 
 ```bash
 # Rollback to previous revision
-kubectl rollout undo deployment/booking-service -n stayflexi
+kubectl rollout undo deployment/booking-service -n smartflexi
 
 # Rollback to a specific revision
-kubectl rollout history deployment/booking-service -n stayflexi
-kubectl rollout undo deployment/booking-service -n stayflexi --to-revision=3
+kubectl rollout history deployment/booking-service -n smartflexi
+kubectl rollout undo deployment/booking-service -n smartflexi --to-revision=3
 
 # Verify rollback
-kubectl rollout status deployment/booking-service -n stayflexi
+kubectl rollout status deployment/booking-service -n smartflexi
 ```
 
 ### 6.6 Drain a Node (for maintenance)
@@ -214,24 +214,24 @@ kubectl uncordon <node-name>
 ### 6.7 Inspect Pod Resource Usage
 
 ```bash
-# Top pods by CPU and memory in stayflexi namespace
-kubectl top pods -n stayflexi --sort-by=memory
+# Top pods by CPU and memory in smartflexi namespace
+kubectl top pods -n smartflexi --sort-by=memory
 
 # Describe a pod (check OOMKill events)
-kubectl describe pod <pod-name> -n stayflexi
+kubectl describe pod <pod-name> -n smartflexi
 
 # Check HPA status and current metrics
-kubectl describe hpa booking-service-hpa -n stayflexi
+kubectl describe hpa booking-service-hpa -n smartflexi
 ```
 
 ### 6.8 Execute Commands in a Running Container
 
 ```bash
 # Open a shell in a booking-service pod
-kubectl exec -it deployment/booking-service -n stayflexi -- /bin/sh
+kubectl exec -it deployment/booking-service -n smartflexi -- /bin/sh
 
 # Run a one-off Prisma query check
-kubectl exec deployment/booking-service -n stayflexi -- \
+kubectl exec deployment/booking-service -n smartflexi -- \
   node -e "const {PrismaClient}=require('@prisma/client'); const p=new PrismaClient(); p.\$queryRaw\`SELECT COUNT(*) FROM bookings\`.then(console.log)"
 ```
 
@@ -310,14 +310,14 @@ The following conditions require an immediate capacity review outside the monthl
 After every production deployment:
 ```bash
 # 1. Verify all pods running
-kubectl get pods -n stayflexi | grep -v Running
+kubectl get pods -n smartflexi | grep -v Running
 
 # 2. Check error rate in Grafana for 15 minutes post-deploy
 # Navigate to /d/platform-overview and set time range to "Last 15 minutes"
 
 # 3. Verify HPA targets are met
-kubectl get hpa -n stayflexi
+kubectl get hpa -n smartflexi
 
 # 4. Check Alertmanager for any firing alerts
-# Navigate to https://alertmanager.internal.stayflexi.com
+# Navigate to https://alertmanager.internal.smartflexi.com
 ```

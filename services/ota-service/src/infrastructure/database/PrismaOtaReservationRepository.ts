@@ -1,5 +1,5 @@
-import { getPrismaClient, Prisma } from '@stayflexi/shared-database'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { getPrismaClient, Prisma } from '@smartflexi/shared-database'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import type { PrismaClient } from '@prisma/client'
 import { OtaReservation } from '../../domain/entities/OtaReservation'
 import type { OtaReservationProps } from '../../domain/entities/OtaReservation'

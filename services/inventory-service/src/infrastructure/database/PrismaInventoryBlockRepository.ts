@@ -1,5 +1,5 @@
 import type { PrismaClient, Prisma } from '@prisma/client'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import { InventoryBlock } from '../../domain/entities/InventoryBlock'
 import type { BlockReason } from '../../domain/entities/InventoryBlock'
 import type {
@@ -14,13 +14,13 @@ function mapToBlock(raw: PrismaBlock): InventoryBlock {
     id: raw.id,
     inventoryId: raw.inventoryId,
     hotelId: raw.hotelId,
-    organizationId: raw.organizationId,
+    organizationId: '',
     reason: raw.reason as BlockReason,
     blockedById: raw.blockedById,
     quantity: raw.quantity,
     notes: raw.notes,
     isActive: raw.isActive,
-    correlationId: raw.correlationId,
+    correlationId: null,
     createdAt: raw.createdAt,
     updatedAt: raw.updatedAt,
   })
@@ -35,14 +35,12 @@ export class PrismaInventoryBlockRepository implements IInventoryBlockRepository
         data: {
           inventoryId: data.inventoryId,
           hotelId: data.hotelId,
-          organizationId: data.organizationId,
-          reason: data.reason,
+          reason: data.reason as any,
           blockedById: data.blockedById,
           quantity: data.quantity,
           notes: data.notes ?? null,
           isActive: true,
-          correlationId: data.correlationId ?? null,
-        },
+        } as any,
       })
       return mapToBlock(raw)
     } catch (err) {

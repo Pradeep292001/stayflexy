@@ -34,8 +34,8 @@ GitHub Actions: `.github/workflows/deploy-staging.yml`
 trigger: push to develop branch
 steps:
   1. Build all 10 service images (parallel, tag: staging + sha-{commit})
-  2. Push to GHCR (ghcr.io/stayflexi/{service}:staging)
-  3. Apply K8s manifests to stayflexi-staging namespace
+  2. Push to GHCR (ghcr.io/smartflexi/{service}:staging)
+  3. Apply K8s manifests to smartflexi-staging namespace
   4. Run prisma migrate deploy (wait for completion)
   5. Deploy all services (kubectl set image)
   6. Wait for rollout (kubectl rollout status, timeout 5m)
@@ -79,9 +79,9 @@ Production deployment rolls back automatically if within 5 minutes of deployment
 Rollback procedure (automated):
 ```bash
 for svc in auth organization hotel inventory booking payment ota analytics notification workflow; do
-  kubectl rollout undo deployment/${svc}-service -n stayflexi
+  kubectl rollout undo deployment/${svc}-service -n smartflexi
 done
-kubectl rollout status deployment --namespace stayflexi  # wait for rollback
+kubectl rollout status deployment --namespace smartflexi  # wait for rollback
 # Notify team via PagerDuty + Slack
 ```
 
@@ -93,17 +93,17 @@ Each service K8s Deployment references these ConfigMap keys:
 ```yaml
 env:
   - name: KAFKA_ENABLED
-    valueFrom: { configMapKeyRef: { name: stayflexi-config, key: KAFKA_ENABLED } }
+    valueFrom: { configMapKeyRef: { name: smartflexi-config, key: KAFKA_ENABLED } }
   - name: OTEL_ENABLED
-    valueFrom: { configMapKeyRef: { name: stayflexi-config, key: OTEL_ENABLED } }
+    valueFrom: { configMapKeyRef: { name: smartflexi-config, key: OTEL_ENABLED } }
   - name: JAEGER_ENDPOINT
-    valueFrom: { configMapKeyRef: { name: stayflexi-config, key: JAEGER_ENDPOINT } }
+    valueFrom: { configMapKeyRef: { name: smartflexi-config, key: JAEGER_ENDPOINT } }
   - name: DATABASE_URL
-    valueFrom: { secretKeyRef: { name: stayflexi-app-secrets, key: DATABASE_URL } }
+    valueFrom: { secretKeyRef: { name: smartflexi-app-secrets, key: DATABASE_URL } }
   - name: REDIS_URL
-    valueFrom: { secretKeyRef: { name: stayflexi-app-secrets, key: REDIS_URL } }
+    valueFrom: { secretKeyRef: { name: smartflexi-app-secrets, key: REDIS_URL } }
   - name: SERVICE_KEY
-    valueFrom: { secretKeyRef: { name: stayflexi-app-secrets, key: SERVICE_KEY } }
+    valueFrom: { secretKeyRef: { name: smartflexi-app-secrets, key: SERVICE_KEY } }
 ```
 
 ---
@@ -115,7 +115,7 @@ Owner: `auth-security-agent` (review), `infrastructure-devops-agent` (execution)
 Pre-production checklist:
 ```bash
 # Verify no placeholder secrets remain
-kubectl get secret stayflexi-app-secrets -n stayflexi -o json | \
+kubectl get secret smartflexi-app-secrets -n smartflexi -o json | \
   python3 -c "import sys,json,base64; \
   s=json.load(sys.stdin); \
   [print(f'PLACEHOLDER: {k}') for k,v in s['data'].items() \

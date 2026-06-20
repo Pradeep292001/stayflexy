@@ -1,9 +1,9 @@
-import { BadRequestError } from '@stayflexi/shared-errors'
-import { INVENTORY_EVENTS } from '@stayflexi/shared-events'
-import type { IEventPublisher } from '@stayflexi/shared-events'
+import { BadRequestError } from '@smartflexi/shared-errors'
+import { INVENTORY_EVENTS } from '@smartflexi/shared-events'
+import type { IEventPublisher } from '@smartflexi/shared-events'
 import type { IInventoryReservationRepository } from '../../domain/repositories/IInventoryReservationRepository'
 import type { ReleaseInventoryDto } from '../dtos/inventory.dto'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export interface ReleaseResult {
   bookingRef: string

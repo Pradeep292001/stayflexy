@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { validate } from '@stayflexi/shared-validation'
-import { successResponse, paginatedSuccess } from '@stayflexi/shared-types'
-import { UnauthorizedError } from '@stayflexi/shared-errors'
+import { validate } from '@smartflexi/shared-validation'
+import { successResponse, paginatedSuccess } from '@smartflexi/shared-types'
+import { UnauthorizedError } from '@smartflexi/shared-errors'
 import {
   sendNotificationDtoSchema,
   listNotificationsQuerySchema,
@@ -68,7 +68,7 @@ export class NotificationController {
   list = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { orgId, correlationId } = this.getAuth(req)
-      const query = validate(listNotificationsQuerySchema, req.query)
+      const query = validate<any>(listNotificationsQuerySchema as any, req.query)
       const result = await this.listNotificationsUC.execute(orgId, {
         hotelId: query.hotelId,
         notificationType: query.notificationType,

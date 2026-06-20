@@ -2,8 +2,9 @@ import type { ValidationResult } from '../types/index'
 import { createResult } from '../types/index'
 
 export interface RtoRpoConfig {
-  maxRtoMinutes: number // Recovery Time Objective
-  maxRpoMinutes: number // Recovery Point Objective
+  maxRtoMinutes?: number // Recovery Time Objective
+  maxRpoMinutes?: number // Recovery Point Objective
+  serviceName?: string
 }
 
 export const PRODUCTION_RTO_RPO: RtoRpoConfig = {
@@ -14,12 +15,13 @@ export const PRODUCTION_RTO_RPO: RtoRpoConfig = {
 export class DisasterRecoveryValidator {
   validateRtoCompliance(actualRtoMinutes: number, config: RtoRpoConfig): ValidationResult {
     const start = Date.now()
-    const passed = actualRtoMinutes <= config.maxRtoMinutes
+    const maxRto = config.maxRtoMinutes ?? 60
+    const passed = actualRtoMinutes <= maxRto
     return createResult(
       'RTOCompliance',
       passed,
-      `RTO: ${actualRtoMinutes}min (max: ${config.maxRtoMinutes}min)`,
-      passed ? [] : [`RTO ${actualRtoMinutes}min exceeds maximum ${config.maxRtoMinutes}min`],
+      `RTO: ${actualRtoMinutes}min (max: ${maxRto}min)`,
+      passed ? [] : [`RTO ${actualRtoMinutes}min exceeds maximum ${maxRto}min`],
       [],
       Date.now() - start,
     )
@@ -27,12 +29,13 @@ export class DisasterRecoveryValidator {
 
   validateRpoCompliance(actualRpoMinutes: number, config: RtoRpoConfig): ValidationResult {
     const start = Date.now()
-    const passed = actualRpoMinutes <= config.maxRpoMinutes
+    const maxRpo = config.maxRpoMinutes ?? 15
+    const passed = actualRpoMinutes <= maxRpo
     return createResult(
       'RPOCompliance',
       passed,
-      `RPO: ${actualRpoMinutes}min (max: ${config.maxRpoMinutes}min)`,
-      passed ? [] : [`RPO ${actualRpoMinutes}min exceeds maximum ${config.maxRpoMinutes}min`],
+      `RPO: ${actualRpoMinutes}min (max: ${maxRpo}min)`,
+      passed ? [] : [`RPO ${actualRpoMinutes}min exceeds maximum ${maxRpo}min`],
       [],
       Date.now() - start,
     )

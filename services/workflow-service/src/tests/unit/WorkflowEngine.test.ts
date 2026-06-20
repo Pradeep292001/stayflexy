@@ -6,8 +6,8 @@ import { AutomationRule } from '../../domain/entities/AutomationRule'
 import type { IWorkflowExecutionRepository } from '../../domain/repositories/IWorkflowExecutionRepository'
 import type { IAutomationRuleRepository } from '../../domain/repositories/IAutomationRuleRepository'
 import type { WorkflowCache } from '../../infrastructure/cache/WorkflowCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 

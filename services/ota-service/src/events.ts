@@ -18,7 +18,7 @@ export async function publishSyncCompleted(
 ): Promise<void> {
   const eventId = uuidv4();
   await redis.xadd(
-    'stayflexi:events:ota.sync.completed',
+    'smartflexi:events:ota.sync.completed',
     '*',
     'eventId', eventId,
     'eventType', 'ota.sync.completed',

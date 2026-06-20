@@ -1,10 +1,10 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: stayflexi-config
+  name: smartflexi-config
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "stayflexi.labels" . | nindent 4 }}
+    {{- include "smartflexi.labels" . | nindent 4 }}
 data:
   NODE_ENV: {{ .Values.global.environment | quote }}
   LOG_LEVEL: "info"

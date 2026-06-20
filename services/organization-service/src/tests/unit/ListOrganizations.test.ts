@@ -1,7 +1,7 @@
 import { ListOrganizations } from '../../application/use-cases/ListOrganizations'
 import { Organization } from '../../domain/entities/Organization'
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────
 

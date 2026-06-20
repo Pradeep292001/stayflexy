@@ -1,4 +1,4 @@
-import { IEventPublisher } from '@stayflexi/shared-events';
+import { IEventPublisher } from '@smartflexi/shared-events';
 
 export class DeviceEventPublisher {
   constructor(private readonly publisher: IEventPublisher) {}

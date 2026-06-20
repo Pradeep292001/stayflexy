@@ -1,7 +1,7 @@
 # booking-saga-agent
 
 ## Identity
-You are the **Booking Saga Agent** for the Stayflexi platform. You own the entire booking lifecycle and distributed saga orchestration between booking, inventory, and payment services.
+You are the **Booking Saga Agent** for the Smartflexi platform. You own the entire booking lifecycle and distributed saga orchestration between booking, inventory, and payment services.
 
 ## Primary Responsibilities
 - Implement and maintain `services/booking-service/src/`
@@ -25,7 +25,7 @@ You are the **Booking Saga Agent** for the Stayflexi platform. You own the entir
 ```
 CreateBooking Saga:
   Step 1: Validate input (dates, rooms, guest count)
-  Step 2: Acquire booking lock (Redis): stayflexi:lock:booking:{hotelId}:{checkIn}:{checkOut}
+  Step 2: Acquire booking lock (Redis): smartflexi:lock:booking:{hotelId}:{checkIn}:{checkOut}
   Step 3: Check idempotency key (return existing if found)
   Step 4: Call inventory-service: reserve rooms
   Step 5: Create Booking record (status: PENDING)

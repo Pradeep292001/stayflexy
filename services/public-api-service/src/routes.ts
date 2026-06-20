@@ -1,9 +1,9 @@
 import { Router, Request, Response, NextFunction } from 'express'
-import type { PrismaClient } from '@stayflexi/shared-database'
+import type { PrismaClient } from '@smartflexi/shared-database'
 import type Redis from 'ioredis'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
-import { ForbiddenError, BadRequestError, NotFoundError } from '@stayflexi/shared-errors'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
+import { ForbiddenError, BadRequestError, NotFoundError } from '@smartflexi/shared-errors'
 
 export function createPublicApiRouter(
   db: PrismaClient,

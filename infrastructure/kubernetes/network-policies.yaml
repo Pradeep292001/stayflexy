@@ -2,12 +2,12 @@
 # Default deny-all ingress, then explicitly allow only required paths.
 
 ---
-# Default deny-all ingress for the stayflexi namespace
+# Default deny-all ingress for the smartflexi namespace
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: default-deny-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector: {}
   policyTypes:
@@ -19,7 +19,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: api-gateway-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -48,7 +48,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: auth-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -77,7 +77,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: booking-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -106,7 +106,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: payment-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -135,7 +135,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: organization-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -164,7 +164,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: hotel-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -199,7 +199,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: inventory-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -234,7 +234,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: notification-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -266,7 +266,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: workflow-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -295,7 +295,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: analytics-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:
@@ -324,7 +324,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: ota-service-ingress
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   podSelector:
     matchLabels:

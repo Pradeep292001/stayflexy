@@ -1,5 +1,5 @@
-import type { Logger } from '@stayflexi/shared-logger'
-import { BadRequestError } from '@stayflexi/shared-errors'
+import type { Logger } from '@smartflexi/shared-logger'
+import { BadRequestError } from '@smartflexi/shared-errors'
 import type { IOtaAdapter } from './IOtaAdapter'
 import { BookingComAdapter } from './BookingComAdapter'
 import { AirbnbAdapter } from './AirbnbAdapter'

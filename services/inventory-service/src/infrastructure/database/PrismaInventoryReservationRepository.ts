@@ -1,5 +1,5 @@
 import type { PrismaClient, Prisma } from '@prisma/client'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import { InventoryReservation } from '../../domain/entities/InventoryReservation'
 import type { ReservationStatus } from '../../domain/entities/InventoryReservation'
 import type { IInventoryReservationRepository } from '../../domain/repositories/IInventoryReservationRepository'
@@ -57,7 +57,7 @@ export class PrismaInventoryReservationRepository
         for (const r of active) {
           await tx.inventory.update({
             where: { id: r.inventoryId },
-            data: { reservedCount: { decrement: r.quantity } },
+            data: { reservedInventory: { decrement: r.quantity } },
           })
         }
 

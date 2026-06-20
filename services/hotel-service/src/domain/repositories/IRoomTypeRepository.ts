@@ -1,5 +1,5 @@
 import type { RoomType } from '../entities/RoomType'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 export interface CreateRoomTypeData {
   hotelId: string

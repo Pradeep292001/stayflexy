@@ -3,11 +3,11 @@ import { ListNotifications } from '../../application/use-cases/ListNotifications
 import { RetryNotification } from '../../application/use-cases/RetryNotification'
 import type { INotificationRepository } from '../../domain/repositories/INotificationRepository'
 import type { ProviderFactory } from '../../providers/ProviderFactory'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import { Notification } from '../../domain/entities/Notification'
 import type { NotificationProps } from '../../domain/entities/Notification'
-import { ForbiddenError, NotFoundError } from '@stayflexi/shared-errors'
+import { ForbiddenError, NotFoundError } from '@smartflexi/shared-errors'
 
 function makeNotification(overrides?: Partial<NotificationProps>): Notification {
   return new Notification({

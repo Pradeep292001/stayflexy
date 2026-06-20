@@ -2,10 +2,10 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: stayflexi-ingress
+  name: smartflexi-ingress
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- include "stayflexi.labels" . | nindent 4 }}
+    {{- include "smartflexi.labels" . | nindent 4 }}
   annotations:
     {{- toYaml .Values.ingress.annotations | nindent 4 }}
 spec:
@@ -14,7 +14,7 @@ spec:
   tls:
   - hosts:
     - {{ .Values.ingress.host }}
-    secretName: stayflexi-tls
+    secretName: smartflexi-tls
   {{- end }}
   rules:
   - host: {{ .Values.ingress.host }}

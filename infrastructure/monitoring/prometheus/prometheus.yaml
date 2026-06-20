@@ -2,7 +2,7 @@ global:
   scrape_interval: 15s
   evaluation_interval: 15s
   external_labels:
-    cluster: 'stayflexi-prod'
+    cluster: 'smartflexi-prod'
     environment: 'production'
 
 rule_files:
@@ -38,13 +38,13 @@ scrape_configs:
       ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
     bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
 
-  # Stayflexi services — auto-discovered via Prometheus annotations
-  - job_name: 'stayflexi-services'
+  # Smartflexi services — auto-discovered via Prometheus annotations
+  - job_name: 'smartflexi-services'
     kubernetes_sd_configs:
       - role: pod
         namespaces:
           names:
-            - stayflexi
+            - smartflexi
     relabel_configs:
       - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
         action: keep

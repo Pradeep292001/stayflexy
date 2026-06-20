@@ -1,10 +1,10 @@
-import { ConflictError, NotFoundError } from '@stayflexi/shared-errors'
+import { ConflictError, NotFoundError } from '@smartflexi/shared-errors'
 import type { IOtaProviderRepository } from '../../domain/repositories/IOtaProviderRepository'
 import type { IOtaMappingRepository } from '../../domain/repositories/IOtaMappingRepository'
 import type { OtaMapping } from '../../domain/entities/OtaMapping'
 import type { OtaEventPublisher } from '../../infrastructure/events/OtaEventPublisher'
 import type { ConnectOtaDto } from '../dtos/ota.dto'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class ConnectOtaProvider {
   constructor(

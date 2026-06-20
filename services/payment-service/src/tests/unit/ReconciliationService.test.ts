@@ -1,7 +1,7 @@
 import { ReconciliationService } from '../../reconciliation/ReconciliationService'
 import type { IPaymentRepository } from '../../domain/repositories/IPaymentRepository'
 import type { PrismaClient } from '@prisma/client'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const mockLogger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() } as unknown as Logger
 

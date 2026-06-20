@@ -1,8 +1,8 @@
-import { NotFoundError, ForbiddenError, BadRequestError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError, BadRequestError } from '@smartflexi/shared-errors'
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
 import type { IMemberRepository } from '../../domain/repositories/IMemberRepository'
 import type { Organization } from '../../domain/entities/Organization'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class TransferOwnership {
   constructor(

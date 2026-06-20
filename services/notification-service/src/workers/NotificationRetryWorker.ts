@@ -1,6 +1,6 @@
 import type { INotificationRepository } from '../domain/repositories/INotificationRepository'
 import type { ProviderFactory } from '../providers/ProviderFactory'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class NotificationRetryWorker {
   private timer: ReturnType<typeof setInterval> | null = null

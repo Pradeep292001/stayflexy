@@ -1,4 +1,4 @@
-# Database Architecture — Stayflexi
+# Database Architecture — Smartflexi
 
 ## Schema layout
 

@@ -3,7 +3,7 @@ import { Inventory } from '../../domain/entities/Inventory'
 import type { InventoryProps } from '../../domain/entities/Inventory'
 
 export class InventoryCache {
-  private readonly PREFIX = 'stayflexi:inventory'
+  private readonly PREFIX = 'smartflexi:inventory'
 
   constructor(
     private readonly redis: Redis,

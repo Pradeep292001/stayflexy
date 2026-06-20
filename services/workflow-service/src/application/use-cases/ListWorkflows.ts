@@ -1,8 +1,8 @@
-import { buildPaginationMeta } from '@stayflexi/shared-types'
+import { buildPaginationMeta } from '@smartflexi/shared-types'
 import type { IWorkflowExecutionRepository } from '../../domain/repositories/IWorkflowExecutionRepository'
 import type { WorkflowFilters } from '../../domain/repositories/IWorkflowExecutionRepository'
 import type { WorkflowExecutionProps } from '../../domain/entities/WorkflowExecution'
-import type { PaginationMeta } from '@stayflexi/shared-types'
+import type { PaginationMeta } from '@smartflexi/shared-types'
 
 export interface ListWorkflowsResult {
   data: WorkflowExecutionProps[]

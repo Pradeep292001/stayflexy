@@ -7,7 +7,7 @@ import PageContainer from "@/components/PageContainer"
 import RoomStatusBadge from "@/components/inventory/RoomStatusBadge"
 import BlockRoomModal from "@/components/inventory/BlockRoomModal"
 import { useRoomStore } from "@/infrastructure/store/room-store"
-import { Card, CardContent, Button } from "@stayflexi/shared-design-system"
+import { Card, CardContent, Button } from "@smartflexi/shared-design-system"
 import { ChevronLeft, Ban, CheckCircle2, Calendar } from "lucide-react"
 
 export default function BlockedRoomsPage() {

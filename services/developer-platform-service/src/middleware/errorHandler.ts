@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express'
-import type { Logger } from '@stayflexi/shared-logger'
-import { AppError } from '@stayflexi/shared-errors'
+import type { Logger } from '@smartflexi/shared-logger'
+import { AppError } from '@smartflexi/shared-errors'
 
 export function createErrorHandler(logger: Logger) {
   return (err: Error, req: Request, res: Response, _next: NextFunction): void => {

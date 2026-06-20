@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
@@ -11,7 +15,7 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,
@@ -23,21 +27,58 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"],
-      "@common/*": ["./src/common/*"],
-      "@modules/*": ["./src/modules/*"],
-      "@database/*": ["./src/database/*"],
-      "@configs/*": ["./src/common/configs/*"],
-      "@errors/*": ["./src/common/errors/*"],
-      "@utils/*": ["./src/common/utils/*"],
-      "@shared-types": ["./src/common/types/index"],
-      "@shared-types/*": ["./src/common/types/*"],
-      "@middleware/*": ["./src/common/middleware/*"],
-      "@validations/*": ["./src/common/validations/*"],
-      "@constants/*": ["./src/common/constants/*"],
-      "@lib/*": ["./src/common/lib/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@common/*": [
+        "./src/common/*"
+      ],
+      "@modules/*": [
+        "./src/modules/*"
+      ],
+      "@database/*": [
+        "./src/database/*"
+      ],
+      "@configs/*": [
+        "./src/common/configs/*"
+      ],
+      "@errors/*": [
+        "./src/common/errors/*"
+      ],
+      "@utils/*": [
+        "./src/common/utils/*"
+      ],
+      "@shared-types": [
+        "./src/common/types/index"
+      ],
+      "@shared-types/*": [
+        "./src/common/types/*"
+      ],
+      "@middleware/*": [
+        "./src/common/middleware/*"
+      ],
+      "@validations/*": [
+        "./src/common/validations/*"
+      ],
+      "@constants/*": [
+        "./src/common/constants/*"
+      ],
+      "@lib/*": [
+        "./src/common/lib/*"
+      ]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "next-env.d.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "services",
+    "packages",
+    "apps"
+  ]
 }

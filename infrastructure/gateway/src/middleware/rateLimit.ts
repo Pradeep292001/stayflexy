@@ -14,7 +14,7 @@ export function createRateLimitMiddleware(
       'unknown'
 
     const window = Math.floor(Date.now() / windowMs)
-    const key = `stayflexi:ratelimit:${ip}:${window}`
+    const key = `smartflexi:ratelimit:${ip}:${window}`
 
     try {
       const pipeline = redis.pipeline()

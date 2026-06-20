@@ -1,7 +1,7 @@
 version: '3.8'
 
 networks:
-  stayflexi-network:
+  smartflexi-network:
     driver: bridge
 
 volumes:
@@ -13,7 +13,7 @@ volumes:
 x-service-defaults: &service-defaults
   restart: unless-stopped
   networks:
-    - stayflexi-network
+    - smartflexi-network
   env_file:
     - .env
 
@@ -31,15 +31,15 @@ services:
     image: postgres:16-alpine
     <<: *service-defaults
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-stayflexi}
-      POSTGRES_USER: ${POSTGRES_USER:-stayflexi}
+      POSTGRES_DB: ${POSTGRES_DB:-smartflexi}
+      POSTGRES_USER: ${POSTGRES_USER:-smartflexi}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-stayflexi} -d ${POSTGRES_DB:-stayflexi}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smartflexi} -d ${POSTGRES_DB:-smartflexi}"]
       <<: *default-healthcheck
     deploy:
       resources:
@@ -69,7 +69,7 @@ services:
     build:
       context: ../..
       dockerfile: infrastructure/gateway/Dockerfile
-    image: stayflexi/api-gateway:2.0.0
+    image: smartflexi/api-gateway:2.0.0
     <<: *service-defaults
     ports:
       - "8080:8080"
@@ -89,7 +89,7 @@ services:
       SERVICE_ANALYTICS_URL: http://analytics-service:3008
       SERVICE_NOTIFICATION_URL: http://notification-service:3009
       SERVICE_WORKFLOW_URL: http://workflow-service:3010
-      CORS_ORIGINS: ${CORS_ORIGINS:-https://app.stayflexi.com}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://app.smartflexi.com}
       RATE_LIMIT_WINDOW_MS: "60000"
       RATE_LIMIT_MAX: "100"
     depends_on:
@@ -110,14 +110,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/auth-service/Dockerfile
-    image: stayflexi/auth-service:2.0.0
+    image: smartflexi/auth-service:2.0.0
     <<: *service-defaults
     expose:
       - "3001"
     environment:
       PORT: "3001"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}
@@ -140,14 +140,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/organization-service/Dockerfile
-    image: stayflexi/organization-service:2.0.0
+    image: smartflexi/organization-service:2.0.0
     <<: *service-defaults
     expose:
       - "3002"
     environment:
       PORT: "3002"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}
@@ -168,14 +168,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/hotel-service/Dockerfile
-    image: stayflexi/hotel-service:2.0.0
+    image: smartflexi/hotel-service:2.0.0
     <<: *service-defaults
     expose:
       - "3003"
     environment:
       PORT: "3003"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}
@@ -196,14 +196,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/inventory-service/Dockerfile
-    image: stayflexi/inventory-service:2.0.0
+    image: smartflexi/inventory-service:2.0.0
     <<: *service-defaults
     expose:
       - "3004"
     environment:
       PORT: "3004"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}
@@ -224,14 +224,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/booking-service/Dockerfile
-    image: stayflexi/booking-service:2.0.0
+    image: smartflexi/booking-service:2.0.0
     <<: *service-defaults
     expose:
       - "3005"
     environment:
       PORT: "3005"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}
@@ -252,14 +252,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/payment-service/Dockerfile
-    image: stayflexi/payment-service:2.0.0
+    image: smartflexi/payment-service:2.0.0
     <<: *service-defaults
     expose:
       - "3006"
     environment:
       PORT: "3006"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}
@@ -282,14 +282,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/ota-service/Dockerfile
-    image: stayflexi/ota-service:2.0.0
+    image: smartflexi/ota-service:2.0.0
     <<: *service-defaults
     expose:
       - "3007"
     environment:
       PORT: "3007"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}
@@ -310,14 +310,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/analytics-service/Dockerfile
-    image: stayflexi/analytics-service:2.0.0
+    image: smartflexi/analytics-service:2.0.0
     <<: *service-defaults
     expose:
       - "3008"
     environment:
       PORT: "3008"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}
@@ -338,14 +338,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/notification-service/Dockerfile
-    image: stayflexi/notification-service:2.0.0
+    image: smartflexi/notification-service:2.0.0
     <<: *service-defaults
     expose:
       - "3009"
     environment:
       PORT: "3009"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}
@@ -369,14 +369,14 @@ services:
     build:
       context: ../..
       dockerfile: src/services/workflow-service/Dockerfile
-    image: stayflexi/workflow-service:2.0.0
+    image: smartflexi/workflow-service:2.0.0
     <<: *service-defaults
     expose:
       - "3010"
     environment:
       PORT: "3010"
       NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-stayflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-stayflexi}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-smartflexi}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-smartflexi}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       SERVICE_KEY: ${SERVICE_KEY}

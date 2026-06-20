@@ -1,5 +1,5 @@
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 import type { Organization } from '../../domain/entities/Organization'
 import type { ListOrgsDto } from '../dtos/organization.dto'
 

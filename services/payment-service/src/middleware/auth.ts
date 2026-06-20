@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { UnauthorizedError, ForbiddenError } from '@stayflexi/shared-errors'
-import { extractAuthUser } from '@stayflexi/shared-types'
-import type { AuthUser } from '@stayflexi/shared-types'
+import { UnauthorizedError, ForbiddenError } from '@smartflexi/shared-errors'
+import { extractAuthUser } from '@smartflexi/shared-types'
+import type { AuthUser } from '@smartflexi/shared-types'
 
 // Extend Express Request to carry AuthUser
 declare global {

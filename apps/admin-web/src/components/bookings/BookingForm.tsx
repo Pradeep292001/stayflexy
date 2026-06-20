@@ -7,7 +7,7 @@ import * as z from "zod"
 import GuestSelector from "./GuestSelector"
 import RoomSelector from "./RoomSelector"
 import BookingSummary from "./BookingSummary"
-import { Button } from "@stayflexi/shared-design-system"
+import { Button } from "@smartflexi/shared-design-system"
 
 // Zod Validation Schema
 const bookingSchema = z.object({

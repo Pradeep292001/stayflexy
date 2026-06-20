@@ -1,4 +1,4 @@
-# Incident Response Runbook — Stayflexi v2.0.0
+# Incident Response Runbook — Smartflexi v2.0.0
 
 > Owner: Platform Engineering / SRE  
 > Last updated: 2026-05-18  
@@ -24,13 +24,13 @@
 ### Step 1 — Immediate Actions (0–5 minutes)
 
 1. Acknowledge the PagerDuty alert to stop escalation.
-2. Join the war room bridge: `https://meet.google.com/stayflexi-incident` (permanent link)
+2. Join the war room bridge: `https://meet.google.com/smartflexi-incident` (permanent link)
 3. Create an incident Slack channel: `#incident-YYYYMMDD-HHMM` (e.g., `#incident-20260518-1430`)
 4. Announce in `#incidents` Slack channel:
    ```
    P0 INCIDENT DECLARED — <brief description>
    Incident channel: #incident-20260518-1430
-   Bridge: https://meet.google.com/stayflexi-incident
+   Bridge: https://meet.google.com/smartflexi-incident
    IC: @<your-name>
    ```
 5. Assign roles:
@@ -44,9 +44,9 @@ The Technical Lead should attempt one of the following mitigations before root-c
 
 | Option | Command | When to Use |
 |--------|---------|------------|
-| Rollback deployment | `kubectl rollout undo deployment/<svc> -n stayflexi` | Incident started after a recent deploy |
-| Scale up | `kubectl scale deployment/<svc> -n stayflexi --replicas=8` | Overload / pod count insufficient |
-| Rolling restart | `kubectl rollout restart deployment/<svc> -n stayflexi` | Suspected memory leak or hung processes |
+| Rollback deployment | `kubectl rollout undo deployment/<svc> -n smartflexi` | Incident started after a recent deploy |
+| Scale up | `kubectl scale deployment/<svc> -n smartflexi --replicas=8` | Overload / pod count insufficient |
+| Rolling restart | `kubectl rollout restart deployment/<svc> -n smartflexi` | Suspected memory leak or hung processes |
 | Disable feature flag | Set `FEATURE_<NAME>=false` in ConfigMap and restart | New feature causing cascading failure |
 | Activate circuit breaker | Trip circuit breaker manually to isolate failing dependency | Upstream dependency causing cascading failures |
 | Gateway traffic shedding | Reduce rate limit to 10 req/min, return 503 with `Retry-After: 60` | Overload protecting downstream services |
@@ -124,35 +124,35 @@ Start time: HH:MM UTC
 
 ```bash
 # Step 1: Is the gateway up?
-curl -s https://api.stayflexi.com/health | jq .
+curl -s https://api.smartflexi.com/health | jq .
 # Expected: {"status":"ok"}
 # If failing: check gateway pods
 
 # Step 2: Are booking-service pods running?
-kubectl get pods -n stayflexi -l app=booking-service
-# If CrashLoopBackOff: kubectl logs -l app=booking-service -n stayflexi --previous
+kubectl get pods -n smartflexi -l app=booking-service
+# If CrashLoopBackOff: kubectl logs -l app=booking-service -n smartflexi --previous
 
 # Step 3: Is PostgreSQL reachable from booking-service?
-kubectl exec deployment/booking-service -n stayflexi -- \
-  node -e "const {getPrismaClient}=require('@stayflexi/shared-database'); getPrismaClient().\$queryRaw\`SELECT 1\`.then(()=>console.log('DB OK')).catch(e=>console.error('DB FAIL',e.message))"
+kubectl exec deployment/booking-service -n smartflexi -- \
+  node -e "const {getPrismaClient}=require('@smartflexi/shared-database'); getPrismaClient().\$queryRaw\`SELECT 1\`.then(()=>console.log('DB OK')).catch(e=>console.error('DB FAIL',e.message))"
 
 # Step 4: Is Redis reachable?
-kubectl exec deployment/booking-service -n stayflexi -- \
+kubectl exec deployment/booking-service -n smartflexi -- \
   node -e "const Redis=require('ioredis'); const r=new Redis(process.env.REDIS_URL,{lazyConnect:true}); r.connect().then(()=>r.ping()).then(console.log).catch(e=>console.error('REDIS FAIL',e.message))"
 
 # Step 5: Check for distributed lock starvation (all lock slots taken)
-kubectl exec deployment/booking-service -n stayflexi -- \
-  node -e "const Redis=require('ioredis'); const r=new Redis(process.env.REDIS_URL,{lazyConnect:true}); r.connect().then(()=>r.keys('stayflexi:lock:*')).then(k=>console.log('Active locks:',k.length,k.slice(0,10))).catch(console.error)"
+kubectl exec deployment/booking-service -n smartflexi -- \
+  node -e "const Redis=require('ioredis'); const r=new Redis(process.env.REDIS_URL,{lazyConnect:true}); r.connect().then(()=>r.keys('smartflexi:lock:*')).then(k=>console.log('Active locks:',k.length,k.slice(0,10))).catch(console.error)"
 
 # Step 6: Check recent deployment
-kubectl rollout history deployment/booking-service -n stayflexi
+kubectl rollout history deployment/booking-service -n smartflexi
 ```
 
 **Resolution options:**
 - If PostgreSQL failure → Scenario 1 in `platform-validation/reports/checklists/recovery.md`
 - If Redis failure → Scenario 2 in recovery runbook
-- If crash loop → rollback: `kubectl rollout undo deployment/booking-service -n stayflexi`
-- If lock starvation (stale locks): `redis-cli KEYS "stayflexi:lock:*" | xargs redis-cli DEL` (CAUTION: only do this if no bookings are in flight)
+- If crash loop → rollback: `kubectl rollout undo deployment/booking-service -n smartflexi`
+- If lock starvation (stale locks): `redis-cli KEYS "smartflexi:lock:*" | xargs redis-cli DEL` (CAUTION: only do this if no bookings are in flight)
 
 ---
 
@@ -164,19 +164,19 @@ kubectl rollout history deployment/booking-service -n stayflexi
 
 ```bash
 # Check payment-service logs for error pattern
-kubectl logs -f -l app=payment-service -n stayflexi --tail=200 | \
+kubectl logs -f -l app=payment-service -n smartflexi --tail=200 | \
   grep -E '"level":"error"'
 
 # Check for external payment gateway connectivity
-kubectl exec deployment/payment-service -n stayflexi -- \
+kubectl exec deployment/payment-service -n smartflexi -- \
   curl -s --max-time 5 https://api.paymentgateway.com/health | jq .
 
 # Check idempotency store for stuck PROCESSING entries
-kubectl exec deployment/payment-service -n stayflexi -- \
-  node -e "const Redis=require('ioredis'); const r=new Redis(process.env.REDIS_URL,{lazyConnect:true}); r.connect().then(()=>r.keys('stayflexi:idempotency:payment:*')).then(k=>k.filter(async key=>await r.get(key)==='__PROCESSING__')).then(console.log)"
+kubectl exec deployment/payment-service -n smartflexi -- \
+  node -e "const Redis=require('ioredis'); const r=new Redis(process.env.REDIS_URL,{lazyConnect:true}); r.connect().then(()=>r.keys('smartflexi:idempotency:payment:*')).then(k=>k.filter(async key=>await r.get(key)==='__PROCESSING__')).then(console.log)"
 
 # Check for database issues (payment table locks)
-kubectl exec deployment/pgbouncer -n stayflexi -- \
+kubectl exec deployment/pgbouncer -n smartflexi -- \
   psql -h postgres-primary -U postgres -c "
   SELECT pid, state, query_start, now()-query_start AS duration, query
   FROM pg_stat_activity
@@ -200,16 +200,16 @@ kubectl exec deployment/pgbouncer -n stayflexi -- \
 
 ```bash
 # Scan for suspicious inventory cache keys
-kubectl exec deployment/booking-service -n stayflexi -- \
-  node -e "const Redis=require('ioredis'); const r=new Redis(process.env.REDIS_URL,{lazyConnect:true}); r.connect().then(()=>r.scan('0','MATCH','stayflexi:inventory:avail:*','COUNT','100')).then(([cursor,keys])=>console.log('Found',keys.length,'inventory cache keys')).catch(console.error)"
+kubectl exec deployment/booking-service -n smartflexi -- \
+  node -e "const Redis=require('ioredis'); const r=new Redis(process.env.REDIS_URL,{lazyConnect:true}); r.connect().then(()=>r.scan('0','MATCH','smartflexi:inventory:avail:*','COUNT','100')).then(([cursor,keys])=>console.log('Found',keys.length,'inventory cache keys')).catch(console.error)"
 
 # Compare cached availability with database truth for a specific hotel
 # First get cached value:
-redis-cli GET "stayflexi:inventory:avail:<hotelId>:<roomTypeId>:<date>"
+redis-cli GET "smartflexi:inventory:avail:<hotelId>:<roomTypeId>:<date>"
 
 # Then query database directly:
-kubectl exec deployment/pgbouncer -n stayflexi -- \
-  psql -h postgres-primary -U postgres -d stayflexi -c "
+kubectl exec deployment/pgbouncer -n smartflexi -- \
+  psql -h postgres-primary -U postgres -d smartflexi -c "
   SELECT total_inventory - reserved_inventory - blocked_inventory AS available
   FROM inventory
   WHERE hotel_id = '<hotelId>' AND room_type_id = '<roomTypeId>'
@@ -220,13 +220,13 @@ kubectl exec deployment/pgbouncer -n stayflexi -- \
 
 ```bash
 # 1. Invalidate all inventory cache keys for affected hotel
-redis-cli KEYS "stayflexi:inventory:avail:<hotelId>:*" | xargs redis-cli DEL
+redis-cli KEYS "smartflexi:inventory:avail:<hotelId>:*" | xargs redis-cli DEL
 
 # 2. Force re-read from database (cache will repopulate on next request)
 # 3. Verify consistency: run the comparison queries above again post-invalidation
 # 4. Audit recent inventory mutations for the affected hotel
-kubectl exec deployment/pgbouncer -n stayflexi -- \
-  psql -h postgres-primary -U postgres -d stayflexi -c "
+kubectl exec deployment/pgbouncer -n smartflexi -- \
+  psql -h postgres-primary -U postgres -d smartflexi -c "
   SELECT * FROM audit_logs
   WHERE resource_type = 'inventory'
     AND metadata->>'hotelId' = '<hotelId>'
@@ -249,7 +249,7 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
   awk 'NR>1 && $5>0 {print}' | sort -k5 -rn
 
 # Check consumer pod CPU/memory (lag often caused by slow processing)
-kubectl top pods -n stayflexi -l app=notification-service
+kubectl top pods -n smartflexi -l app=notification-service
 
 # Check if consumer is connected at all
 kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
@@ -267,10 +267,10 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
 
 ```bash
 # Option 1: Scale up consumer service if processing is slow
-kubectl scale deployment/notification-service -n stayflexi --replicas=6
+kubectl scale deployment/notification-service -n smartflexi --replicas=6
 
 # Option 2: If consumer is not connected (no consumer IDs), restart
-kubectl rollout restart deployment/notification-service -n stayflexi
+kubectl rollout restart deployment/notification-service -n smartflexi
 
 # Option 3: If lag is growing due to burst, it will self-recover after burst subsides
 # Monitor: watch -n 10 "kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group notification-service-consumer"
@@ -293,16 +293,16 @@ kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
 
 ```bash
 # Check OTA service logs for error pattern
-kubectl logs -f -l app=ota-service -n stayflexi --tail=200 | \
+kubectl logs -f -l app=ota-service -n smartflexi --tail=200 | \
   grep -E '"level":"(error|warn)"'
 
 # Check external OTA API connectivity
-kubectl exec deployment/ota-service -n stayflexi -- \
+kubectl exec deployment/ota-service -n smartflexi -- \
   curl -s --max-time 10 https://api.booking.com/health
 
 # Check sync job status in database
-kubectl exec deployment/pgbouncer -n stayflexi -- \
-  psql -h postgres-primary -U postgres -d stayflexi -c "
+kubectl exec deployment/pgbouncer -n smartflexi -- \
+  psql -h postgres-primary -U postgres -d smartflexi -c "
   SELECT id, provider_id, status, started_at, completed_at,
          now()-started_at AS running_for, retry_count, last_error
   FROM sync_jobs
@@ -311,15 +311,15 @@ kubectl exec deployment/pgbouncer -n stayflexi -- \
   LIMIT 20;"
 
 # Check OTA distributed lock (stuck sync lock)
-redis-cli KEYS "stayflexi:ota:lock:*"
-# If stale lock found (no active sync): redis-cli DEL "stayflexi:ota:lock:<providerId>"
+redis-cli KEYS "smartflexi:ota:lock:*"
+# If stale lock found (no active sync): redis-cli DEL "smartflexi:ota:lock:<providerId>"
 ```
 
 **Resolution:**
 - If external OTA API is down: ota-service retry worker (`services/ota-service/src/workers/RetryWorker.ts`) will retry with exponential backoff; no manual action needed
 - If stuck sync lock: manually delete the Redis lock key after confirming no active sync
 - If sync job in RUNNING state for > 30 minutes: mark as FAILED in DB and trigger re-sync
-- If OTA API credentials expired: rotate credentials in `stayflexi-ota-secrets` Kubernetes Secret and restart ota-service
+- If OTA API credentials expired: rotate credentials in `smartflexi-ota-secrets` Kubernetes Secret and restart ota-service
 
 ---
 

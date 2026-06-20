@@ -1,6 +1,6 @@
 import type { WorkflowEngine } from '../../engines/WorkflowEngine'
 import type { ExecuteWorkflowDto } from '../dtos/workflow.dto'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export interface ExecuteWorkflowResult {
   executionId: string

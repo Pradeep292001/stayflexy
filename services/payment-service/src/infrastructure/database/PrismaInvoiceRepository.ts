@@ -1,11 +1,11 @@
-import { getPrismaClient, Prisma } from '@stayflexi/shared-database'
-import { buildPaginationMeta } from '@stayflexi/shared-types'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { getPrismaClient, Prisma } from '@smartflexi/shared-database'
+import { buildPaginationMeta } from '@smartflexi/shared-types'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import type { PrismaClient } from '@prisma/client'
 import { Invoice } from '../../domain/entities/Invoice'
 import type { InvoiceProps, InvoiceStatus, InvoiceItemType, InvoiceItemProps } from '../../domain/entities/Invoice'
 import type { IInvoiceRepository, CreateInvoiceData } from '../../domain/repositories/IInvoiceRepository'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 type PrismaInvoice = Prisma.InvoiceGetPayload<{ include: { items: true } }>
 
@@ -90,7 +90,7 @@ export class PrismaInvoiceRepository implements IInvoiceRepository {
         await tx.invoiceItem.createMany({
           data: itemsWithAmounts.map(item => ({
             invoiceId: invoice.id,
-            itemType: item.itemType as Prisma.InvoiceGetPayload<Record<string, never>>['invoiceStatus'],
+            itemType: item.itemType as any,
             itemName: item.itemName, quantity: item.quantity,
             unitPrice: new Prisma.Decimal(item.unitPrice),
             totalPrice: new Prisma.Decimal(item.totalPrice),

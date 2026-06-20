@@ -2,15 +2,15 @@ import { CreateBooking } from '../../application/use-cases/CreateBooking'
 import { Booking } from '../../domain/entities/Booking'
 import { BookingRoom } from '../../domain/entities/BookingRoom'
 import { BookingGuest } from '../../domain/entities/BookingGuest'
-import { ConflictError, BadRequestError } from '@stayflexi/shared-errors'
+import { ConflictError, BadRequestError } from '@smartflexi/shared-errors'
 import type { IBookingRepository, FullBooking } from '../../domain/repositories/IBookingRepository'
 import type { IInventoryRepository } from '../../domain/repositories/IInventoryRepository'
 import type { RedisDistributedLock } from '../../infrastructure/locking/RedisDistributedLock'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 // Mock the shared-database import in CreateBooking
-jest.mock('@stayflexi/shared-database', () => ({
+jest.mock('@smartflexi/shared-database', () => ({
   getPrismaClient: () => ({
     roomType: {
       findMany: jest.fn().mockResolvedValue([

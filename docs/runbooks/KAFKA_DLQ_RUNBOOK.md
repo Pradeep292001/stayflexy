@@ -21,13 +21,13 @@ Messages are routed to DLQ after **3 failed processing attempts** with exponenti
 
 ```bash
 # List all DLQ topics
-kubectl exec -n stayflexi kafka-0 -- kafka-topics.sh \
+kubectl exec -n smartflexi kafka-0 -- kafka-topics.sh \
   --bootstrap-server localhost:9092 \
   --list | grep ".dlq"
 
 # Check message count in each DLQ
 for topic in booking.events.dlq payment.events.dlq inventory.events.dlq notification.events.dlq workflow.events.dlq ota.events.dlq; do
-  count=$(kubectl exec -n stayflexi kafka-0 -- kafka-run-class.sh kafka.tools.GetOffsetShell \
+  count=$(kubectl exec -n smartflexi kafka-0 -- kafka-run-class.sh kafka.tools.GetOffsetShell \
     --bootstrap-server localhost:9092 \
     --topic $topic --time -1 2>/dev/null | awk -F: '{sum += $3} END {print sum}')
   echo "$topic: $count messages"
@@ -40,7 +40,7 @@ done
 
 ```bash
 # Read last 10 messages from booking DLQ
-kubectl exec -n stayflexi kafka-0 -- kafka-console-consumer.sh \
+kubectl exec -n smartflexi kafka-0 -- kafka-console-consumer.sh \
   --bootstrap-server localhost:9092 \
   --topic booking.events.dlq \
   --from-beginning \
@@ -56,12 +56,12 @@ kubectl exec -n stayflexi kafka-0 -- kafka-console-consumer.sh \
 
 ```bash
 # Replay DLQ messages to the original topic
-kubectl exec -n stayflexi kafka-0 -- kafka-console-consumer.sh \
+kubectl exec -n smartflexi kafka-0 -- kafka-console-consumer.sh \
   --bootstrap-server localhost:9092 \
   --topic booking.events.dlq \
   --from-beginning \
   --timeout-ms 5000 | \
-kubectl exec -i -n stayflexi kafka-0 -- kafka-console-producer.sh \
+kubectl exec -i -n smartflexi kafka-0 -- kafka-console-producer.sh \
   --bootstrap-server localhost:9092 \
   --topic booking.events
 ```

@@ -1,8 +1,8 @@
 import type Redis from 'ioredis'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { ReconciliationService } from '../reconciliation/ReconciliationService'
 
-const RECONCILIATION_CACHE_KEY = 'stayflexi:reconciliation:latest:tick'
+const RECONCILIATION_CACHE_KEY = 'smartflexi:reconciliation:latest:tick'
 const RECONCILIATION_CACHE_TTL = 7200 // 2 hours in seconds
 const DEFAULT_LOOKBACK_MS = 24 * 60 * 60 * 1000 // 24 hours
 

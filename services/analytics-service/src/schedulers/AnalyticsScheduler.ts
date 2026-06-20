@@ -1,5 +1,5 @@
 import type { PrismaClient } from '@prisma/client'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { KpiCalculator } from '../aggregators/KpiCalculator'
 import type { IRevenueMetricRepository } from '../domain/repositories/IRevenueMetricRepository'
 import type { AnalyticsCache } from '../infrastructure/cache/AnalyticsCache'
@@ -53,7 +53,7 @@ export class AnalyticsScheduler {
       by: ['hotelId', 'organizationId'],
       where: { createdAt: { gte: yesterday, lt: new Date() } },
       _count: { id: true },
-    }).catch((): typeof [] => [])
+    }).catch((): any[] => [])
 
     if (activeHotels.length === 0) {
       this.logger.debug('No active hotels found for analytics aggregation')

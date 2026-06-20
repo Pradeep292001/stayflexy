@@ -50,7 +50,7 @@ describe("HttpClient Foundation Tests", () => {
     const store = useAppStore.getState()
     store.setAuth("test-access-token", "test-refresh-token", {
       id: "u-1",
-      email: "operator@stayflexi.com",
+      email: "operator@smartflexi.com",
       role: "HOTEL_OPERATOR",
     })
     store.setOrganizationId("org-123")
@@ -74,7 +74,7 @@ describe("HttpClient Foundation Tests", () => {
     const store = useAppStore.getState()
     store.setAuth("expired-token", "valid-refresh-token", {
       id: "u-1",
-      email: "operator@stayflexi.com",
+      email: "operator@smartflexi.com",
       role: "HOTEL_OPERATOR",
     })
 
@@ -93,7 +93,7 @@ describe("HttpClient Foundation Tests", () => {
         data: {
           accessToken: "new-access-token",
           refreshToken: "new-refresh-token",
-          user: { id: "u-1", email: "operator@stayflexi.com", role: "HOTEL_OPERATOR" },
+          user: { id: "u-1", email: "operator@smartflexi.com", role: "HOTEL_OPERATOR" },
         },
       }),
     })

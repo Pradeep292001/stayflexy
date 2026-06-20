@@ -1,5 +1,5 @@
 import type { Organization } from '../entities/Organization'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 export interface CreateOrganizationData {
   name: string

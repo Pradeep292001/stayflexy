@@ -225,7 +225,7 @@ export const useInventoryStore = create<InventoryState>()(
       clearBackup: () => set({ backupState: null })
     }),
     {
-      name: "stayflexi-inventory-storage",
+      name: "smartflexi-inventory-storage",
       storage: createJSONStorage(() => localStorage)
     }
   )

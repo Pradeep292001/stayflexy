@@ -1,9 +1,9 @@
 import { CreateHotel } from '../../application/use-cases/CreateHotel'
 import { Hotel } from '../../domain/entities/Hotel'
-import { ConflictError } from '@stayflexi/shared-errors'
+import { ConflictError } from '@smartflexi/shared-errors'
 import type { IHotelRepository } from '../../domain/repositories/IHotelRepository'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────
 

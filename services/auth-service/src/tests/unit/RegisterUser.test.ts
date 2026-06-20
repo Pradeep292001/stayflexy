@@ -1,10 +1,10 @@
 import { RegisterUser } from '../../application/use-cases/RegisterUser'
 import type { IUserRepository } from '../../domain/repositories/IUserRepository'
 import type { TokenService } from '../../application/services/TokenService'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import { User } from '../../domain/entities/User'
-import { ConflictError, ValidationError } from '@stayflexi/shared-errors'
+import { ConflictError, ValidationError } from '@smartflexi/shared-errors'
 
 // Manual mocks — no mock library required for unit tests
 const mockUserRepo: jest.Mocked<IUserRepository> = {

@@ -1,11 +1,11 @@
 import { ConfirmPayment } from '../../application/use-cases/ConfirmPayment'
 import { Payment } from '../../domain/entities/Payment'
-import { BadRequestError, ForbiddenError, NotFoundError } from '@stayflexi/shared-errors'
+import { BadRequestError, ForbiddenError, NotFoundError } from '@smartflexi/shared-errors'
 import type { IPaymentRepository } from '../../domain/repositories/IPaymentRepository'
 import type { PaymentCache } from '../../infrastructure/cache/PaymentCache'
 import type { LedgerService } from '../../ledger/LedgerService'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const makePayment = (status: string): Payment => new Payment({
   id: 'pay-1', organizationId: 'org-1', hotelId: 'hotel-1', bookingId: 'booking-1',

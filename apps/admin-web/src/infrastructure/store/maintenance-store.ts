@@ -102,7 +102,7 @@ export const useMaintenanceStore = create<MaintenanceState>()(
       clearBackup: () => set({ backupTickets: null })
     }),
     {
-      name: "stayflexi-maintenance-storage",
+      name: "smartflexi-maintenance-storage",
       storage: createJSONStorage(() => localStorage)
     }
   )

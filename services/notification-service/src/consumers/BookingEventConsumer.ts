@@ -4,9 +4,9 @@ import type { ITemplateRepository } from '../domain/repositories/ITemplateReposi
 import type { ProviderFactory } from '../providers/ProviderFactory'
 import type { TemplateRenderer } from '../templates/TemplateRenderer'
 import type { NotificationCache } from '../infrastructure/cache/NotificationCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
+import type { IEventPublisher } from '@smartflexi/shared-events'
 import { SendNotification } from '../application/use-cases/SendNotification'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 interface EventEnvelope {
   eventId: string
@@ -109,7 +109,7 @@ export class BookingEventConsumer {
           {
             organizationId,
             notificationType: 'EMAIL',
-            recipient: `booking-notifications@org-${organizationId}.stayflexi.internal`,
+            recipient: `booking-notifications@org-${organizationId}.smartflexi.internal`,
             subject: `Booking Confirmed: ${bookingNumber}`,
             message: `Booking ${bookingNumber} confirmed for ${primaryGuestName}. Check-in: ${checkIn}, Check-out: ${checkOut}.`,
             metadata: { bookingId: aggregateId, eventType },
@@ -124,7 +124,7 @@ export class BookingEventConsumer {
           {
             organizationId,
             notificationType: 'EMAIL',
-            recipient: `booking-notifications@org-${organizationId}.stayflexi.internal`,
+            recipient: `booking-notifications@org-${organizationId}.smartflexi.internal`,
             subject: `Booking Cancelled: ${bookingNumber}`,
             message: `Booking ${bookingNumber} has been cancelled.`,
             metadata: { bookingId: aggregateId, eventType },
@@ -141,7 +141,7 @@ export class BookingEventConsumer {
           {
             organizationId,
             notificationType: 'EMAIL',
-            recipient: `payment-notifications@org-${organizationId}.stayflexi.internal`,
+            recipient: `payment-notifications@org-${organizationId}.smartflexi.internal`,
             subject: `Payment Initiated: ${paymentRef}`,
             message: `Payment of ${amount} ${currency} initiated. Reference: ${paymentRef}.`,
             metadata: { paymentId: aggregateId, eventType },

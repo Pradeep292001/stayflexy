@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express'
-import { isAppError } from '@stayflexi/shared-errors'
+import { isAppError } from '@smartflexi/shared-errors'
 
 interface ValidationErrorLike extends Error {
   statusCode: number

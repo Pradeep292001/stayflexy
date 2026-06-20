@@ -1,10 +1,10 @@
 import { Kafka, type Consumer, type EachMessagePayload } from 'kafkajs'
 import type { PrismaClient } from '@prisma/client'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { AnalyticsCache } from '../infrastructure/cache/AnalyticsCache'
 import type { IRevenueMetricRepository } from '../domain/repositories/IRevenueMetricRepository'
 import type { KpiCalculator } from '../aggregators/KpiCalculator'
-import type { AnalyticsConfig } from '../config'
+import type { AnalyticsConfig } from '../config/index'
 import { SUBSCRIBED_EVENTS } from '../events/analyticsEvents'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,7 +53,7 @@ export class AnalyticsEventConsumer {
   static createKafka(config: AnalyticsConfig): Kafka {
     return new Kafka({
       clientId: 'analytics-service-consumer',
-      brokers: config.KAFKA_BROKERS.split(',').map(b => b.trim()),
+      brokers: config.KAFKA_BROKERS.split(',').map((b: string) => b.trim()),
       retry: { retries: 5, initialRetryTime: 1000 },
       connectionTimeout: 5000,
     })
@@ -135,9 +135,9 @@ export class AnalyticsEventConsumer {
           data: {
             organizationId,
             hotelId: hotelId ?? null,
-            eventType: analyticsType,
+            eventType: analyticsType as any,
             externalEventId: eventId,
-            eventData: payload,
+            eventData: payload as any,
             processedAt: new Date(),
           },
         }).catch((err: unknown) => {
@@ -171,7 +171,7 @@ export class AnalyticsEventConsumer {
       SUBSCRIBED_EVENTS.BOOKING_CHECKED_OUT,
       SUBSCRIBED_EVENTS.PAYMENT_COMPLETED,
       SUBSCRIBED_EVENTS.PAYMENT_REFUNDED,
-    ].includes(eventType as typeof SUBSCRIBED_EVENTS[keyof typeof SUBSCRIBED_EVENTS])
+    ].includes(eventType as any)
   }
 
   private async triggerAggregation(hotelId: string, organizationId: string): Promise<void> {

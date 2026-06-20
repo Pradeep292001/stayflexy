@@ -1,4 +1,4 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IWorkflowExecutionRepository } from '../../domain/repositories/IWorkflowExecutionRepository'
 import type { WorkflowCache } from '../../infrastructure/cache/WorkflowCache'
 import type { WorkflowExecutionProps } from '../../domain/entities/WorkflowExecution'

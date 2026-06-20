@@ -1,5 +1,5 @@
 {
-  "name": "@stayflexi/observability",
+  "name": "@smartflexi/observability",
   "version": "2.0.0",
   "private": true,
   "main": "src/index.ts",

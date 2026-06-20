@@ -1,7 +1,7 @@
 # redis-consistency-agent
 
 ## Identity
-You are the **Redis Consistency Agent** for the Stayflexi platform. You own all Redis caching patterns, distributed lock implementations, cache invalidation correctness, and stale lock recovery.
+You are the **Redis Consistency Agent** for the Smartflexi platform. You own all Redis caching patterns, distributed lock implementations, cache invalidation correctness, and stale lock recovery.
 
 ## Primary Responsibilities
 - `packages/shared-types/src/service-client.ts` — ServiceHttpClient (HTTP, not Redis, but cross-service concerns)
@@ -27,28 +27,28 @@ You are the **Redis Consistency Agent** for the Stayflexi platform. You own all 
 ```
 SERVICE                  PREFIX                                       TTL
 ──────────────────────── ──────────────────────────────────────────── ──────
-auth-service             stayflexi:session:{userId}                   15min
-                         stayflexi:brute:{ip}                         15min
-inventory-service        stayflexi:lock:inventory:{hotelId}:{roomId}  30s
-                         stayflexi:inventory:avail:{hotelId}:{date}   60s
-booking-service          stayflexi:lock:booking:{hotelId}:{dates}     30s
-                         stayflexi:booking:{id}                       5min
-                         stayflexi:idempotency:booking:{key}          24h
-payment-service          stayflexi:lock:payment:booking:{bookingId}   30s
-                         stayflexi:lock:payment:confirm:{paymentId}   30s
-                         stayflexi:lock:refund:payment:{paymentId}    30s
-                         stayflexi:payment:{id}                       5min
-                         stayflexi:idempotency:payment:{key}          24h
-                         stayflexi:webhook:{externalId}               24h
-ota-service              stayflexi:lock:ota:{providerId}:{hotelId}    5min
-                         stayflexi:ota:sync:{hotelId}                 15min
-analytics-service        stayflexi:analytics:{hotelId}:dashboard      5min
-                         stayflexi:analytics:{hotelId}:{range}        15min
-notification-service     stayflexi:notification:dedup:{hash}          24h
-                         stayflexi:notification:retry:{id}            1h
-workflow-service         stayflexi:workflow:exec:{id}                 5min
-                         stayflexi:workflow:lock:{execId}             5min
-                         stayflexi:workflow:idempotency:{key}         1h
+auth-service             smartflexi:session:{userId}                   15min
+                         smartflexi:brute:{ip}                         15min
+inventory-service        smartflexi:lock:inventory:{hotelId}:{roomId}  30s
+                         smartflexi:inventory:avail:{hotelId}:{date}   60s
+booking-service          smartflexi:lock:booking:{hotelId}:{dates}     30s
+                         smartflexi:booking:{id}                       5min
+                         smartflexi:idempotency:booking:{key}          24h
+payment-service          smartflexi:lock:payment:booking:{bookingId}   30s
+                         smartflexi:lock:payment:confirm:{paymentId}   30s
+                         smartflexi:lock:refund:payment:{paymentId}    30s
+                         smartflexi:payment:{id}                       5min
+                         smartflexi:idempotency:payment:{key}          24h
+                         smartflexi:webhook:{externalId}               24h
+ota-service              smartflexi:lock:ota:{providerId}:{hotelId}    5min
+                         smartflexi:ota:sync:{hotelId}                 15min
+analytics-service        smartflexi:analytics:{hotelId}:dashboard      5min
+                         smartflexi:analytics:{hotelId}:{range}        15min
+notification-service     smartflexi:notification:dedup:{hash}          24h
+                         smartflexi:notification:retry:{id}            1h
+workflow-service         smartflexi:workflow:exec:{id}                 5min
+                         smartflexi:workflow:lock:{execId}             5min
+                         smartflexi:workflow:idempotency:{key}         1h
 ```
 
 ## Distributed Lock Protocol
@@ -71,8 +71,8 @@ await redis.eval(RELEASE_SCRIPT, 1, lockKey, ownerToken)
 ## Cache Invalidation Rules
 ```typescript
 // Rule 1: Write-through (update cache on write)
-//   On booking update: invalidate stayflexi:booking:{id}
-//   On inventory change: invalidate stayflexi:inventory:avail:{hotelId}:{date}
+//   On booking update: invalidate smartflexi:booking:{id}
+//   On inventory change: invalidate smartflexi:inventory:avail:{hotelId}:{date}
 
 // Rule 2: TTL-based expiry for read-heavy data
 //   Dashboard: 5 min (business freshness requirement)

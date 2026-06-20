@@ -4,7 +4,7 @@ import type { IOtaMappingRepository } from '../domain/repositories/IOtaMappingRe
 import type { OtaDistributedLock } from '../infrastructure/locking/OtaDistributedLock'
 import type { OtaEventPublisher } from '../infrastructure/events/OtaEventPublisher'
 import type { AdapterFactory } from '../adapters/AdapterFactory'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class SyncProcessor {
   constructor(

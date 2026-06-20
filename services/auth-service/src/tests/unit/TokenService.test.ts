@@ -1,7 +1,7 @@
 import { TokenService } from '../../application/services/TokenService'
 import type { IRefreshTokenRepository } from '../../domain/repositories/IRefreshTokenRepository'
 import { RefreshToken } from '../../domain/entities/RefreshToken'
-import { verifyAccessToken } from '@stayflexi/shared-auth'
+import { verifyAccessToken } from '@smartflexi/shared-auth'
 
 const JWT_SECRET = 'test-secret-must-be-at-least-32-characters-long'
 const JWT_REFRESH_SECRET = 'test-refresh-secret-at-least-32-characters-long'

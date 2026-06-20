@@ -1,6 +1,6 @@
-import { getPrismaClient, Prisma } from '@stayflexi/shared-database'
-import { buildPaginationMeta } from '@stayflexi/shared-types'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { getPrismaClient, Prisma } from '@smartflexi/shared-database'
+import { buildPaginationMeta } from '@smartflexi/shared-types'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import type { PrismaClient } from '@prisma/client'
 import { Booking } from '../../domain/entities/Booking'
 import { BookingRoom } from '../../domain/entities/BookingRoom'
@@ -14,7 +14,7 @@ import type {
   IBookingRepository, CreateBookingData, CreateBookingRoomData,
   CreateBookingGuestData, BookingSearchParams, FullBooking,
 } from '../../domain/repositories/IBookingRepository'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 type PrismaBooking = Prisma.BookingGetPayload<Record<string, never>>
 type PrismaBookingRoom = Prisma.BookingRoomGetPayload<Record<string, never>>
@@ -265,7 +265,7 @@ export class PrismaBookingRepository implements IBookingRepository {
     await this.db.bookingAudit.create({
       data: {
         bookingId,
-        eventType: eventType as PrismaBooking['status'],
+        eventType: eventType as any,
         eventDescription: description,
         performedById,
         ...(metadata && { metadata: metadata as Prisma.InputJsonValue }),

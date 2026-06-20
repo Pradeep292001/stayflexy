@@ -39,7 +39,7 @@ export const useOrganizationStore = create<OrganizationState>()(
   persist(
     (set) => ({
       organizations: [
-        { id: "org-stayflexi", name: "Stayflexi Corporate Group", code: "STAYFLEXI" },
+        { id: "org-smartflexi", name: "Smartflexi Corporate Group", code: "SMARTFLEXI" },
         { id: "org-devulapalli", name: "Devulapalli Resorts Ltd", code: "DEVULAPALLI" },
         { id: "org-airport", name: "Stayflexy Airport Inn", code: "AIRPORT" }
       ],
@@ -64,7 +64,7 @@ export const useOrganizationStore = create<OrganizationState>()(
       }
     }),
     {
-      name: "stayflexi-organization-storage",
+      name: "smartflexi-organization-storage",
       storage: createJSONStorage(() => localStorage),
     }
   )

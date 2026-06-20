@@ -1,4 +1,4 @@
-import { UnauthorizedError } from '@stayflexi/shared-errors'
+import { UnauthorizedError } from '@smartflexi/shared-errors'
 import type { IUserRepository } from '../../domain/repositories/IUserRepository'
 import type { SessionCache } from '../services/SessionCache'
 import type { AuthUserResponse } from '../dtos/auth.dto'

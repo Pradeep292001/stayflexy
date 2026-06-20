@@ -1,7 +1,7 @@
 "use client"
 
 import React, { Component, ErrorInfo, ReactNode } from "react"
-import { Button } from "@stayflexi/shared-design-system"
+import { Button } from "@smartflexi/shared-design-system"
 
 interface Props {
   children: ReactNode

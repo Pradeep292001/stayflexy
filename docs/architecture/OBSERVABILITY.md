@@ -1,4 +1,4 @@
-# Observability Architecture — Stayflexi v2.0.0
+# Observability Architecture — Smartflexi v2.0.0
 
 > Last updated: 2026-05-18  
 > Stack: Prometheus + Grafana + Loki + Jaeger + OpenTelemetry + Alertmanager
@@ -7,7 +7,7 @@
 
 ## Overview
 
-Stayflexi v2.0.0 uses a full observability stack providing metrics, distributed tracing, structured logging, and alerting across all 11 microservices. The observability infrastructure is codified in `infrastructure/observability/`.
+Smartflexi v2.0.0 uses a full observability stack providing metrics, distributed tracing, structured logging, and alerting across all 11 microservices. The observability infrastructure is codified in `infrastructure/observability/`.
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────┐
@@ -89,7 +89,7 @@ All services call `initTracer(serviceName, options)` from `infrastructure/observ
 
 ```typescript
 // Example: services/booking-service/src/main.ts
-import { initTracer } from '@stayflexi/observability'
+import { initTracer } from '@smartflexi/observability'
 
 initTracer('booking-service', {
   jaegerEndpoint: process.env.JAEGER_ENDPOINT ?? 'http://jaeger:14268/api/traces',
@@ -110,7 +110,7 @@ The NodeSDK auto-instrumentations enabled in `tracer.ts`:
 For business-critical operations not covered by auto-instrumentation, use `withSpan()`:
 
 ```typescript
-import { withSpan } from '@stayflexi/observability'
+import { withSpan } from '@smartflexi/observability'
 
 // Wrapping a booking saga
 const result = await withSpan(
@@ -140,7 +140,7 @@ The W3C `traceparent` header is automatically propagated via HTTP auto-instrumen
 ### Jaeger Backend
 
 - Jaeger collector endpoint: `http://jaeger:14268/api/traces` (HTTPS in production: `https://jaeger:14268/api/traces`)
-- Jaeger Query UI: `https://jaeger.internal.stayflexi.com`
+- Jaeger Query UI: `https://jaeger.internal.smartflexi.com`
 - Trace retention: 7 days (configurable via `SPAN_STORAGE_TYPE` and storage backend)
 
 ---
@@ -149,7 +149,7 @@ The W3C `traceparent` header is automatically propagated via HTTP auto-instrumen
 
 ### Pino Configuration
 
-All services use Pino (`@stayflexi/shared-logger`) with structured JSON output. The logger factory is in `infrastructure/observability/src/logger.ts`.
+All services use Pino (`@smartflexi/shared-logger`) with structured JSON output. The logger factory is in `infrastructure/observability/src/logger.ts`.
 
 **Required log fields:**
 ```json
@@ -176,7 +176,7 @@ All services use Pino (`@stayflexi/shared-logger`) with structured JSON output. 
 ### Loki Log Aggregation
 
 Promtail DaemonSet runs on every Kubernetes node, scraping pod logs from `/var/log/containers/` and shipping to Loki. Logs are labeled by:
-- `namespace` (e.g., `stayflexi`)
+- `namespace` (e.g., `smartflexi`)
 - `app` (e.g., `booking-service`)
 - `pod`
 
@@ -184,16 +184,16 @@ Promtail DaemonSet runs on every Kubernetes node, scraping pod logs from `/var/l
 
 ```logql
 # All errors from booking-service in last 15 minutes
-{namespace="stayflexi", app="booking-service"} | json | level="error"
+{namespace="smartflexi", app="booking-service"} | json | level="error"
 
 # Trace a single request by correlation ID across all services
-{namespace="stayflexi"} | json | correlationId="550e8400-e29b-41d4-a716-446655440000"
+{namespace="smartflexi"} | json | correlationId="550e8400-e29b-41d4-a716-446655440000"
 
 # Count error rate by service (last 5 minutes)
-sum by (app) (rate({namespace="stayflexi"} | json | level="error" [5m]))
+sum by (app) (rate({namespace="smartflexi"} | json | level="error" [5m]))
 
 # Find slow database queries
-{namespace="stayflexi"} | json | message=~".*slow query.*" | dbDurationMs > 500
+{namespace="smartflexi"} | json | message=~".*slow query.*" | dbDurationMs > 500
 ```
 
 ### Log Retention
@@ -329,7 +329,7 @@ API Responses
 **Verification query:**
 ```logql
 # Find all log entries across services for one request
-{namespace="stayflexi"} | json | correlationId="550e8400-e29b-41d4-a716-446655440000"
+{namespace="smartflexi"} | json | correlationId="550e8400-e29b-41d4-a716-446655440000"
 ```
 
 ---

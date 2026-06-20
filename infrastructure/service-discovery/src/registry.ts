@@ -17,7 +17,7 @@ export interface ServiceInstance {
 
 export class ServiceRegistry {
   private readonly TTL_SECONDS = 30;
-  private readonly KEY_PREFIX = 'stayflexi:sd';
+  private readonly KEY_PREFIX = 'smartflexi:sd';
 
   constructor(private readonly redis: Redis) {}
 

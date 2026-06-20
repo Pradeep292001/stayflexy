@@ -1,10 +1,10 @@
 import './tracing'
 import Redis from 'ioredis'
-import { loadOrgConfig } from './config'
-import { createLogger } from '@stayflexi/shared-logger'
-import { createEventPublisher } from '@stayflexi/shared-events'
+import { loadOrgConfig } from './config/index'
+import { createLogger } from '@smartflexi/shared-logger'
+import { createEventPublisher } from '@smartflexi/shared-events'
 import { createApp } from './interfaces/app'
-import { getPrismaClient } from '@stayflexi/shared-database'
+import { getPrismaClient } from '@smartflexi/shared-database'
 
 async function main(): Promise<void> {
   // 1. Load and validate configuration

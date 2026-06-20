@@ -1,12 +1,12 @@
 import { LogoutUser } from '../../application/use-cases/LogoutUser'
 import type { IRefreshTokenRepository } from '../../domain/repositories/IRefreshTokenRepository'
 import type { SessionCache } from '../../application/services/SessionCache'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import { RefreshToken } from '../../domain/entities/RefreshToken'
-import * as sharedAuth from '@stayflexi/shared-auth'
+import * as sharedAuth from '@smartflexi/shared-auth'
 
-jest.mock('@stayflexi/shared-auth', () => ({
-  ...jest.requireActual('@stayflexi/shared-auth'),
+jest.mock('@smartflexi/shared-auth', () => ({
+  ...jest.requireActual('@smartflexi/shared-auth'),
   compareToken: jest.fn(),
 }))
 

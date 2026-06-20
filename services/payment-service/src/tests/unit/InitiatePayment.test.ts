@@ -1,9 +1,9 @@
 import { InitiatePayment } from '../../application/use-cases/InitiatePayment'
 import { Payment } from '../../domain/entities/Payment'
-import { BadRequestError } from '@stayflexi/shared-errors'
+import { BadRequestError } from '@smartflexi/shared-errors'
 import type { IPaymentRepository } from '../../domain/repositories/IPaymentRepository'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const makePayment = (): Payment => new Payment({
   id: 'pay-1', organizationId: 'org-1', hotelId: 'hotel-1', bookingId: 'booking-1',

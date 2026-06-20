@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { validate } from '@stayflexi/shared-validation'
-import { successResponse } from '@stayflexi/shared-types'
-import { UnauthorizedError, ForbiddenError } from '@stayflexi/shared-errors'
+import { validate } from '@smartflexi/shared-validation'
+import { successResponse } from '@smartflexi/shared-types'
+import { UnauthorizedError, ForbiddenError } from '@smartflexi/shared-errors'
 import {
   initiatePaymentSchema, confirmPaymentSchema, processRefundSchema, cancelPaymentSchema,
   paymentSearchSchema, createInvoiceSchema, reconciliationQuerySchema,
@@ -44,7 +44,7 @@ export class PaymentController {
   initiatePayment = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId, orgId, correlationId } = this.getAuth(req)
-      const dto = validate(initiatePaymentSchema, req.body)
+      const dto = validate<any>(initiatePaymentSchema as any, req.body)
       const payment = await this.initiatePaymentUC.execute(dto, orgId, userId, correlationId)
       res.status(201).json({ ...successResponse(payment.toJSON(), correlationId) })
     } catch (err) { next(err) }
@@ -55,7 +55,7 @@ export class PaymentController {
       const { userId, orgId, correlationId } = this.getAuth(req)
       const { id } = req.params
       if (!id) throw new Error('Missing id')
-      const dto = validate(confirmPaymentSchema, req.body)
+      const dto = validate<any>(confirmPaymentSchema as any, req.body)
       const payment = await this.confirmPaymentUC.execute(id, dto, orgId, userId, correlationId)
       res.json({ ...successResponse(payment.toJSON(), correlationId) })
     } catch (err) { next(err) }
@@ -122,7 +122,7 @@ export class PaymentController {
   listPayments = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { orgId, correlationId } = this.getAuth(req)
-      const dto = validate(paymentSearchSchema, req.query as Record<string, string>)
+      const dto = validate<any>(paymentSearchSchema as any, req.query as Record<string, string>)
       const result = await this.paymentRepo.findByOrganization({
         organizationId: orgId,
         hotelId: dto.hotelId,
@@ -141,7 +141,7 @@ export class PaymentController {
   generateInvoice = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId, orgId, correlationId } = this.getAuth(req)
-      const dto = validate(createInvoiceSchema, req.body)
+      const dto = validate<any>(createInvoiceSchema as any, req.body)
       const invoice = await this.generateInvoiceUC.execute(dto, orgId, userId, correlationId)
       res.status(201).json({ ...successResponse(invoice.toJSON(), correlationId) })
     } catch (err) { next(err) }

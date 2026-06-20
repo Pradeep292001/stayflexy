@@ -2,12 +2,12 @@ import { CancelBooking } from '../../application/use-cases/CancelBooking'
 import { Booking } from '../../domain/entities/Booking'
 import { BookingRoom } from '../../domain/entities/BookingRoom'
 import { BookingGuest } from '../../domain/entities/BookingGuest'
-import { NotFoundError, ForbiddenError, BadRequestError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError, BadRequestError } from '@smartflexi/shared-errors'
 import type { IBookingRepository, FullBooking } from '../../domain/repositories/IBookingRepository'
 import type { IInventoryRepository } from '../../domain/repositories/IInventoryRepository'
 import type { BookingCache } from '../../infrastructure/cache/BookingCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────
 

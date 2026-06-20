@@ -1,7 +1,7 @@
 global:
   resolve_timeout: 5m
-  smtp_from: 'alerts@stayflexi.com'
-  smtp_smarthost: 'smtp.stayflexi.com:587'
+  smtp_from: 'alerts@smartflexi.com'
+  smtp_smarthost: 'smtp.smartflexi.com:587'
   smtp_require_tls: true
 
 templates:

@@ -27,7 +27,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
       setActiveWorkspaceId: (id) => set({ activeWorkspaceId: id }),
     }),
     {
-      name: "stayflexi-workspace-storage",
+      name: "smartflexi-workspace-storage",
       storage: createJSONStorage(() => localStorage),
     }
   )

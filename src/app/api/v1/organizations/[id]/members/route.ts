@@ -1,5 +1,5 @@
 import { type NextRequest } from "next/server";
-import { successResponse } from "@utils/apiResponse";
+import { successResponse, paginatedResponse } from "@utils/apiResponse";
 import { handleRouteError } from "@middleware/errorHandler";
 import { withAuth } from "@modules/auth/middleware";
 import { errorResponse } from "@utils/apiResponse";
@@ -31,7 +31,7 @@ export const GET = withAuth(async (req: NextRequest, { user }, routeParams: Para
     const query = memberListQuery.parse(Object.fromEntries(searchParams));
     const svc = await getOrgService();
     const result = await svc.getMembers(id, query);
-    return successResponse(result);
+    return paginatedResponse(result.data, result.meta as any);
   } catch (error) {
     return handleRouteError(error);
   }

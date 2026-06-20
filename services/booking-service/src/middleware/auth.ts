@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express'
-import { UnauthorizedError, ForbiddenError } from '@stayflexi/shared-errors'
-import type { AuthUser } from '@stayflexi/shared-types'
+import { UnauthorizedError, ForbiddenError } from '@smartflexi/shared-errors'
+import type { AuthUser } from '@smartflexi/shared-types'
 
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace

@@ -1,5 +1,5 @@
 import { LedgerService } from '../../ledger/LedgerService'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { PrismaClient } from '@prisma/client'
 
 const mockLogger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() } as unknown as Logger

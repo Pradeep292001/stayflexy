@@ -84,7 +84,7 @@ model OTAProvider {
 }
 
 // ─── OTAMapping ───────────────────────────────────────────────────────────────
-// Maps a Stayflexi hotel (or room type) to its external identity on an OTA.
+// Maps a Smartflexi hotel (or room type) to its external identity on an OTA.
 // Hotel-level: roomTypeId = NULL, externalRoomTypeId = NULL
 // Room-level:  roomTypeId set, externalRoomTypeId set
 // Uniqueness rules enforced at application layer:

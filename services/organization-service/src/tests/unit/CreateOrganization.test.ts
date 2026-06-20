@@ -1,10 +1,10 @@
 import { CreateOrganization } from '../../application/use-cases/CreateOrganization'
 import { Organization } from '../../domain/entities/Organization'
-import { ConflictError } from '@stayflexi/shared-errors'
+import { ConflictError } from '@smartflexi/shared-errors'
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
 import type { IMemberRepository } from '../../domain/repositories/IMemberRepository'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { Member } from '../../domain/entities/Member'
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────

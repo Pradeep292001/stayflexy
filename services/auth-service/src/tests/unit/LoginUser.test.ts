@@ -1,15 +1,15 @@
 import { LoginUser } from '../../application/use-cases/LoginUser'
 import { User } from '../../domain/entities/User'
-import { UnauthorizedError, ForbiddenError } from '@stayflexi/shared-errors'
+import { UnauthorizedError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IUserRepository } from '../../domain/repositories/IUserRepository'
 import type { TokenService } from '../../application/services/TokenService'
 import type { BruteForceProtector } from '../../application/services/BruteForceProtector'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
-import * as sharedAuth from '@stayflexi/shared-auth'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
+import * as sharedAuth from '@smartflexi/shared-auth'
 
-jest.mock('@stayflexi/shared-auth', () => ({
-  ...jest.requireActual('@stayflexi/shared-auth'),
+jest.mock('@smartflexi/shared-auth', () => ({
+  ...jest.requireActual('@smartflexi/shared-auth'),
   verifyPassword: jest.fn(),
 }))
 

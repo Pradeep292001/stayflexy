@@ -1,7 +1,7 @@
 import type { PrismaClient, Prisma } from '@prisma/client'
-import { getPrismaClient } from '@stayflexi/shared-database'
-import { fromPrismaError } from '@stayflexi/shared-errors'
-import { buildPaginationMeta } from '@stayflexi/shared-types'
+import { getPrismaClient } from '@smartflexi/shared-database'
+import { fromPrismaError } from '@smartflexi/shared-errors'
+import { buildPaginationMeta } from '@smartflexi/shared-types'
 import { Organization } from '../../domain/entities/Organization'
 import type { OrganizationProps } from '../../domain/entities/Organization'
 import type {
@@ -10,7 +10,7 @@ import type {
   UpdateOrganizationData,
   OrgFilter,
 } from '../../domain/repositories/IOrganizationRepository'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 // Raw Prisma row shape (non-null version of findUnique result)
 type PrismaOrg = Prisma.OrganizationGetPayload<Record<string, never>>

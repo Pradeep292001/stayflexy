@@ -1,36 +1,52 @@
 "use client"
 
 import React from "react"
-import PageContainer from "../../../../components/PageContainer"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@stayflexi/shared-design-system"
-import { useOrganizationStore } from "../../../../infrastructure/store/organization-store"
-import { useHotelStore } from "../../../../infrastructure/store/hotel-store"
+import Link from "next/link"
+import { useParams } from "next/navigation"
+import PageContainer from "@/components/PageContainer"
+import GuestTable from "@/components/guests/GuestTable"
+import { UserPlus, Award, Calendar, Users } from "lucide-react"
 
-export default function GuestsPage() {
-  const { activeOrganizationId } = useOrganizationStore()
-  const { activeHotelId } = useHotelStore()
+export default function GuestsRegistryPage() {
+  const params = useParams()
+  const locale = (params?.locale as string) || "en"
 
   return (
     <PageContainer
-      title="Guest Profiles"
-      description="Manage guest history, stay history, preferences, and blacklist/VIP status."
+      title="Guests CRM Registry"
+      description="Manage customer profiles, stay records, comfort preferences, and loyalty program accounts."
+      action={
+        <div className="flex gap-2">
+          {/* Loyalty page */}
+          <Link
+            href={`/${locale}/guests/loyalty`}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 shadow-sm transition-colors focus:outline-none"
+          >
+            <Award className="w-3.5 h-3.5" />
+            Loyalty Club
+          </Link>
+
+          {/* Stay History */}
+          <Link
+            href={`/${locale}/guests/history`}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 shadow-sm transition-colors focus:outline-none"
+          >
+            <Calendar className="w-3.5 h-3.5" />
+            Stays Ledger
+          </Link>
+
+          {/* Add Guest */}
+          <Link
+            href={`/${locale}/guests/create`}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white shadow-sm transition-colors focus:outline-none"
+          >
+            <UserPlus className="w-3.5 h-3.5" />
+            Add Guest
+          </Link>
+        </div>
+      }
     >
-      <Card>
-        <CardHeader>
-          <CardTitle>Guests CRM Console</CardTitle>
-          <CardDescription>Active tenant context summary</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4 text-sm">
-          <p className="text-slate-500">
-            This module stores profile records. Super Admin, Organization Admin, Hotel Manager, and Front Desk roles can access this route.
-          </p>
-          <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border space-y-2 font-mono text-xs">
-            <div>Organization ID: <span className="text-blue-500 font-bold">{activeOrganizationId || "Not Selected"}</span></div>
-            <div>Hotel Property ID: <span className="text-blue-500 font-bold">{activeHotelId || "Not Selected"}</span></div>
-            <div>Module Status: <span className="text-emerald-500 font-semibold">Active</span></div>
-          </div>
-        </CardContent>
-      </Card>
+      <GuestTable />
     </PageContainer>
   )
 }

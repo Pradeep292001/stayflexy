@@ -3,14 +3,14 @@ import {
   ForbiddenError,
   ConflictError,
   BadRequestError,
-} from '@stayflexi/shared-errors'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import { ORG_EVENTS } from '@stayflexi/shared-events'
+} from '@smartflexi/shared-errors'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import { ORG_EVENTS } from '@smartflexi/shared-events'
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
 import type { IMemberRepository } from '../../domain/repositories/IMemberRepository'
 import type { AddMemberDto } from '../dtos/organization.dto'
 import type { Member } from '../../domain/entities/Member'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class AddMember {
   constructor(

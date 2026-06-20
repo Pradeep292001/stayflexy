@@ -2,7 +2,7 @@
 
 import React from "react"
 import PageContainer from "../../../../components/PageContainer"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@stayflexi/shared-design-system"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@smartflexi/shared-design-system"
 import { useAuthStore } from "../../../../infrastructure/store/auth-store"
 
 export default function ProfilePage() {

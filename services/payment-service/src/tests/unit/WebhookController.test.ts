@@ -4,8 +4,8 @@ import { Payment } from '../../domain/entities/Payment'
 import type { IPaymentRepository } from '../../domain/repositories/IPaymentRepository'
 import type { PaymentIdempotencyStore } from '../../infrastructure/idempotency/PaymentIdempotencyStore'
 import type { PaymentCache } from '../../infrastructure/cache/PaymentCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const WEBHOOK_SECRET = 'test-webhook-secret'
 

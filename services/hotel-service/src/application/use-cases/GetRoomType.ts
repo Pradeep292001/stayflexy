@@ -1,4 +1,4 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IRoomTypeRepository } from '../../domain/repositories/IRoomTypeRepository'
 import type { RoomTypeCache } from '../services/RoomTypeCache'
 import type { RoomType } from '../../domain/entities/RoomType'

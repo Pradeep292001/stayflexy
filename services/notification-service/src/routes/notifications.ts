@@ -95,7 +95,7 @@ export function createNotificationsRouter(redis: Redis): Router {
           deliveryStatus: 'SENT',
           deliveredAt: new Date(),
           scheduledAt: body.scheduledAt ? new Date(body.scheduledAt) : null,
-          metadata: body.metadata ?? null,
+          metadata: (body.metadata as any) ?? null,
         },
       });
 

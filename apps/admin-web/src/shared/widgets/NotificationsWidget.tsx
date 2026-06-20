@@ -2,7 +2,7 @@
 
 import React from "react"
 import { useNotificationStore } from "../../infrastructure/store/notification-store"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@stayflexi/shared-design-system"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@smartflexi/shared-design-system"
 
 export default function NotificationsWidget() {
   const { notifications, markRead, markAllRead, clearAll } = useNotificationStore()

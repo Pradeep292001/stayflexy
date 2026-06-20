@@ -1,11 +1,11 @@
-import { ConflictError } from '@stayflexi/shared-errors'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import { ORG_EVENTS } from '@stayflexi/shared-events'
+import { ConflictError } from '@smartflexi/shared-errors'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import { ORG_EVENTS } from '@smartflexi/shared-events'
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
 import type { IMemberRepository } from '../../domain/repositories/IMemberRepository'
 import type { CreateOrgDto } from '../dtos/organization.dto'
 import type { Organization } from '../../domain/entities/Organization'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class CreateOrganization {
   constructor(

@@ -1,6 +1,6 @@
 import type { Payment, PaymentStatus, PaymentMethod } from '../entities/Payment'
 import type { Refund } from '../entities/Refund'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 export interface CreatePaymentData {
   organizationId: string

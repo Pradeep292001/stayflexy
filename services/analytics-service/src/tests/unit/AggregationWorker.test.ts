@@ -3,7 +3,7 @@ import type { KpiCalculator } from '../../aggregators/KpiCalculator'
 import type { IRevenueMetricRepository } from '../../domain/repositories/IRevenueMetricRepository'
 import type { AnalyticsCache } from '../../infrastructure/cache/AnalyticsCache'
 import type { PrismaClient } from '@prisma/client'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const mockLogger: Logger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() } as unknown as Logger
 

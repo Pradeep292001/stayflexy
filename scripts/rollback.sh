@@ -5,7 +5,7 @@
 #   bash scripts/rollback.sh booking-service    # rollback single service
 set -euo pipefail
 
-NAMESPACE="${KUBE_NAMESPACE:-stayflexi}"
+NAMESPACE="${KUBE_NAMESPACE:-smartflexi}"
 SERVICE="${1:-}"
 
 RESET='\033[0m'

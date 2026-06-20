@@ -1,11 +1,11 @@
 import { CreateRoomType } from '../../application/use-cases/CreateRoomType'
 import { Hotel } from '../../domain/entities/Hotel'
 import { RoomType } from '../../domain/entities/RoomType'
-import { NotFoundError, ForbiddenError, ConflictError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError, ConflictError } from '@smartflexi/shared-errors'
 import type { IHotelRepository } from '../../domain/repositories/IHotelRepository'
 import type { IRoomTypeRepository } from '../../domain/repositories/IRoomTypeRepository'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────
 

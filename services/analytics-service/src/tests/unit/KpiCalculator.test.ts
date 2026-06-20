@@ -1,5 +1,5 @@
 import { KpiCalculator } from '../../aggregators/KpiCalculator'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { PrismaClient } from '@prisma/client'
 
 const mockLogger: Logger = {

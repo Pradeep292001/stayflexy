@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { validate } from '@stayflexi/shared-validation'
-import { successResponse, buildPaginationMeta } from '@stayflexi/shared-types'
-import { UnauthorizedError } from '@stayflexi/shared-errors'
+import { validate } from '@smartflexi/shared-validation'
+import { successResponse, buildPaginationMeta } from '@smartflexi/shared-types'
+import { UnauthorizedError } from '@smartflexi/shared-errors'
 import {
   connectOtaDtoSchema,
   syncInventoryDtoSchema,

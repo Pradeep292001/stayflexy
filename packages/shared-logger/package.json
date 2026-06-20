@@ -1,5 +1,5 @@
 {
-  "name": "@stayflexi/shared-logger",
+  "name": "@smartflexi/shared-logger",
   "version": "2.0.0",
   "private": true,
   "main": "src/index.ts",

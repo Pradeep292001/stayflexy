@@ -1,8 +1,8 @@
-import { ForbiddenError, BadRequestError } from '@stayflexi/shared-errors'
+import { ForbiddenError, BadRequestError } from '@smartflexi/shared-errors'
 import type { SurgePricingController, ActiveSurge } from '../../engine/SurgePricingController'
 import type { IPricingRuleRepository } from '../../domain/repositories/IPricingRuleRepository'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import { PRICING_EVENTS } from '../../events/pricingEvents'
 
 export interface SurgePricingDto {

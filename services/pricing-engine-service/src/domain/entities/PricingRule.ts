@@ -1,4 +1,4 @@
-import type { PricingStrategy, AdjustmentType, PricingRuleStatus } from '@stayflexi/shared-database'
+import type { PricingStrategy, AdjustmentType, PricingRuleStatus } from '@smartflexi/shared-database'
 
 export interface PricingRuleProps {
   id: string

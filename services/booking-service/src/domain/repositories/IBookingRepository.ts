@@ -1,7 +1,7 @@
 import type { Booking, BookingStatus } from '../entities/Booking'
 import type { BookingRoom } from '../entities/BookingRoom'
 import type { BookingGuest } from '../entities/BookingGuest'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 
 export interface CreateBookingData {
   organizationId: string

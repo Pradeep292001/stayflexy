@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { validate } from '@stayflexi/shared-validation'
-import { successResponse, buildPaginationMeta } from '@stayflexi/shared-types'
-import { UnauthorizedError } from '@stayflexi/shared-errors'
+import { validate } from '@smartflexi/shared-validation'
+import { successResponse, buildPaginationMeta } from '@smartflexi/shared-types'
+import { UnauthorizedError } from '@smartflexi/shared-errors'
 import {
   createHotelDtoSchema,
   updateHotelDtoSchema,
@@ -114,7 +114,7 @@ export class HotelController {
   list = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { orgId, role, correlationId } = this.getAuthContext(req)
-      const dto = validate(listHotelsDtoSchema, req.query as Record<string, string | undefined>)
+      const dto = validate<any>(listHotelsDtoSchema as any, req.query as Record<string, string | undefined>)
       const result = await this.listHotelsUseCase.execute(dto, orgId, role)
       res.json({
         success: true,
@@ -169,7 +169,7 @@ export class HotelController {
       const { orgId, correlationId } = this.getAuthContext(req)
       const hotelId = req.params['hotelId']
       if (!hotelId) { next(new Error('Missing hotelId param')); return }
-      const dto = validate(listRoomTypesDtoSchema, req.query as Record<string, string | undefined>)
+      const dto = validate<any>(listRoomTypesDtoSchema as any, req.query as Record<string, string | undefined>)
       const result = await this.listRoomTypesUseCase.execute(hotelId, dto, requireOrgId(orgId))
       res.json({
         success: true,
@@ -239,7 +239,7 @@ export class HotelController {
       const { orgId, correlationId } = this.getAuthContext(req)
       const hotelId = req.params['hotelId']
       if (!hotelId) { next(new Error('Missing hotelId param')); return }
-      const dto = validate(listRoomsDtoSchema, req.query as Record<string, string | undefined>)
+      const dto = validate<any>(listRoomsDtoSchema as any, req.query as Record<string, string | undefined>)
       const result = await this.listRoomsUseCase.execute(hotelId, dto, requireOrgId(orgId))
       res.json({
         success: true,

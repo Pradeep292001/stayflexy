@@ -1,4 +1,4 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { PrismaRevenueTargetRepository } from '../../infrastructure/database/PrismaRevenueTargetRepository'
 import type { RevenueTarget } from '../../domain/entities/RevenueTarget'
 

@@ -1,11 +1,11 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
 import type { OrganizationCache } from '../services/OrganizationCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import { ORG_EVENTS } from '@stayflexi/shared-events'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import { ORG_EVENTS } from '@smartflexi/shared-events'
 import type { UpdateOrgDto } from '../dtos/organization.dto'
 import type { Organization } from '../../domain/entities/Organization'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class UpdateOrganization {
   constructor(

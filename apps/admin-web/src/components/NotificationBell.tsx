@@ -22,7 +22,7 @@ export default function NotificationBell() {
     },
     {
       id: "n-2",
-      title: "Welcome to Stayflexi",
+      title: "Welcome to Smartflexi",
       description: "Multi-tenant environment dashboard loaded.",
       timestamp: "5 mins ago",
       unread: true

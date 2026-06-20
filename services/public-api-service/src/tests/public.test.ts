@@ -54,7 +54,7 @@ describe('Public Partner API Security & Scoping', () => {
       publish: jest.fn().mockResolvedValue(undefined),
     }
 
-    const { createLogger } = require('@stayflexi/shared-logger')
+    const { createLogger } = require('@smartflexi/shared-logger')
     mockLogger = createLogger({
       serviceName: 'public-api-service-test',
       environment: 'production',
@@ -64,7 +64,7 @@ describe('Public Partner API Security & Scoping', () => {
     process.env['REQUIRE_SIGNING'] = 'true'
 
     // Require database wrapper overrides
-    require('@stayflexi/shared-database').getPrismaClient = () => mockDb
+    require('@smartflexi/shared-database').getPrismaClient = () => mockDb
 
     app = createApp(config, mockRedis, mockEventPublisher, mockLogger)
   })

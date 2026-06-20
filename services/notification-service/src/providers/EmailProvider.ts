@@ -1,4 +1,4 @@
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { INotificationProvider, NotificationRequest, NotificationResult } from './INotificationProvider'
 
 const MAX_ATTEMPTS = 3
@@ -42,7 +42,7 @@ export class EmailProvider implements INotificationProvider {
         }
 
         // Simulate SMTP transmission
-        const mockMessageId = `<${request.notificationId}.${Date.now()}@stayflexi.com>`
+        const mockMessageId = `<${request.notificationId}.${Date.now()}@smartflexi.com>`
 
         this.logger.debug(
           {

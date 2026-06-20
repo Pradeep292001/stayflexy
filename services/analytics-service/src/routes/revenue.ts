@@ -232,13 +232,15 @@ router.get('/occupancy', async (req: Request, res: Response, next: NextFunction)
       const dayStart = new Date(current);
       const dayEnd = addDays(current, 1);
 
-      const occupied = await db.booking.count({
+      const occupied = await db.bookingRoom.count({
         where: {
           hotelId: query.hotelId,
-          status: 'CHECKED_IN',
+          booking: {
+            status: 'CHECKED_IN',
+            deletedAt: null,
+          },
           checkInDate: { lte: dayEnd },
           checkOutDate: { gt: dayStart },
-          deletedAt: null,
         },
       });
 

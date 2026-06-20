@@ -15,7 +15,7 @@ export const useNavigationStore = create<NavigationState>()(
       setSidebarOpen: (isOpen) => set({ isSidebarOpen: isOpen }),
     }),
     {
-      name: "stayflexi-navigation-storage",
+      name: "smartflexi-navigation-storage",
       storage: createJSONStorage(() => sessionStorage),
     }
   )

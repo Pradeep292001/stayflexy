@@ -40,3 +40,10 @@ next-env.d.ts
 playwright-report/
 test-results/
 .playwright/
+
+# Build and package outputs
+dist/
+coverage/
+.turbo/
+.claude/
+

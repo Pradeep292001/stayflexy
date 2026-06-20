@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
 import { useAuthStore } from "../infrastructure/store/auth-store"
-import { dummyThemeStore } from "@stayflexi/shared-design-system"
+import { dummyThemeStore } from "@smartflexi/shared-design-system"
 
 interface CommandItem {
   name: string

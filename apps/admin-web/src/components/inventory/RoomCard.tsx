@@ -4,7 +4,7 @@ import { useParams } from "next/navigation"
 import { Room } from "@/infrastructure/store/room-store"
 import { useInventoryStore } from "@/infrastructure/store/inventory-store"
 import RoomStatusBadge from "./RoomStatusBadge"
-import { Card, CardContent } from "@stayflexi/shared-design-system"
+import { Card, CardContent } from "@smartflexi/shared-design-system"
 import { Bed, Info, Hammer, Ban } from "lucide-react"
 
 interface RoomCardProps {

@@ -3,7 +3,7 @@
 import React, { useState } from "react"
 import { useDashboardStore } from "../../infrastructure/store/dashboard-store"
 import { useNotificationStore } from "../../infrastructure/store/notification-store"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@stayflexi/shared-design-system"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, Button } from "@smartflexi/shared-design-system"
 
 interface HousekeepingTask {
   roomNumber: string

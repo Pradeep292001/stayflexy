@@ -1,9 +1,9 @@
-import { BadRequestError, ConflictError } from '@stayflexi/shared-errors'
+import { BadRequestError, ConflictError } from '@smartflexi/shared-errors'
 import type { IPaymentRepository } from '../../domain/repositories/IPaymentRepository'
 import type { Payment } from '../../domain/entities/Payment'
 import type { InitiatePaymentDto } from '../dtos/payment.dto'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { RedisDistributedLock } from '../../infrastructure/locking/RedisDistributedLock'
 import { randomUUID } from 'crypto'
 

@@ -1,9 +1,9 @@
-import { ConflictError } from '@stayflexi/shared-errors'
+import { ConflictError } from '@smartflexi/shared-errors'
 import type { IInvoiceRepository } from '../../domain/repositories/IInvoiceRepository'
 import type { Invoice } from '../../domain/entities/Invoice'
 import type { CreateInvoiceDto } from '../dtos/payment.dto'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class GenerateInvoice {
   constructor(

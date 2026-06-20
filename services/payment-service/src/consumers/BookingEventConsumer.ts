@@ -1,7 +1,7 @@
 import { Kafka, type Consumer, type EachMessagePayload } from 'kafkajs'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { IPaymentRepository } from '../domain/repositories/IPaymentRepository'
-import type { PaymentConfig } from '../config'
+import type { PaymentConfig } from '../config/index'
 
 interface EventEnvelope {
   eventId: string
@@ -31,7 +31,7 @@ export class BookingEventConsumer {
   static createKafka(config: PaymentConfig): Kafka {
     return new Kafka({
       clientId: 'payment-service-consumer',
-      brokers: config.KAFKA_BROKERS.split(',').map(b => b.trim()),
+      brokers: config.KAFKA_BROKERS.split(',').map((b: string) => b.trim()),
       retry: { retries: 5, initialRetryTime: 1000 },
       connectionTimeout: 5000,
     })

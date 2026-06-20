@@ -6,7 +6,7 @@ import PageContainer from "@/components/PageContainer"
 import { useRoomStore, Room } from "@/infrastructure/store/room-store"
 import { useInventoryStore } from "@/infrastructure/store/inventory-store"
 import { useNotificationStore } from "@/infrastructure/store/notification-store"
-import { Card, CardContent, Button } from "@stayflexi/shared-design-system"
+import { Card, CardContent, Button } from "@smartflexi/shared-design-system"
 
 export default function CreateRoomPage() {
   const router = useRouter()

@@ -1,11 +1,11 @@
 import express from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
-import { createRequestLogger } from '@stayflexi/shared-logger'
-import { MetricsRegistry, createHttpMetricsMiddleware, createMetricsHandler } from '@stayflexi/shared-observability'
-import { getPrismaClient } from '@stayflexi/shared-database'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
+import { createRequestLogger } from '@smartflexi/shared-logger'
+import { MetricsRegistry, createHttpMetricsMiddleware, createMetricsHandler } from '@smartflexi/shared-observability'
+import { getPrismaClient } from '@smartflexi/shared-database'
 import type Redis from 'ioredis'
 
 import { correlationMiddleware } from '../middleware/correlation'
@@ -41,7 +41,7 @@ import { PrismaHotelRepository } from '../infrastructure/database/PrismaHotelRep
 import { PrismaRoomTypeRepository } from '../infrastructure/database/PrismaRoomTypeRepository'
 import { PrismaRoomRepository } from '../infrastructure/database/PrismaRoomRepository'
 
-import type { HotelConfig } from '../config'
+import type { HotelConfig } from '../config/index'
 
 export function createApp(
   config: HotelConfig,
@@ -128,8 +128,8 @@ export function createApp(
   const registry = new MetricsRegistry()
   app.use(correlationMiddleware)
   app.use(createRequestLogger(logger))
-  app.use(createHttpMetricsMiddleware(registry) as express.RequestHandler)
-  app.get('/metrics', createMetricsHandler(registry) as express.RequestHandler)
+  app.use(createHttpMetricsMiddleware(registry) as unknown as express.RequestHandler)
+  app.get('/metrics', createMetricsHandler(registry) as unknown as express.RequestHandler)
   app.use(createRateLimiter(config.RATE_LIMIT_WINDOW_MS, config.RATE_LIMIT_MAX_REQUESTS))
 
   app.use((req, res, next) => {

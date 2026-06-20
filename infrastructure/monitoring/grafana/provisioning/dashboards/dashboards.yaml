@@ -1,13 +1,13 @@
 apiVersion: 1
 
 providers:
-  - name: Stayflexi
+  - name: Smartflexi
     orgId: 1
-    folder: Stayflexi
+    folder: Smartflexi
     type: file
     disableDeletion: true
     updateIntervalSeconds: 30
     allowUiUpdates: false
     options:
-      path: /var/lib/grafana/dashboards/stayflexi
+      path: /var/lib/grafana/dashboards/smartflexi
       foldersFromFilesStructure: true

@@ -2,7 +2,7 @@ import { randomUUID } from 'crypto'
 import type { AnalyticsCache } from '../infrastructure/cache/AnalyticsCache'
 import type { ReportAggregator } from '../aggregators/ReportAggregator'
 import type { ExportQuery } from '../application/dtos/analytics.dto'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import { DateRange } from '../domain/value-objects/DateRange'
 
 export interface ExportJob {

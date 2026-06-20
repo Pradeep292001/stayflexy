@@ -1,9 +1,9 @@
 import type { PrismaClient, Prisma } from '@prisma/client'
-import { fromPrismaError } from '@stayflexi/shared-errors'
-import { buildPaginationMeta } from '@stayflexi/shared-types'
-import type { PaginatedResult } from '@stayflexi/shared-types'
+import { fromPrismaError } from '@smartflexi/shared-errors'
+import { buildPaginationMeta } from '@smartflexi/shared-types'
+import type { PaginatedResult } from '@smartflexi/shared-types'
 import { Hotel } from '../../domain/entities/Hotel'
-import type { HotelProps, HotelStatus } from '../../domain/entities/Hotel'
+import type { HotelProps } from '../../domain/entities/Hotel'
 import type {
   IHotelRepository,
   CreateHotelData,
@@ -19,21 +19,21 @@ function mapToHotel(raw: PrismaHotel): Hotel {
     organizationId: raw.organizationId,
     name: raw.name,
     slug: raw.slug,
-    address: raw.address,
+    address: raw.addressLine1 || null,
     city: raw.city,
-    state: raw.state,
+    state: raw.state || null,
     country: raw.country,
-    postalCode: raw.postalCode,
-    phone: raw.phone,
-    email: raw.email,
-    website: raw.website,
-    starRating: raw.starRating,
-    status: raw.status as HotelProps['status'],
+    postalCode: raw.postalCode || null,
+    phone: raw.phone || null,
+    email: raw.email || null,
+    website: raw.website || null,
+    starRating: raw.starRating || null,
+    status: raw.status as any,
     timezone: raw.timezone,
     checkInTime: raw.checkInTime,
     checkOutTime: raw.checkOutTime,
-    metadata: raw.metadata as Record<string, unknown> | null,
-    createdById: raw.createdById,
+    metadata: null,
+    createdById: null,
     createdAt: raw.createdAt,
     updatedAt: raw.updatedAt,
     deletedAt: raw.deletedAt,
@@ -56,7 +56,7 @@ export class PrismaHotelRepository implements IHotelRepository {
 
   async findBySlug(slug: string): Promise<Hotel | null> {
     try {
-      const raw = await this.db.hotel.findUnique({ where: { slug } })
+      const raw = await this.db.hotel.findFirst({ where: { slug } })
       return raw ? mapToHotel(raw) : null
     } catch (err) {
       const mapped = fromPrismaError(err)
@@ -72,20 +72,20 @@ export class PrismaHotelRepository implements IHotelRepository {
           organizationId: data.organizationId,
           name: data.name,
           slug: data.slug,
-          address: data.address ?? null,
+          addressLine1: data.address ?? '',
           city: data.city,
           state: data.state ?? null,
           country: data.country,
           postalCode: data.postalCode ?? null,
-          phone: data.phone ?? null,
-          email: data.email ?? null,
+          phone: data.phone ?? '',
+          email: data.email ?? '',
           website: data.website ?? null,
-          starRating: data.starRating ?? null,
+          starRating: data.starRating ?? 3,
           timezone: data.timezone ?? 'UTC',
           checkInTime: data.checkInTime ?? '14:00',
           checkOutTime: data.checkOutTime ?? '11:00',
-          createdById: data.createdById ?? null,
-        },
+          category: 'MIDSCALE',
+        } as any,
       })
       return mapToHotel(raw)
     } catch (err) {
@@ -97,9 +97,14 @@ export class PrismaHotelRepository implements IHotelRepository {
 
   async update(id: string, data: UpdateHotelData): Promise<Hotel> {
     try {
+      const updateData: any = { ...data }
+      if (data.address !== undefined) {
+        updateData.addressLine1 = data.address ?? ''
+        delete updateData.address
+      }
       const raw = await this.db.hotel.update({
         where: { id },
-        data: data as Prisma.HotelUpdateInput,
+        data: updateData as Prisma.HotelUpdateInput,
       })
       return mapToHotel(raw)
     } catch (err) {
@@ -113,7 +118,7 @@ export class PrismaHotelRepository implements IHotelRepository {
     try {
       await this.db.hotel.update({
         where: { id },
-        data: { deletedAt: new Date(), status: 'INACTIVE' },
+        data: { deletedAt: new Date(), status: 'INACTIVE' as any },
       })
     } catch (err) {
       const mapped = fromPrismaError(err)
@@ -125,13 +130,13 @@ export class PrismaHotelRepository implements IHotelRepository {
   async findMany(filter: HotelFilter): Promise<PaginatedResult<Hotel>> {
     const skip = (filter.page - 1) * filter.limit
 
-    const where: Prisma.HotelWhereInput = {
+    const where: any = {
       deletedAt: null,
       ...(filter.organizationId !== undefined && {
         organizationId: filter.organizationId,
       }),
       ...(filter.status !== undefined && {
-        status: filter.status as HotelStatus,
+        status: filter.status,
       }),
     }
 

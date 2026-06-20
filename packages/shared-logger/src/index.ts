@@ -14,6 +14,24 @@ export function createLogger(options: LoggerOptions): Logger {
   const isDev =
     (options.environment ?? process.env['NODE_ENV'] ?? 'development') ===
     'development'
+
+  let transport = undefined
+  if (isDev) {
+    try {
+      require.resolve('pino-pretty')
+      transport = {
+        target: 'pino-pretty',
+        options: {
+          colorize: true,
+          translateTime: 'SYS:standard',
+          ignore: 'pid,hostname',
+        },
+      }
+    } catch {
+      // pino-pretty not found, fallback to default JSON logging
+    }
+  }
+
   return pino({
     name: options.serviceName,
     level: options.level ?? (isDev ? 'debug' : 'info'),
@@ -22,18 +40,7 @@ export function createLogger(options: LoggerOptions): Logger {
       env: options.environment ?? process.env['NODE_ENV'],
     },
     timestamp: pino.stdTimeFunctions.isoTime,
-    ...(isDev
-      ? {
-          transport: {
-            target: 'pino-pretty',
-            options: {
-              colorize: true,
-              translateTime: 'SYS:standard',
-              ignore: 'pid,hostname',
-            },
-          },
-        }
-      : {}),
+    ...(transport ? { transport } : {}),
   })
 }
 

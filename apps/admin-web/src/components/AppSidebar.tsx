@@ -71,7 +71,7 @@ export default function AppSidebar() {
           </div>
           {isSidebarOpen && (
             <span className="font-extrabold tracking-tight text-slate-800 dark:text-slate-100 text-sm">
-              Stayflexi <span className="text-blue-600 text-xs font-normal">PMS</span>
+              Smartflexi <span className="text-blue-600 text-xs font-normal">PMS</span>
             </span>
           )}
         </div>

@@ -1,4 +1,4 @@
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { PricingCache } from '../infrastructure/cache/PricingCache'
 
 export class PricingScheduler {

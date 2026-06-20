@@ -1,4 +1,4 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { INotificationRepository } from '../../domain/repositories/INotificationRepository'
 import type { Notification } from '../../domain/entities/Notification'
 

@@ -1,11 +1,11 @@
 import { GenerateReport } from '../../application/use-cases/GenerateReport'
 import { GetReport } from '../../application/use-cases/GetReport'
 import { AnalyticsReport } from '../../domain/entities/AnalyticsReport'
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IAnalyticsReportRepository } from '../../domain/repositories/IAnalyticsReportRepository'
 import type { ReportAggregator } from '../../aggregators/ReportAggregator'
 import type { ExportGenerator } from '../../exports/ExportGenerator'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 const mockLogger: Logger = { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() } as unknown as Logger
 

@@ -48,9 +48,9 @@ export default function ProfileDropdown() {
             {/* User Header */}
             <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-900 text-left">
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
-                {user ? `${user.firstName} ${user.lastName}` : "Stayflexi User"}
+                {user ? `${user.firstName} ${user.lastName}` : "Smartflexi User"}
               </p>
-              <p className="text-xs text-slate-400 truncate mt-0.5">{user?.email || "operator@stayflexi.com"}</p>
+              <p className="text-xs text-slate-400 truncate mt-0.5">{user?.email || "operator@smartflexi.com"}</p>
               <span className="inline-block mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">
                 {user?.role?.replace("_", " ") || "HOTEL OPERATOR"}
               </span>

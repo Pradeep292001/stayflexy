@@ -1,4 +1,4 @@
-# Service Degradation Playbook — Stayflexi v2.0.0
+# Service Degradation Playbook — Smartflexi v2.0.0
 
 > Owner: Platform Engineering / SRE  
 > Last updated: 2026-05-18  
@@ -62,7 +62,7 @@ This playbook defines how each service behaves when its dependencies fail and wh
 
 | Dependency | Failure Mode | Service Behavior | Operator Action |
 |-----------|-------------|-----------------|----------------|
-| **booking-service (down)** | Cannot fetch booking data for live queries | Returns cached aggregates from last successful computation (`stayflexi:analytics:snapshot:<org>:<period>` with 300s TTL) | Alert (P3); analytics data will be stale until booking-service recovers; acceptable degradation |
+| **booking-service (down)** | Cannot fetch booking data for live queries | Returns cached aggregates from last successful computation (`smartflexi:analytics:snapshot:<org>:<period>` with 300s TTL) | Alert (P3); analytics data will be stale until booking-service recovers; acceptable degradation |
 | **PostgreSQL read replica (down)** | Queries fail | Falls back to primary database if connection string supports read/write split | Alert; failover replica; reduce analytics query frequency to not overload primary |
 | **PostgreSQL primary (down)** | All queries fail | Analytics endpoints return 503 | P0 incident |
 | **Kafka (consumer) down** | Real-time metric updates stop | Snapshot data stale; `AggregationWorker` not updating | Alert (P2); catch up after Kafka recovery |
@@ -95,14 +95,14 @@ Feature flags are set as environment variables in the ConfigMap or as Kubernetes
 **How to set a feature flag:**
 ```bash
 # 1. Update ConfigMap
-kubectl patch configmap stayflexi-config -n stayflexi \
+kubectl patch configmap smartflexi-config -n smartflexi \
   --type=merge -p '{"data":{"BOOKING_READONLY":"true"}}'
 
 # 2. Rolling restart to pick up (or use distributed config for hot-reload)
-kubectl rollout restart deployment/booking-service -n stayflexi
+kubectl rollout restart deployment/booking-service -n smartflexi
 
 # 3. Verify flag active in pod
-kubectl exec deployment/booking-service -n stayflexi -- \
+kubectl exec deployment/booking-service -n smartflexi -- \
   sh -c 'echo $BOOKING_READONLY'
 ```
 
@@ -116,10 +116,10 @@ Reduce rate limits when the platform is under stress to protect core services:
 
 ```bash
 # Temporary: reduce to 50 req/min per IP (emergency traffic shed)
-kubectl patch configmap stayflexi-config -n stayflexi \
+kubectl patch configmap smartflexi-config -n smartflexi \
   --type=merge -p '{"data":{"RATE_LIMIT_REQUESTS_PER_MINUTE":"50","RATE_LIMIT_WINDOW_MS":"60000"}}'
 
-kubectl rollout restart deployment/api-gateway -n stayflexi
+kubectl rollout restart deployment/api-gateway -n smartflexi
 ```
 
 ### 503 Response with Retry-After Header
@@ -136,7 +136,7 @@ The gateway returns a proper `503 Service Unavailable` with `Retry-After: 60` he
 
 For extreme load, configure nginx-ingress to return 503 directly:
 ```bash
-kubectl annotate ingress stayflexi-ingress -n stayflexi \
+kubectl annotate ingress smartflexi-ingress -n smartflexi \
   nginx.ingress.kubernetes.io/server-snippet='
     location /api/v1/bookings {
       limit_req zone=booking_zone burst=10 nodelay;
@@ -171,7 +171,7 @@ Each service exposes three health endpoints:
 
 ### Actions When a Service Reports `not ready`
 
-1. Check what the service logged at shutdown time: `kubectl logs <pod> -n stayflexi --previous`
+1. Check what the service logged at shutdown time: `kubectl logs <pod> -n smartflexi --previous`
 2. Check if the dependency (PostgreSQL/Redis) is available from within the pod
 3. If the readiness failure is transient (network blip), the pod will recover automatically
 4. If persistent > 5 minutes: investigate root cause; consider rolling restart
@@ -183,7 +183,7 @@ Each service exposes three health endpoints:
 # Check all service health endpoints at once
 for svc in auth organization hotel inventory booking payment ota analytics notification workflow; do
   echo -n "$svc: "
-  kubectl exec deployment/api-gateway -n stayflexi -- \
+  kubectl exec deployment/api-gateway -n smartflexi -- \
     curl -s --max-time 3 http://${svc}-service:$(get-port $svc)/health/ready | jq -r '.status // "ERROR"'
 done
 ```

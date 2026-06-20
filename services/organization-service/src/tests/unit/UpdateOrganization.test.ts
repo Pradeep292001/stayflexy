@@ -1,10 +1,10 @@
 import { UpdateOrganization } from '../../application/use-cases/UpdateOrganization'
 import { Organization } from '../../domain/entities/Organization'
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { IOrganizationRepository } from '../../domain/repositories/IOrganizationRepository'
 import type { OrganizationCache } from '../../application/services/OrganizationCache'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 
 // ─── Fixtures ────────────────────────────────────────────────────────────────
 

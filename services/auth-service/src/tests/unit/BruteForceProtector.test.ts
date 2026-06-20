@@ -40,21 +40,21 @@ describe('BruteForceProtector', () => {
   it('isBlocked returns false when failures are below threshold', async () => {
     const redis = makeRedisMock()
     const protector = new BruteForceProtector(redis as never, 5, 900)
-    redis._store.set(`stayflexi:auth:bf:${IP}:${EMAIL}`, '4')
+    redis._store.set(`smartflexi:auth:bf:${IP}:${EMAIL}`, '4')
     expect(await protector.isBlocked(IP, EMAIL)).toBe(false)
   })
 
   it('isBlocked returns true when failures equal threshold', async () => {
     const redis = makeRedisMock()
     const protector = new BruteForceProtector(redis as never, 5, 900)
-    redis._store.set(`stayflexi:auth:bf:${IP}:${EMAIL}`, '5')
+    redis._store.set(`smartflexi:auth:bf:${IP}:${EMAIL}`, '5')
     expect(await protector.isBlocked(IP, EMAIL)).toBe(true)
   })
 
   it('isBlocked returns true when failures exceed threshold', async () => {
     const redis = makeRedisMock()
     const protector = new BruteForceProtector(redis as never, 5, 900)
-    redis._store.set(`stayflexi:auth:bf:${IP}:${EMAIL}`, '10')
+    redis._store.set(`smartflexi:auth:bf:${IP}:${EMAIL}`, '10')
     expect(await protector.isBlocked(IP, EMAIL)).toBe(true)
   })
 
@@ -73,7 +73,7 @@ describe('BruteForceProtector', () => {
   it('clearFailures removes the key', async () => {
     const redis = makeRedisMock()
     const protector = new BruteForceProtector(redis as never, 5, 900)
-    redis._store.set(`stayflexi:auth:bf:${IP}:${EMAIL}`, '3')
+    redis._store.set(`smartflexi:auth:bf:${IP}:${EMAIL}`, '3')
 
     await protector.clearFailures(IP, EMAIL)
 
@@ -92,7 +92,7 @@ describe('BruteForceProtector', () => {
     const protector = new BruteForceProtector(redis as never, 5, 900)
 
     // Inject failure with uppercase email
-    redis._store.set(`stayflexi:auth:bf:${IP}:attacker@example.com`, '5')
+    redis._store.set(`smartflexi:auth:bf:${IP}:attacker@example.com`, '5')
 
     // Check with uppercase email — should still find the key
     expect(await protector.isBlocked(IP, 'ATTACKER@EXAMPLE.COM')).toBe(true)

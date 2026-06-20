@@ -1,5 +1,5 @@
 import type { Kafka, Consumer } from 'kafkajs'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type Redis from 'ioredis'
 
 export class BookingEventConsumer {

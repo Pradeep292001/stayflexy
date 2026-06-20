@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { emailSchema, passwordSchema } from '@stayflexi/shared-validation'
+import { emailSchema, passwordSchema } from '@smartflexi/shared-validation'
 
 export const registerDtoSchema = z.object({
   email: emailSchema,

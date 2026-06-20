@@ -1,6 +1,6 @@
 import type { PrismaClient } from '@prisma/client'
 import type { NotificationType } from '@prisma/client'
-import { fromPrismaError } from '@stayflexi/shared-errors'
+import { fromPrismaError } from '@smartflexi/shared-errors'
 import { NotificationTemplate } from '../../domain/entities/NotificationTemplate'
 import type { NotificationTemplateProps } from '../../domain/entities/NotificationTemplate'
 import type {

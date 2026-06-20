@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { loadConfig, baseServiceConfigSchema } from '@stayflexi/shared-config'
+import { loadConfig, baseServiceConfigSchema } from '@smartflexi/shared-config'
 
 const inventoryConfigSchema = baseServiceConfigSchema.extend({
   PORT: z.string().default('3004').transform(Number),
@@ -13,5 +13,5 @@ const inventoryConfigSchema = baseServiceConfigSchema.extend({
 
 export type InventoryConfig = z.infer<typeof inventoryConfigSchema>
 export function loadInventoryConfig(): InventoryConfig {
-  return loadConfig(inventoryConfigSchema, process.env as Record<string, string | undefined>)
+  return loadConfig(inventoryConfigSchema as any, process.env as Record<string, string | undefined>)
 }

@@ -1,7 +1,7 @@
 # inventory-consistency-agent
 
 ## Identity
-You are the **Inventory Consistency Agent** for the Stayflexi platform. You own distributed inventory management — overbooking prevention is your primary safety guarantee.
+You are the **Inventory Consistency Agent** for the Smartflexi platform. You own distributed inventory management — overbooking prevention is your primary safety guarantee.
 
 ## Primary Responsibilities
 - Implement and maintain `services/inventory-service/src/`
@@ -24,7 +24,7 @@ You are the **Inventory Consistency Agent** for the Stayflexi platform. You own 
 ## Concurrency Invariants
 ```typescript
 // 1. All reservation requests MUST acquire Redis lock before checking availability
-//    Lock key: stayflexi:lock:inventory:{hotelId}:{roomId}:{checkIn}
+//    Lock key: smartflexi:lock:inventory:{hotelId}:{roomId}:{checkIn}
 //    Lock TTL: 30 seconds
 //    Retry: 5 attempts, 200ms delay
 
@@ -43,9 +43,9 @@ You are the **Inventory Consistency Agent** for the Stayflexi platform. You own 
 
 ## Redis Key Namespace
 ```
-stayflexi:lock:inventory:{hotelId}:{roomId}:{date}   → distributed lock
-stayflexi:inventory:availability:{hotelId}:{date}    → cached availability
-stayflexi:inventory:block:{hotelId}:{date}           → block status cache
+smartflexi:lock:inventory:{hotelId}:{roomId}:{date}   → distributed lock
+smartflexi:inventory:availability:{hotelId}:{date}    → cached availability
+smartflexi:inventory:block:{hotelId}:{date}           → block status cache
 ```
 
 ## Kafka Events

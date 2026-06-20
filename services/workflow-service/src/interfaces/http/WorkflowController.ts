@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { validate } from '@stayflexi/shared-validation'
-import { successResponse, buildPaginationMeta } from '@stayflexi/shared-types'
-import { UnauthorizedError } from '@stayflexi/shared-errors'
+import { validate } from '@smartflexi/shared-validation'
+import { successResponse, buildPaginationMeta } from '@smartflexi/shared-types'
+import { UnauthorizedError } from '@smartflexi/shared-errors'
 import {
   createWorkflowDtoSchema,
   executeWorkflowDtoSchema,
@@ -48,7 +48,10 @@ export class WorkflowController {
     try {
       const { orgId, correlationId } = this.getAuth(req)
       const dto = validate(createWorkflowDtoSchema, req.body)
-      const result = await this.createWorkflowUC.execute(dto, orgId, correlationId)
+      const result = await this.createWorkflowUC.execute({
+        ...dto,
+        context: dto.context ?? {},
+      }, orgId, correlationId)
       res.status(202).json(successResponse(result, correlationId))
     } catch (err) {
       next(err)
@@ -64,7 +67,10 @@ export class WorkflowController {
     try {
       const { orgId, correlationId } = this.getAuth(req)
       const dto = validate(executeWorkflowDtoSchema, req.body)
-      const result = await this.executeWorkflowUC.execute(dto, orgId, correlationId)
+      const result = await this.executeWorkflowUC.execute({
+        ...dto,
+        context: dto.context ?? {},
+      }, orgId, correlationId)
       res.status(202).json(successResponse(result, correlationId))
     } catch (err) {
       next(err)
@@ -106,7 +112,7 @@ export class WorkflowController {
   ): Promise<void> => {
     try {
       const { orgId, correlationId } = this.getAuth(req)
-      const query = validate(listWorkflowsQuerySchema, req.query)
+      const query = validate(listWorkflowsQuerySchema as any, req.query) as any
       const result = await this.listWorkflowsUC.execute(orgId, {
         hotelId: query.hotelId,
         executionStatus: query.executionStatus,

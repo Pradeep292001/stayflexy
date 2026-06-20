@@ -1,8 +1,8 @@
 import type { Request, Response, NextFunction } from 'express'
 import { z } from 'zod'
-import { validate } from '@stayflexi/shared-validation'
-import { successResponse, buildPaginationMeta } from '@stayflexi/shared-types'
-import { UnauthorizedError, ForbiddenError } from '@stayflexi/shared-errors'
+import { validate } from '@smartflexi/shared-validation'
+import { successResponse, buildPaginationMeta } from '@smartflexi/shared-types'
+import { UnauthorizedError, ForbiddenError } from '@smartflexi/shared-errors'
 import {
   createOrgDtoSchema,
   updateOrgDtoSchema,
@@ -197,8 +197,8 @@ export class OrganizationController {
   list = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId, role, correlationId } = this.getAuthContext(req)
-      const dto = validate(
-        listOrgsDtoSchema,
+      const dto = validate<any>(
+        listOrgsDtoSchema as any,
         req.query as Record<string, string | undefined>
       )
       const result = await this.listOrgsUseCase.execute(dto, userId, role)

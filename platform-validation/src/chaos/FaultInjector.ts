@@ -1,6 +1,6 @@
 export interface FaultConfig {
   errorRate: number // 0.0–1.0
-  latencyMs: number
+  latencyMs?: number
   errorMessage?: string
 }
 
@@ -23,7 +23,7 @@ export class FaultInjector {
     const fault = this.faults.get(resource)
     if (!fault) return fn()
 
-    if (fault.latencyMs > 0) {
+    if (fault.latencyMs && fault.latencyMs > 0) {
       await new Promise(resolve => setTimeout(resolve, fault.latencyMs))
     }
 

@@ -8,7 +8,7 @@ import RoomSelector from "@/components/bookings/RoomSelector"
 import BookingSummary from "@/components/bookings/BookingSummary"
 import { useBookingStore, Booking } from "@/infrastructure/store/booking-store"
 import { useNotificationStore } from "@/infrastructure/store/notification-store"
-import { Card, CardContent, Button } from "@stayflexi/shared-design-system"
+import { Card, CardContent, Button } from "@smartflexi/shared-design-system"
 
 export default function WalkInPage() {
   const router = useRouter()

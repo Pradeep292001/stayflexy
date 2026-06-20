@@ -1,4 +1,4 @@
-import { getPrismaClient } from '@stayflexi/shared-database'
+import { getPrismaClient } from '@smartflexi/shared-database'
 import type { PrismaClient } from '@prisma/client'
 import type { IInventoryRepository, InventoryAvailability } from '../../domain/repositories/IInventoryRepository'
 
@@ -15,10 +15,10 @@ export class PrismaInventoryRepository implements IInventoryRepository {
     for (const date of dates) {
       const inv = await this.db.inventory.findUnique({
         where: { roomTypeId_inventoryDate: { roomTypeId, inventoryDate: date } },
-        select: { totalRooms: true, reservedCount: true, blockedCount: true },
+        select: { totalInventory: true, reservedInventory: true, blockedInventory: true },
       })
       if (!inv) return false
-      const available = inv.totalRooms - inv.reservedCount - inv.blockedCount
+      const available = inv.totalInventory - inv.reservedInventory - inv.blockedInventory
       if (available < unitsNeeded) return false
     }
     return true
@@ -49,10 +49,10 @@ export class PrismaInventoryRepository implements IInventoryRepository {
       return {
         roomTypeId,
         inventoryDate: r.inventoryDate,
-        totalInventory: r.totalRooms,
-        reservedInventory: r.reservedCount,
-        blockedInventory: r.blockedCount,
-        availableInventory: r.totalRooms - r.reservedCount - r.blockedCount,
+        totalInventory: r.totalInventory,
+        reservedInventory: r.reservedInventory,
+        blockedInventory: r.blockedInventory,
+        availableInventory: r.totalInventory - r.reservedInventory - r.blockedInventory,
       }
     })
   }
@@ -73,11 +73,11 @@ export class PrismaInventoryRepository implements IInventoryRepository {
           hotelId,
           organizationId,
           inventoryDate: date,
-          totalRooms: 1,
-          reservedCount: 1,
-          blockedCount: 0,
+          totalInventory: 1,
+          reservedInventory: 1,
+          blockedInventory: 0,
         },
-        update: { reservedCount: { increment: 1 } },
+        update: { reservedInventory: { increment: 1 } },
       })
     }
   }
@@ -94,9 +94,9 @@ export class PrismaInventoryRepository implements IInventoryRepository {
           where: {
             roomTypeId,
             inventoryDate: date,
-            reservedCount: { gt: 0 },
+            reservedInventory: { gt: 0 },
           },
-          data: { reservedCount: { decrement: 1 } },
+          data: { reservedInventory: { decrement: 1 } },
         })
         .catch(() => undefined)
     }

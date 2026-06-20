@@ -1,11 +1,11 @@
 import express from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
-import { createRequestLogger } from '@stayflexi/shared-logger'
-import { MetricsRegistry, createHttpMetricsMiddleware, createMetricsHandler } from '@stayflexi/shared-observability'
-import { getPrismaClient } from '@stayflexi/shared-database'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
+import { createRequestLogger } from '@smartflexi/shared-logger'
+import { MetricsRegistry, createHttpMetricsMiddleware, createMetricsHandler } from '@smartflexi/shared-observability'
+import { getPrismaClient } from '@smartflexi/shared-database'
 import type Redis from 'ioredis'
 
 import { correlationMiddleware } from '../middleware/correlation'
@@ -32,7 +32,7 @@ import { OrganizationCache } from '../application/services/OrganizationCache'
 import { PrismaOrganizationRepository } from '../infrastructure/database/PrismaOrganizationRepository'
 import { PrismaMemberRepository } from '../infrastructure/database/PrismaMemberRepository'
 
-import type { OrgConfig } from '../config'
+import type { OrgConfig } from '../config/index'
 
 export function createApp(
   config: OrgConfig,
@@ -103,8 +103,8 @@ export function createApp(
   const registry = new MetricsRegistry()
   app.use(correlationMiddleware)
   app.use(createRequestLogger(logger))
-  app.use(createHttpMetricsMiddleware(registry) as express.RequestHandler)
-  app.get('/metrics', createMetricsHandler(registry) as express.RequestHandler)
+  app.use(createHttpMetricsMiddleware(registry) as unknown as express.RequestHandler)
+  app.get('/metrics', createMetricsHandler(registry) as unknown as express.RequestHandler)
   app.use(createRateLimiter(15 * 60 * 1000, 200))
 
   app.use((req, res, next) => {

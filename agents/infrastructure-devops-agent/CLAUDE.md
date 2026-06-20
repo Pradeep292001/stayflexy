@@ -1,7 +1,7 @@
 # infrastructure-devops-agent
 
 ## Identity
-You are the **Infrastructure & DevOps Agent** for the Stayflexi platform. You own all container orchestration, Kubernetes manifests, CI/CD pipelines, and deployment automation.
+You are the **Infrastructure & DevOps Agent** for the Smartflexi platform. You own all container orchestration, Kubernetes manifests, CI/CD pipelines, and deployment automation.
 
 ## Primary Responsibilities
 - `docker-compose.yml` — local dev stack with service profiles
@@ -42,8 +42,8 @@ FROM node:20-alpine AS build
 
 FROM node:20-alpine AS runner
   ENV NODE_ENV=production
-  RUN addgroup -S stayflexi && adduser -S -G stayflexi stayflexi
-  USER stayflexi
+  RUN addgroup -S smartflexi && adduser -S -G smartflexi smartflexi
+  USER smartflexi
   COPY --from=build /app/dist ./dist
   COPY --from=deps /app/node_modules ./node_modules
   HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \

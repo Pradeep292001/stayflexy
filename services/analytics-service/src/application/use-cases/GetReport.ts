@@ -1,7 +1,7 @@
-import { NotFoundError, ForbiddenError } from '@stayflexi/shared-errors'
+import { NotFoundError, ForbiddenError } from '@smartflexi/shared-errors'
 import type { AnalyticsReport } from '../../domain/entities/AnalyticsReport'
 import type { IAnalyticsReportRepository } from '../../domain/repositories/IAnalyticsReportRepository'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class GetReport {
   constructor(

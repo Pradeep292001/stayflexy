@@ -1,4 +1,4 @@
-import { getPrismaClient, Prisma } from '@stayflexi/shared-database'
+import { getPrismaClient, Prisma } from '@smartflexi/shared-database'
 import type { PrismaClient } from '@prisma/client'
 import { LedgerEntry } from '../../domain/entities/LedgerEntry'
 import type { LedgerEntryType, LedgerCategory } from '../../domain/entities/LedgerEntry'

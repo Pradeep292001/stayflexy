@@ -178,7 +178,8 @@ describe('AI/ML Intelligence Platform - Validation Suite', () => {
 
       const getForecastData = async (hotelId: string) => {
         try {
-          return await mockRedisGet(`forecast:${hotelId}`)
+          const cached = await mockRedisGet(`forecast:${hotelId}`)
+          return JSON.parse(cached) as { id: string; projectedOccupancy: number; }[]
         } catch (err) {
           // Fallback to database
           return await mockDbGet(hotelId)

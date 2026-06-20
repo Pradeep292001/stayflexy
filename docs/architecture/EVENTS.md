@@ -18,12 +18,12 @@ interface DomainEvent<T extends Record<string, unknown>> {
 }
 ```
 
-Stream key: `stayflexi:events:{eventType}`
+Stream key: `smartflexi:events:{eventType}`
 
 Published via:
 ```typescript
 redis.xadd(
-  `stayflexi:events:${eventType}`,
+  `smartflexi:events:${eventType}`,
   '*',                              // auto-generate stream ID
   'eventId',       eventId,
   'eventType',     eventType,
@@ -46,7 +46,7 @@ redis.xadd(
 |-----------------|-----------------------------------------|
 | Publisher       | booking-service                         |
 | Consumers       | inventory-service, notification-service, analytics-service, workflow-service |
-| Stream          | `stayflexi:events:booking.created`      |
+| Stream          | `smartflexi:events:booking.created`      |
 
 Payload:
 ```json
@@ -71,7 +71,7 @@ Payload:
 |-----------------|-----------------------------------------|
 | Publisher       | booking-service                         |
 | Consumers       | inventory-service, notification-service, payment-service |
-| Stream          | `stayflexi:events:booking.cancelled`    |
+| Stream          | `smartflexi:events:booking.cancelled`    |
 
 Payload:
 ```json
@@ -93,7 +93,7 @@ Payload:
 |-----------------|------------------------------------------|
 | Publisher       | booking-service                          |
 | Consumers       | notification-service, workflow-service   |
-| Stream          | `stayflexi:events:booking.checked_in`    |
+| Stream          | `smartflexi:events:booking.checked_in`    |
 
 Payload:
 ```json
@@ -113,7 +113,7 @@ Payload:
 |-----------------|-------------------------------------------|
 | Publisher       | booking-service                           |
 | Consumers       | inventory-service, analytics-service      |
-| Stream          | `stayflexi:events:booking.checked_out`    |
+| Stream          | `smartflexi:events:booking.checked_out`    |
 
 Payload:
 ```json
@@ -134,7 +134,7 @@ Payload:
 |-----------------|------------------------------------------|
 | Publisher       | payment-service                          |
 | Consumers       | booking-service, notification-service, analytics-service |
-| Stream          | `stayflexi:events:payment.completed`     |
+| Stream          | `smartflexi:events:payment.completed`     |
 
 Payload:
 ```json
@@ -157,7 +157,7 @@ Payload:
 |-----------------|----------------------------------------|
 | Publisher       | payment-service                        |
 | Consumers       | notification-service, workflow-service |
-| Stream          | `stayflexi:events:payment.failed`      |
+| Stream          | `smartflexi:events:payment.failed`      |
 
 Payload:
 ```json
@@ -179,7 +179,7 @@ Payload:
 |-----------------|----------------------------------------|
 | Publisher       | payment-service                        |
 | Consumers       | notification-service, analytics-service |
-| Stream          | `stayflexi:events:payment.refunded`    |
+| Stream          | `smartflexi:events:payment.refunded`    |
 
 Payload:
 ```json
@@ -201,7 +201,7 @@ Payload:
 |-----------------|-------------------------------------------|
 | Publisher       | ota-service                               |
 | Consumers       | analytics-service, workflow-service       |
-| Stream          | `stayflexi:events:ota.sync.completed`     |
+| Stream          | `smartflexi:events:ota.sync.completed`     |
 
 Payload:
 ```json
@@ -224,7 +224,7 @@ Payload:
 |-----------------|---------------------------------------|
 | Publisher       | ota-service                           |
 | Consumers       | workflow-service, notification-service |
-| Stream          | `stayflexi:events:ota.sync.failed`    |
+| Stream          | `smartflexi:events:ota.sync.failed`    |
 
 Payload:
 ```json
@@ -246,7 +246,7 @@ Payload:
 |-----------------|----------------------------------------|
 | Publisher       | notification-service                   |
 | Consumers       | analytics-service (metrics only)       |
-| Stream          | `stayflexi:events:notification.sent`   |
+| Stream          | `smartflexi:events:notification.sent`   |
 
 Payload:
 ```json
@@ -267,7 +267,7 @@ Payload:
 |-----------------|-----------------------------------------|
 | Publisher       | workflow-service                        |
 | Consumers       | analytics-service                       |
-| Stream          | `stayflexi:events:workflow.executed`    |
+| Stream          | `smartflexi:events:workflow.executed`    |
 
 Payload:
 ```json
@@ -289,7 +289,7 @@ Payload:
 |-----------------|------------------------------------------|
 | Publisher       | inventory-service                        |
 | Consumers       | ota-service (availability push)          |
-| Stream          | `stayflexi:events:inventory.reserved`    |
+| Stream          | `smartflexi:events:inventory.reserved`    |
 
 Payload:
 ```json
@@ -311,7 +311,7 @@ Payload:
 |-----------------|------------------------------------------|
 | Publisher       | inventory-service                        |
 | Consumers       | ota-service (availability push)          |
-| Stream          | `stayflexi:events:inventory.released`    |
+| Stream          | `smartflexi:events:inventory.released`    |
 
 Payload:
 ```json
@@ -426,14 +426,14 @@ Consumers use named consumer groups to ensure each event is processed exactly on
 
 ```bash
 # Create group (idempotent)
-XGROUP CREATE stayflexi:events:booking.created notification-service $ MKSTREAM
+XGROUP CREATE smartflexi:events:booking.created notification-service $ MKSTREAM
 
 # Consume
 XREADGROUP GROUP notification-service consumer-1 COUNT 10 BLOCK 2000
-  STREAMS stayflexi:events:booking.created >
+  STREAMS smartflexi:events:booking.created >
 
 # Acknowledge after successful processing
-XACK stayflexi:events:booking.created notification-service <stream-id>
+XACK smartflexi:events:booking.created notification-service <stream-id>
 ```
 
 Multiple services consuming the same stream each have their own consumer group, so
@@ -458,13 +458,13 @@ than creating a duplicate.
 
 Failed events (after `maxRetries` attempts) are moved to a dead-letter stream:
 
-Stream: `stayflexi:events:dlq`
+Stream: `smartflexi:events:dlq`
 
 The DLQ entry preserves the original event plus failure metadata:
 
 ```json
 {
-  "originalStream": "stayflexi:events:booking.created",
+  "originalStream": "smartflexi:events:booking.created",
   "originalId": "<stream-id>",
   "originalEvent": { "...original fields..." },
   "failureReason": "string",
@@ -474,7 +474,7 @@ The DLQ entry preserves the original event plus failure metadata:
 }
 ```
 
-A dedicated `dlq-monitor` process reads from `stayflexi:events:dlq` and:
+A dedicated `dlq-monitor` process reads from `smartflexi:events:dlq` and:
 1. Alerts on-call via PagerDuty
 2. Stores a `BackgroundJob` record with `jobStatus: DEAD_LETTER` for audit
 3. Provides a manual replay UI in the admin dashboard

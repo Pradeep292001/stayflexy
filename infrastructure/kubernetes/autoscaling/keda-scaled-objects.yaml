@@ -8,7 +8,7 @@ apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
   name: workflow-service-kafka-scaler
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   scaleTargetRef:
     name: workflow-service
@@ -19,7 +19,7 @@ spec:
   triggers:
     - type: kafka
       metadata:
-        bootstrapServers: kafka-0.kafka.stayflexi:9092,kafka-1.kafka.stayflexi:9092,kafka-2.kafka.stayflexi:9092
+        bootstrapServers: kafka-0.kafka.smartflexi:9092,kafka-1.kafka.smartflexi:9092,kafka-2.kafka.smartflexi:9092
         consumerGroup: workflow-service-consumer
         topic: booking.events
         lagThreshold: "500"
@@ -32,7 +32,7 @@ apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
   name: notification-service-kafka-scaler
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   scaleTargetRef:
     name: notification-service
@@ -43,7 +43,7 @@ spec:
   triggers:
     - type: kafka
       metadata:
-        bootstrapServers: kafka-0.kafka.stayflexi:9092,kafka-1.kafka.stayflexi:9092,kafka-2.kafka.stayflexi:9092
+        bootstrapServers: kafka-0.kafka.smartflexi:9092,kafka-1.kafka.smartflexi:9092,kafka-2.kafka.smartflexi:9092
         consumerGroup: notification-service-booking-consumer
         topic: booking.events
         lagThreshold: "200"
@@ -57,7 +57,7 @@ apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
   name: booking-service-cpu-scaler
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   scaleTargetRef:
     name: booking-service
@@ -78,7 +78,7 @@ apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
   name: analytics-service-cron-scaler
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   scaleTargetRef:
     name: analytics-service

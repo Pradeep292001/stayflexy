@@ -1,7 +1,7 @@
-import { BadRequestError } from '@stayflexi/shared-errors'
+import { BadRequestError } from '@smartflexi/shared-errors'
 import type { IPricingRuleRepository } from '../../domain/repositories/IPricingRuleRepository'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { PricingRule } from '../../domain/entities/PricingRule'
 import { PRICING_EVENTS } from '../../events/pricingEvents'
 

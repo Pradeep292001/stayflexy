@@ -1,12 +1,12 @@
-import { ConflictError, ValidationError } from '@stayflexi/shared-errors'
-import { hashPassword, validatePasswordStrength } from '@stayflexi/shared-auth'
-import { AUTH_EVENTS } from '@stayflexi/shared-events'
-import type { IEventPublisher } from '@stayflexi/shared-events'
-import type { Logger } from '@stayflexi/shared-logger'
+import { ConflictError, ValidationError } from '@smartflexi/shared-errors'
+import { hashPassword, validatePasswordStrength } from '@smartflexi/shared-auth'
+import { AUTH_EVENTS } from '@smartflexi/shared-events'
+import type { IEventPublisher } from '@smartflexi/shared-events'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { IUserRepository } from '../../domain/repositories/IUserRepository'
 import type { RegisterDto } from '../dtos/auth.dto'
 import type { TokenService } from '../services/TokenService'
-import type { TokenPair } from '@stayflexi/shared-auth'
+import type { TokenPair } from '@smartflexi/shared-auth'
 
 export class RegisterUser {
   constructor(

@@ -76,7 +76,7 @@ router.post('/', async (req: Request, res: Response, next: NextFunction): Promis
         providerId: body.providerId,
         externalHotelId: body.externalHotelId,
         externalRoomTypeId: body.externalRoomTypeId,
-        metadata: body.metadata ?? undefined,
+        metadata: (body.metadata as any) ?? undefined,
       },
       include: { provider: true },
     });
@@ -125,7 +125,7 @@ router.put('/:id', async (req: Request, res: Response, next: NextFunction): Prom
         ...(body.externalHotelId !== undefined && { externalHotelId: body.externalHotelId }),
         ...(body.externalRoomTypeId !== undefined && { externalRoomTypeId: body.externalRoomTypeId }),
         ...(body.isActive !== undefined && { isActive: body.isActive }),
-        ...(body.metadata !== undefined && { metadata: body.metadata }),
+        ...(body.metadata !== undefined && { metadata: body.metadata as any }),
       },
       include: { provider: true },
     });

@@ -2,7 +2,7 @@ import type { PrismaClient } from '@prisma/client'
 import type { IRevenueMetricRepository } from '../domain/repositories/IRevenueMetricRepository'
 import type { KpiCalculator } from '../aggregators/KpiCalculator'
 import type { AnalyticsCache } from '../infrastructure/cache/AnalyticsCache'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class AggregationWorker {
   private timer: ReturnType<typeof setInterval> | null = null

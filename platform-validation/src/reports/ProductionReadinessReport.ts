@@ -49,7 +49,7 @@ export function generateReadinessReport(
 
   return {
     generatedAt: new Date().toISOString(),
-    platform: 'Stayflexi',
+    platform: 'Smartflexi',
     version: '2.0.0',
     suites: builtSuites,
     overallPassed,
@@ -65,7 +65,7 @@ export function generateReadinessReport(
 export function formatReport(report: ReadinessReport): string {
   const lines: string[] = [
     '═══════════════════════════════════════════════════════════════',
-    `  STAYFLEXI PLATFORM VALIDATION REPORT`,
+    `  SMARTFLEXI PLATFORM VALIDATION REPORT`,
     `  Generated: ${report.generatedAt}`,
     `  Version: ${report.version}`,
     '═══════════════════════════════════════════════════════════════',

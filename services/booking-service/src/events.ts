@@ -49,7 +49,7 @@ export class EventPublisher {
   }
 
   async publishBookingCreated(payload: BookingEventPayload): Promise<void> {
-    await this.publish('stayflexi:events:booking.created', {
+    await this.publish('smartflexi:events:booking.created', {
       event: 'booking.created',
       bookingId: payload.bookingId,
       bookingNumber: payload.bookingNumber,
@@ -61,7 +61,7 @@ export class EventPublisher {
   }
 
   async publishBookingCancelled(payload: BookingEventPayload & { cancellationReason?: string }): Promise<void> {
-    await this.publish('stayflexi:events:booking.cancelled', {
+    await this.publish('smartflexi:events:booking.cancelled', {
       event: 'booking.cancelled',
       bookingId: payload.bookingId,
       bookingNumber: payload.bookingNumber,
@@ -74,7 +74,7 @@ export class EventPublisher {
   }
 
   async publishBookingCheckedIn(payload: BookingEventPayload): Promise<void> {
-    await this.publish('stayflexi:events:booking.checked_in', {
+    await this.publish('smartflexi:events:booking.checked_in', {
       event: 'booking.checked_in',
       bookingId: payload.bookingId,
       bookingNumber: payload.bookingNumber,
@@ -86,7 +86,7 @@ export class EventPublisher {
   }
 
   async publishBookingCheckedOut(payload: BookingEventPayload): Promise<void> {
-    await this.publish('stayflexi:events:booking.checked_out', {
+    await this.publish('smartflexi:events:booking.checked_out', {
       event: 'booking.checked_out',
       bookingId: payload.bookingId,
       bookingNumber: payload.bookingNumber,
@@ -98,7 +98,7 @@ export class EventPublisher {
   }
 
   async publishInventoryReserved(payload: InventoryEventPayload): Promise<void> {
-    await this.publish('stayflexi:events:inventory.reserved', {
+    await this.publish('smartflexi:events:inventory.reserved', {
       event: 'inventory.reserved',
       hotelId: payload.hotelId,
       roomTypeId: payload.roomTypeId,
@@ -111,7 +111,7 @@ export class EventPublisher {
   }
 
   async publishInventoryReleased(payload: InventoryEventPayload): Promise<void> {
-    await this.publish('stayflexi:events:inventory.released', {
+    await this.publish('smartflexi:events:inventory.released', {
       event: 'inventory.released',
       hotelId: payload.hotelId,
       roomTypeId: payload.roomTypeId,

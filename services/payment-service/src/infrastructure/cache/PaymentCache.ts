@@ -5,8 +5,8 @@ import type { PaymentProps } from '../../domain/entities/Payment'
 import type { InvoiceProps } from '../../domain/entities/Invoice'
 
 export class PaymentCache {
-  private readonly PAYMENT_PREFIX = 'stayflexi:payment:cache'
-  private readonly INVOICE_PREFIX = 'stayflexi:invoice:cache'
+  private readonly PAYMENT_PREFIX = 'smartflexi:payment:cache'
+  private readonly INVOICE_PREFIX = 'smartflexi:invoice:cache'
 
   constructor(
     private readonly redis: Redis,

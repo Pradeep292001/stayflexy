@@ -43,7 +43,7 @@ describe('SessionCache', () => {
 
       expect(result).toEqual(user)
       expect(redis.setex).toHaveBeenCalledWith(
-        'stayflexi:auth:session:user-1',
+        'smartflexi:auth:session:user-1',
         900,
         JSON.stringify(user),
       )
@@ -57,7 +57,7 @@ describe('SessionCache', () => {
 
     it('returns null and does not throw when stored value is malformed JSON', async () => {
       const redis = makeRedisMock()
-      redis._store.set('stayflexi:auth:session:user-1', 'NOT_JSON')
+      redis._store.set('smartflexi:auth:session:user-1', 'NOT_JSON')
       const cache = new SessionCache(redis as never)
       expect(await cache.getSession('user-1')).toBeNull()
     })
@@ -101,7 +101,7 @@ describe('SessionCache', () => {
       await cache.blacklistToken('jti-xyz', 300)
 
       expect(redis.setex).toHaveBeenCalledWith(
-        'stayflexi:auth:blacklist:jti-xyz',
+        'smartflexi:auth:blacklist:jti-xyz',
         300,
         '1',
       )

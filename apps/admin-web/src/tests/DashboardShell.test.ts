@@ -18,9 +18,9 @@ describe("Dashboard Shell & Role-Based Navigation System Tests", () => {
       const auth = useAuthStore.getState()
       const devUser: User = {
         id: "u-dev",
-        email: "manager@stayflexi.com",
+        email: "manager@smartflexi.com",
         role: "HOTEL_MANAGER",
-        firstName: "Stayflexi",
+        firstName: "Smartflexi",
         lastName: "Manager"
       }
 
@@ -36,9 +36,9 @@ describe("Dashboard Shell & Role-Based Navigation System Tests", () => {
       const auth = useAuthStore.getState()
       auth.setAuth("acc-123", "ref-123", {
         id: "u-dev",
-        email: "manager@stayflexi.com",
+        email: "manager@smartflexi.com",
         role: "HOTEL_MANAGER",
-        firstName: "Stayflexi",
+        firstName: "Smartflexi",
         lastName: "Manager"
       })
 

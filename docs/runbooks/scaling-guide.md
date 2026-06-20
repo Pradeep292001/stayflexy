@@ -1,4 +1,4 @@
-# Operational Scaling Guide — Stayflexi v2.0.0
+# Operational Scaling Guide — Smartflexi v2.0.0
 
 > Owner: Platform Engineering  
 > Last updated: 2026-05-18  
@@ -12,15 +12,15 @@
 
 ```bash
 # Scale a specific service
-kubectl scale deployment booking-service -n stayflexi --replicas=6
+kubectl scale deployment booking-service -n smartflexi --replicas=6
 
 # Scale multiple services simultaneously (pre-event scale-up)
 kubectl scale deployment booking-service inventory-service payment-service \
-  -n stayflexi --replicas=6
+  -n smartflexi --replicas=6
 
 # Verify scale-out completed
-kubectl rollout status deployment/booking-service -n stayflexi --timeout=5m
-kubectl get pods -n stayflexi -l app=booking-service
+kubectl rollout status deployment/booking-service -n smartflexi --timeout=5m
+kubectl get pods -n smartflexi -l app=booking-service
 ```
 
 ### HPA Configuration
@@ -33,7 +33,7 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: booking-service-hpa
-  namespace: stayflexi
+  namespace: smartflexi
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
@@ -103,7 +103,7 @@ spec:
 
 ```bash
 # Temporarily increase booking-service memory limit
-kubectl patch deployment booking-service -n stayflexi --type=json \
+kubectl patch deployment booking-service -n smartflexi --type=json \
   -p='[{
     "op": "replace",
     "path": "/spec/template/spec/containers/0/resources/limits/memory",
@@ -111,7 +111,7 @@ kubectl patch deployment booking-service -n stayflexi --type=json \
   }]'
 
 # Verify the change
-kubectl describe deployment booking-service -n stayflexi | grep -A4 "Limits:"
+kubectl describe deployment booking-service -n smartflexi | grep -A4 "Limits:"
 ```
 
 **Current resource allocations** (from `infrastructure/kubernetes/services/booking-service/deployment.yaml`):
@@ -160,17 +160,17 @@ pg_basebackup -h postgres-primary -U replicator -D /var/lib/postgresql/data \
 psql -h postgres-primary -U postgres -c "SELECT client_addr, state, write_lag FROM pg_stat_replication;"
 
 # 3. Update services to use replica for read-only queries
-kubectl create secret generic stayflexi-db-replica-secret \
-  --from-literal=DATABASE_REPLICA_URL=postgresql://stayflexi_app:<pass>@postgres-replica:5432/stayflexi \
-  -n stayflexi
-kubectl rollout restart deployment/analytics-service -n stayflexi
+kubectl create secret generic smartflexi-db-replica-secret \
+  --from-literal=DATABASE_REPLICA_URL=postgresql://smartflexi_app:<pass>@postgres-replica:5432/smartflexi \
+  -n smartflexi
+kubectl rollout restart deployment/analytics-service -n smartflexi
 ```
 
 ### Promoting Replica to Primary
 
 ```bash
 # With Patroni (recommended for automated failover):
-patronictl -c /etc/patroni/patroni.yml failover stayflexi \
+patronictl -c /etc/patroni/patroni.yml failover smartflexi \
   --master postgres-primary \
   --candidate postgres-replica-0 \
   --force
@@ -179,10 +179,10 @@ patronictl -c /etc/patroni/patroni.yml failover stayflexi \
 pg_ctl promote -D /var/lib/postgresql/data
 
 # Update connection strings after promotion
-kubectl create secret generic stayflexi-db-secret \
-  --from-literal=DATABASE_URL=postgresql://stayflexi_app:<pass>@postgres-replica-0:5432/stayflexi \
-  -n stayflexi --dry-run=client -o yaml | kubectl apply -f -
-kubectl rollout restart deployment -n stayflexi
+kubectl create secret generic smartflexi-db-secret \
+  --from-literal=DATABASE_URL=postgresql://smartflexi_app:<pass>@postgres-replica-0:5432/smartflexi \
+  -n smartflexi --dry-run=client -o yaml | kubectl apply -f -
+kubectl rollout restart deployment -n smartflexi
 ```
 
 ### PgBouncer Configuration Changes
@@ -190,7 +190,7 @@ kubectl rollout restart deployment -n stayflexi
 ```ini
 # /etc/pgbouncer/pgbouncer.ini — key parameters for scaling
 [databases]
-stayflexi = host=postgres-primary port=5432 dbname=stayflexi
+smartflexi = host=postgres-primary port=5432 dbname=smartflexi
 
 [pgbouncer]
 pool_mode = transaction          # Transaction pooling (best for microservices)
@@ -204,11 +204,11 @@ client_idle_timeout = 0          # Never close idle client connections
 
 ```bash
 # Apply config change without downtime (PgBouncer reload)
-kubectl exec deployment/pgbouncer -n stayflexi -- \
+kubectl exec deployment/pgbouncer -n smartflexi -- \
   psql -h localhost -p 5432 -U pgbouncer pgbouncer -c "RELOAD;"
 
 # Verify new settings
-kubectl exec deployment/pgbouncer -n stayflexi -- \
+kubectl exec deployment/pgbouncer -n smartflexi -- \
   psql -h localhost -p 5432 -U pgbouncer pgbouncer -c "SHOW CONFIG;"
 ```
 
@@ -236,7 +236,7 @@ kafka-topics.sh --describe --bootstrap-server kafka:9092 --topic booking.events
 
 ```bash
 # Trigger a consumer group rebalance by restarting consumers
-kubectl rollout restart deployment/booking-service -n stayflexi
+kubectl rollout restart deployment/booking-service -n smartflexi
 
 # Monitor rebalance completion
 kafka-consumer-groups.sh --bootstrap-server kafka:9092 \
@@ -327,7 +327,7 @@ Run k6 load tests from `platform-validation/` before any major scaling operation
 # From platform-validation directory
 # Simulate 50 concurrent users creating bookings for 60 seconds
 k6 run --vus 50 --duration 60s \
-  -e BASE_URL=https://api.stayflexi.com \
+  -e BASE_URL=https://api.smartflexi.com \
   -e AUTH_TOKEN=$TEST_TOKEN \
   src/performance/booking-load-test.js
 
@@ -342,7 +342,7 @@ k6 run --vus 50 --duration 60s \
 ```bash
 # 200 VUs hitting availability endpoint (tests cache hit ratio)
 k6 run --vus 200 --duration 60s \
-  -e BASE_URL=https://api.stayflexi.com \
+  -e BASE_URL=https://api.smartflexi.com \
   src/performance/inventory-load-test.js
 
 # Expected:
@@ -355,7 +355,7 @@ k6 run --vus 200 --duration 60s \
 ```bash
 # 30 VUs processing payments end-to-end
 k6 run --vus 30 --duration 60s \
-  -e BASE_URL=https://api.stayflexi.com \
+  -e BASE_URL=https://api.smartflexi.com \
   src/performance/payment-load-test.js
 
 # Expected:
@@ -368,7 +368,7 @@ k6 run --vus 30 --duration 60s \
 ```bash
 # 100 VUs triggering notification events
 k6 run --vus 100 --duration 60s \
-  -e BASE_URL=https://api.stayflexi.com \
+  -e BASE_URL=https://api.smartflexi.com \
   src/performance/notification-load-test.js
 
 # Expected:
@@ -408,7 +408,7 @@ Memory example (analytics-service):
 
 - [ ] Pull 30-day average and peak utilization per service from Grafana (`/d/infrastructure`)
 - [ ] Calculate 3-month projection using formula above for CPU and memory
-- [ ] Check PostgreSQL storage growth rate: `SELECT pg_database_size('stayflexi');` compared to last month
+- [ ] Check PostgreSQL storage growth rate: `SELECT pg_database_size('smartflexi');` compared to last month
 - [ ] Check Redis memory trend: `redis-cli INFO memory | grep used_memory_human` vs. `maxmemory`
 - [ ] Check Kafka storage: `kafka-log-dirs.sh --bootstrap-server kafka:9092 --topic-list booking.events --describe`
 - [ ] Update HPA `maxReplicas` if projected needs exceed current maximum

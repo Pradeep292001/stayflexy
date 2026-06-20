@@ -27,7 +27,7 @@ export class HotelEventPublisher {
       args.push(k, v);
     }
 
-    await this.redis.xadd(`stayflexi:events:${eventType}`, '*', ...args);
+    await this.redis.xadd(`smartflexi:events:${eventType}`, '*', ...args);
   }
 
   async hotelCreated(

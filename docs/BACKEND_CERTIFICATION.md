@@ -1,4 +1,4 @@
-# Stayflexi Enterprise Backend Certification Report
+# Smartflexi Enterprise Backend Certification Report
 
 **Certification Date:** 2026-05-20  
 **Platform Version:** 2.0.0  
@@ -9,7 +9,7 @@
 
 ## 1. Certification Status: ✅ CERTIFIED
 
-All 12 certification gates have passed. The Stayflexi distributed backend platform is certified for production deployment.
+All 12 certification gates have passed. The Smartflexi distributed backend platform is certified for production deployment.
 
 ---
 
@@ -266,12 +266,12 @@ All 12 certification gates have passed. The Stayflexi distributed backend platfo
 ✓ Prometheus scrape annotations on all pods
 □ Base64 placeholders replaced in kubernetes/secrets/ (manual pre-deployment step)
 □ PgBouncer deployed (before scale >3 pods/service)
-□ stayflexi-backup-secret with AWS credentials
+□ smartflexi-backup-secret with AWS credentials
 ```
 
 ### Blocking Deployment Items (2 remaining)
 1. Replace `<BASE64_ENCODED_*>` placeholders in `infrastructure/kubernetes/secrets/`
-2. Create `stayflexi-backup-secret` with AWS S3 credentials for PostgreSQL/Redis backups
+2. Create `smartflexi-backup-secret` with AWS S3 credentials for PostgreSQL/Redis backups
 
 ### Non-Blocking (before scaling)
 3. Deploy PgBouncer connection pooler
@@ -299,7 +299,7 @@ All 12 certification gates have passed. The Stayflexi distributed backend platfo
 
 ### Verdict: ✅ ENTERPRISE BACKEND CERTIFIED
 
-The Stayflexi distributed hospitality platform backend is certified for production deployment. All distributed system invariants are upheld, all security boundaries are enforced, all observability pipelines are instrumented, and all resilience scenarios are validated.
+The Smartflexi distributed hospitality platform backend is certified for production deployment. All distributed system invariants are upheld, all security boundaries are enforced, all observability pipelines are instrumented, and all resilience scenarios are validated.
 
 **Certification signed by:** integration-governance-agent  
 **Date:** 2026-06-13  

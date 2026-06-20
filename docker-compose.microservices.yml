@@ -1,6 +1,6 @@
 version: "3.8"
 
-# ─── Stayflexi Microservices Local Stack ─────────────────────────────────────
+# ─── Smartflexi Microservices Local Stack ─────────────────────────────────────
 # Runs all 10 microservices + infrastructure locally.
 #
 # Quick start:
@@ -16,7 +16,7 @@ version: "3.8"
 #   curl http://localhost:3001/health/ready   (auth-service)
 
 networks:
-  stayflexi:
+  smartflexi:
     driver: bridge
 
 volumes:
@@ -26,7 +26,7 @@ volumes:
   kafka_data:
 
 x-service-env: &service-env
-  DATABASE_URL: postgresql://stayflexi:stayflexi_dev@postgres:5432/stayflexi
+  DATABASE_URL: postgresql://smartflexi:smartflexi_dev@postgres:5432/smartflexi
   REDIS_URL: redis://redis:6379
   JWT_SECRET: ${JWT_SECRET:-local-dev-secret-min-64-chars-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx}
   SERVICE_KEY: ${SERVICE_KEY:-local-service-key}
@@ -40,7 +40,7 @@ x-service-env: &service-env
 x-service-defaults: &service-defaults
   restart: on-failure
   networks:
-    - stayflexi
+    - smartflexi
 
 services:
   # ─── Infrastructure ─────────────────────────────────────────────────────────
@@ -49,15 +49,15 @@ services:
     image: postgres:16-alpine
     <<: *service-defaults
     environment:
-      POSTGRES_DB: stayflexi
-      POSTGRES_USER: stayflexi
-      POSTGRES_PASSWORD: stayflexi_dev
+      POSTGRES_DB: smartflexi
+      POSTGRES_USER: smartflexi
+      POSTGRES_PASSWORD: smartflexi_dev
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U stayflexi -d stayflexi"]
+      test: ["CMD-SHELL", "pg_isready -U smartflexi -d smartflexi"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -348,7 +348,7 @@ services:
     environment:
       <<: *service-env
       PORT: "3009"
-      EMAIL_FROM: noreply@stayflexi.com
+      EMAIL_FROM: noreply@smartflexi.com
     ports:
       - "3009:3009"
     healthcheck:

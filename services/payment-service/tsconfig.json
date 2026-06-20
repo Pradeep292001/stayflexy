@@ -4,16 +4,16 @@
     "module": "commonjs",
     "lib": ["ES2022"],
     "outDir": "./dist",
-    "rootDir": "./src",
+    "rootDir": "../..",
     "baseUrl": ".",
     "paths": {
-      "@stayflexi/shared-types": ["../../packages/shared-types/src/index.ts"],
-      "@stayflexi/shared-errors": ["../../packages/shared-errors/src/index.ts"],
-      "@stayflexi/shared-logger": ["../../packages/shared-logger/src/index.ts"],
-      "@stayflexi/shared-config": ["../../packages/shared-config/src/index.ts"],
-      "@stayflexi/shared-events": ["../../packages/shared-events/src/index.ts"],
-      "@stayflexi/shared-validation": ["../../packages/shared-validation/src/index.ts"],
-      "@stayflexi/shared-database": ["../../packages/shared-database/src/index.ts"]
+      "@smartflexi/shared-types": ["../../packages/shared-types/src/index.ts"],
+      "@smartflexi/shared-errors": ["../../packages/shared-errors/src/index.ts"],
+      "@smartflexi/shared-logger": ["../../packages/shared-logger/src/index.ts"],
+      "@smartflexi/shared-config": ["../../packages/shared-config/src/index.ts"],
+      "@smartflexi/shared-events": ["../../packages/shared-events/src/index.ts"],
+      "@smartflexi/shared-validation": ["../../packages/shared-validation/src/index.ts"],
+      "@smartflexi/shared-database": ["../../packages/shared-database/src/index.ts"]
     },
     "strict": true,
     "noUncheckedIndexedAccess": true,
@@ -27,3 +27,4 @@
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "src/tests"]
 }
+

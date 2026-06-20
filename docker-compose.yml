@@ -1,6 +1,6 @@
 version: "3.9"
 
-# ─── Stayflexi Local Development Stack ─────────────────────────────────────────
+# ─── Smartflexi Local Development Stack ─────────────────────────────────────────
 # Usage:
 #   docker compose up -d postgres redis          # minimal
 #   docker compose up -d postgres redis kafka    # include Kafka
@@ -15,15 +15,15 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: stayflexi
-      POSTGRES_USER: stayflexi
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stayflexi_dev}
+      POSTGRES_DB: smartflexi
+      POSTGRES_USER: smartflexi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smartflexi_dev}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U stayflexi -d stayflexi"]
+      test: ["CMD-SHELL", "pg_isready -U smartflexi -d smartflexi"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -93,7 +93,7 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
@@ -121,7 +121,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3006"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -157,7 +157,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3008"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -190,14 +190,14 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3009"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
       KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
       KAFKA_CLIENT_ID: notification-service
       KAFKA_GROUP_ID: notification-service
-      EMAIL_FROM: ${EMAIL_FROM:-noreply@stayflexi.com}
+      EMAIL_FROM: ${EMAIL_FROM:-noreply@smartflexi.com}
       RATE_LIMIT_WINDOW_MS: "60000"
       RATE_LIMIT_MAX_REQUESTS: "200"
       LOG_LEVEL: info
@@ -224,7 +224,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3010"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -257,7 +257,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3005"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -296,7 +296,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3004"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -330,7 +330,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3003"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       KAFKA_BROKERS: kafka:9092
       KAFKA_ENABLED: ${KAFKA_ENABLED:-false}
@@ -361,7 +361,7 @@ services:
     profiles: ["worker"]
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
       INSTANCE_ID: worker-${HOSTNAME}
@@ -380,7 +380,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3011"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -416,7 +416,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3012"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -452,7 +452,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3013"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -487,7 +487,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3014"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -521,7 +521,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3015"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -555,7 +555,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3016"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -589,7 +589,7 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3017"
-      DATABASE_URL: postgresql://stayflexi:${POSTGRES_PASSWORD:-stayflexi_dev}@postgres:5432/stayflexi
+      DATABASE_URL: postgresql://smartflexi:${POSTGRES_PASSWORD:-smartflexi_dev}@postgres:5432/smartflexi
       REDIS_URL: redis://:${REDIS_PASSWORD:-redis_dev}@redis:6379
       SERVICE_KEY: ${SERVICE_KEY:-dev-service-key-32-chars-minimum}
       KAFKA_BROKERS: kafka:9092
@@ -619,7 +619,7 @@ services:
     restart: unless-stopped
     profiles: ["tools"]
     environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@stayflexi.dev}
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@smartflexi.dev}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
       PGADMIN_CONFIG_SERVER_MODE: "False"
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"

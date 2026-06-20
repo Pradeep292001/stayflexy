@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express'
-import { UnauthorizedError, ForbiddenError } from '@stayflexi/shared-errors'
-import { getPrismaClient } from '@stayflexi/shared-database'
-import type { AuthUser } from '@stayflexi/shared-types'
+import { UnauthorizedError, ForbiddenError } from '@smartflexi/shared-errors'
+import { getPrismaClient } from '@smartflexi/shared-database'
+import type { AuthUser } from '@smartflexi/shared-types'
 import { createHmac, timingSafeEqual } from 'crypto'
 import Redis from 'ioredis'
 

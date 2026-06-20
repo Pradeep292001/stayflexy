@@ -1,5 +1,5 @@
 import type { PrismaClient } from '@prisma/client'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 import type { IRevenueMetricRepository } from '../domain/repositories/IRevenueMetricRepository'
 import type { IAnalyticsSnapshotRepository } from '../domain/repositories/IAnalyticsSnapshotRepository'
 import type { KpiCalculator } from './KpiCalculator'

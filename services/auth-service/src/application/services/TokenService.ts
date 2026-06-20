@@ -1,5 +1,5 @@
-import { generateAccessToken, generateRefreshToken, hashToken } from '@stayflexi/shared-auth'
-import type { TokenPair } from '@stayflexi/shared-auth'
+import { generateAccessToken, generateRefreshToken, hashToken } from '@smartflexi/shared-auth'
+import type { TokenPair } from '@smartflexi/shared-auth'
 import type { IRefreshTokenRepository } from '../../domain/repositories/IRefreshTokenRepository'
 
 export class TokenService {

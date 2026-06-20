@@ -5,7 +5,7 @@ import { useRouter, useParams } from "next/navigation"
 import PageContainer from "@/components/PageContainer"
 import { useInventoryStore, RoomType } from "@/infrastructure/store/inventory-store"
 import { useNotificationStore } from "@/infrastructure/store/notification-store"
-import { Card, CardContent, Button } from "@stayflexi/shared-design-system"
+import { Card, CardContent, Button } from "@smartflexi/shared-design-system"
 
 export default function CreateRoomTypePage() {
   const router = useRouter()

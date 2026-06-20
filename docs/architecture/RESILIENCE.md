@@ -189,7 +189,7 @@ and the API Gateway health aggregator. Not used by Kubernetes probes.
 
 ## Regional Failover
 
-Stayflexi uses `RecoveryExecution` and `BackupSnapshot` models to track DR state.
+Smartflexi uses `RecoveryExecution` and `BackupSnapshot` models to track DR state.
 
 ### Backup Schedule
 

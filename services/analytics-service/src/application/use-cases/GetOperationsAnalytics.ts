@@ -1,7 +1,7 @@
 import { DateRange } from '../../domain/value-objects/DateRange'
 import type { PrismaClient } from '@prisma/client'
 import type { AnalyticsQuery } from '../dtos/analytics.dto'
-import type { Logger } from '@stayflexi/shared-logger'
+import type { Logger } from '@smartflexi/shared-logger'
 
 export class GetOperationsAnalytics {
   constructor(

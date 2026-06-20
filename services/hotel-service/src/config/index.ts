@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { loadConfig, baseServiceConfigSchema } from '@stayflexi/shared-config'
+import { loadConfig, baseServiceConfigSchema } from '@smartflexi/shared-config'
 
 const hotelConfigSchema = baseServiceConfigSchema.extend({
   PORT: z.string().default('3003').transform(Number),
@@ -11,5 +11,5 @@ const hotelConfigSchema = baseServiceConfigSchema.extend({
 
 export type HotelConfig = z.infer<typeof hotelConfigSchema>
 export function loadHotelConfig(): HotelConfig {
-  return loadConfig(hotelConfigSchema, process.env as Record<string, string | undefined>)
+  return loadConfig(hotelConfigSchema as any, process.env as Record<string, string | undefined>)
 }

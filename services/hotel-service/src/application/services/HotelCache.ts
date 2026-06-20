@@ -3,7 +3,7 @@ import { Hotel } from '../../domain/entities/Hotel'
 import type { HotelProps } from '../../domain/entities/Hotel'
 
 export class HotelCache {
-  private readonly PREFIX = 'stayflexi:hotel'
+  private readonly PREFIX = 'smartflexi:hotel'
 
   constructor(
     private readonly redis: Redis,

@@ -5,7 +5,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import PageContainer from "@/components/PageContainer"
 import { useInventoryStore } from "@/infrastructure/store/inventory-store"
-import { Card, CardContent, Button } from "@stayflexi/shared-design-system"
+import { Card, CardContent, Button } from "@smartflexi/shared-design-system"
 import { ChevronLeft, Plus, Settings, Trash2, Tag, Users } from "lucide-react"
 
 export default function RoomTypesPage() {
